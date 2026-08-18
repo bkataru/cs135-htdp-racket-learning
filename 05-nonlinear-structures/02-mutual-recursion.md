@@ -1,6 +1,6 @@
-# 05-02 — Mutual Recursion
+# 05-02 Mutual Recursion
 
-**Unit:** 05 — Non-Linear Structures
+**Unit:** 05 Non-Linear Structures
 **File:** `02-mutual-recursion.md` + `02-mutual-recursion.rkt`
 **Language level:** Beginning Student (BSL)
 **Verify:** `racket 02-mutual-recursion.rkt` → EXIT:0, prints the proof values at the end.
@@ -16,7 +16,7 @@ By the end of this lesson you can:
 
 1. Recognize a *mutually referential* pair of data definitions (two
    definitions that point at each other).
-2. Write the *two* templates such definitions demand — one function per
+2. Write the *two* templates such definitions demand: one function per
    data definition, calling each other.
 3. Build a `Forest = List-of-BT` and sum/count/search across it.
 4. Model a file system (`FSItem` = File or Folder) and compute size, item
@@ -34,7 +34,7 @@ Everything in the previous lesson recursed on **one** data definition. But
 real data is often circular: a folder contains files *and folders*; a
 manager manages workers *and managers*; a forest is a list of trees. The
 fix is a **function per data definition**, where each function calls the
-other one. Templates still mirror the data — there are just *two*
+other one. Templates still mirror the data. There are just *two*
 templates, and they call each other.
 
 ```racket
@@ -43,7 +43,7 @@ templates, and they call each other.
 ;; contains files AND folders; a manager manages workers AND
 ;; managers; a forest is a list of trees.  The fix is a
 ;; function per data definition, where each function calls the
-;; other one.  Templates still mirror the data -- there are
+;; other one.  Templates still mirror the data.  There are
 ;; just TWO templates, and they call each other.
 ```
 
@@ -64,7 +64,7 @@ Forest (one-directional) → File system (fully circular) → Org chart
 ;; - empty
 ;; - (make-node Number BT BT)
 ;; (same struct as 01-binary-trees.rkt; copied so this file
-;; runs standalone -- a real student file would do the same)
+;; runs standalone.  A real student file would do the same)
 ```
 
 ```racket
@@ -84,19 +84,19 @@ Three small trees, each with a name you can read off the diagram:
         (make-node 100 empty empty)))
 ```
 
-A forest is *not* a new kind of structure — it is an ordinary list whose
+A forest is *not* a new kind of structure. It is an ordinary list whose
 elements happen to be trees. That is the whole trick of this step: **the
 forest function reuses the list template, and delegates each element to
 the tree function.**
 
-### Worked example 1 — `forest-sum`
+### Worked example 1: `forest-sum`
 
 **Problem.** Sum every value in every tree of the forest.
 
 **Recipe.** Two functions, one per data definition:
 
-1. `tree-sum : BT -> Number` — already known from 01 (copied below).
-2. `forest-sum : Forest -> Number` — the *list* template: empty → 0,
+1. `tree-sum : BT -> Number`; already known from 01 (copied below).
+2. `forest-sum : Forest -> Number`: the *list* template, empty → 0,
    otherwise `(tree-sum (first forest))` plus `(forest-sum (rest forest))`.
 
 ```racket
@@ -126,7 +126,7 @@ the tree function.**
              (forest-sum (rest forest)))]))
 ```
 
-**Substitution trace** — watch the delegation happen at the very first
+**Substitution trace.** Watch the delegation happen at the very first
 step; `tree-sum` swallows a whole tree, then control returns to
 `forest-sum`:
 
@@ -142,17 +142,17 @@ step; `tree-sum` swallows a whole tree, then control returns to
 ;;   = 133
 ```
 
-**Output:** `133` (1+2+10+20+100 — you can add them in your head to
+**Output:** `133` (1+2+10+20+100, which you can add in your head to
 double-check).
 
 Why "one-directional"? Because the tree function never looks at the
-forest — the dependency goes one way only:
+forest. The dependency goes one way only:
 
 ```racket
 ;; The pattern: the forest function handles the LIST structure
 ;; (first/rest/empty) and delegates each element to the TREE
-;; function.  The tree function never looks at the forest --
-;; so this is "one-directional" teamwork: forest-sum calls
+;; function.  The tree function never looks at the forest.
+;; So this is "one-directional" teamwork: forest-sum calls
 ;; tree-sum, never the other way around.
 ```
 
@@ -357,18 +357,18 @@ combiner changes to match the question. Compare:
                   (forest->list (rest forest)))]))
 ```
 
-The forest functions all *look* identical — the only thing that changes
+The forest functions all *look* identical. The only thing that changes
 is which tree helper they call and how they combine the results:
 
 ```racket
 ;; NOTE the difference: forest-sum ADDS each tree's sum, but
 ;; forest-height takes the MAX of each tree's height.  Same
-;; template, different combiner -- the combiner always matches
+;; template, different combiner.  The combiner always matches
 ;; the meaning of the question being asked.
 ```
 
-Memorize that sentence — "the combiner matches the meaning of the
-question" — it is the tie-breaker for half the exam questions in this
+Memorize that sentence, "the combiner matches the meaning of the
+question". It is the tie-breaker for half the exam questions in this
 block.
 
 ---
@@ -378,7 +378,7 @@ block.
 ### The data
 
 Here the definitions genuinely point at each other: an `FSItem` can be a
-`folder`, and a folder's `contents` is a `List-of-FSItem` — which is a
+`folder`, and a folder's `contents` is a `List-of-FSItem`. That is a
 list of FSItems again.
 
 ```racket
@@ -449,17 +449,17 @@ the two structures, so it still terminates.
           (make-file "b.txt" 50))))
 ```
 
-### Worked example 2 — `fsitem-size`
+### Worked example 2: `fsitem-size`
 
 **Problem.** Total bytes used, counting every file at every depth.
 
 **Recipe.**
 
-1. `fsitem-size : FSItem -> Number` — the item template: a file
+1. `fsitem-size : FSItem -> Number`: the item template. A file
    contributes its size; a folder contributes the total of its contents
    (delegate to `folder-size`).
-2. `folder-size : List-of-FSItem -> Number` — the list template: empty →
-   0; else the first item's size plus the rest.
+2. `folder-size : List-of-FSItem -> Number`: the list template, empty → 0;
+   else the first item's size plus the rest.
 
 ```racket
 ;; fsitem-size : FSItem -> Number
@@ -488,7 +488,7 @@ the two structures, so it still terminates.
              (folder-size (rest lst)))]))
 ```
 
-**Substitution trace** — follow the ping-pong between the two functions
+**Substitution trace.** Follow the ping-pong between the two functions
 as the size of `fs` (root → src → img → back out) is computed:
 
 ```racket
@@ -506,14 +506,14 @@ as the size of `fs` (root → src → img → back out) is computed:
 ;;   = 4150
 ;; Every step shrinks SOME structure: either the list gets
 ;; shorter, or the item gets shallower.  That is why this
-;; terminates -- two structures, two size measures, one loop.
+;; terminates.  Two structures, two size measures, one loop.
 ```
 
 **Output:** `4150` = 100 + 2000 + 1500 + 500 + 50.
 
 The trace is worth re-reading twice: each `=` line is a call to one of
 the two functions, and the two alternate the way the two data definitions
-alternate. Structure of data, structure of code — always.
+alternate. Structure of data, structure of code, always.
 
 ---
 
@@ -523,7 +523,7 @@ Once the pair exists, new questions are just new bodies in the same two
 templates.
 
 **Count items** (every file and folder counts, including the one you
-start with — so a folder's count is `1 +` its contents' count):
+start with, so a folder's count is `1 +` its contents' count):
 
 ```racket
 ;; fsitem-count : FSItem -> Number
@@ -549,8 +549,8 @@ start with — so a folder's count is `1 +` its contents' count):
              (folder-count (rest lst)))]))
 ```
 
-**Search by name** (folders check *their own* name too — the file-system
-analogue of `or` over three places; here it is `or` over two):
+**Search by name** (folders check *their own* name too; this is the file-system
+analogue of `or` over three places, here `or` over two):
 
 ```racket
 ;; fsitem-contains-name? : FSItem String -> Boolean
@@ -589,7 +589,7 @@ for" can live at the current level itself.
 
 ---
 
-## 6. Step 3: the org chart — `count-employees`
+## 6. Step 3: the org chart, `count-employees`
 
 This is the classic: a small company, managers and workers, and the
 perennial exam question "how many people report, directly or indirectly?"
@@ -640,17 +640,17 @@ definitions, one is a list of the other, templates call each other.
             (list (make-worker "Ops" 60000))))))
 ```
 
-### Worked example 3 — `count-employees`
+### Worked example 3: `count-employees`
 
 **Problem.** How many people are in the whole reporting tree, including
 the boss themselves?
 
 **Recipe.**
 
-1. `count-employees : Employee -> Number` — a worker is 1 person; a
+1. `count-employees : Employee -> Number`: a worker is 1 person; a
    manager is 1 (themselves) plus the count of their direct reports.
-2. `count-employees-in-list : List-of-Employee -> Number` — the list
-   template again: empty → 0; else first person + rest.
+2. `count-employees-in-list : List-of-Employee -> Number`: the list
+   template again, empty → 0; else first person + rest.
 
 ```racket
 ;; count-employees : Employee -> Number
@@ -679,7 +679,7 @@ the boss themselves?
              (count-employees-in-list (rest lst)))]))
 ```
 
-**Substitution trace** — the loop on the CTO subtree (CTO manages
+**Substitution trace.** The loop on the CTO subtree (CTO manages
 DevLead and QA; DevLead manages Alice and Bob), the same ping-pong as the
 file system:
 
@@ -693,7 +693,7 @@ file system:
 ;;             (+ 1 (count-employees-in-list (list QA)))))
 ;;   = (+ 1 (+ (+ 1 (+ 1 1)) (+ 1 1)))          ; 3 + 2
 ;;   = 6                                        ; CTO + DevLead + Alice + Bob + QA
-;; The two functions take turns reducing -- exactly like the
+;; The two functions take turns reducing, exactly like the
 ;; two data definitions take turns containing each other.
 ```
 
@@ -707,7 +707,7 @@ CFO, COO, Ops).
 Same pair-pattern; the only changes are *which clause produces a value*
 and *which values get added*.
 
-**Count only workers** — managers produce 0 (they are not workers), so
+**Count only workers.** Managers produce 0 (they are not workers), so
 the manager clause delegates *without* adding 1:
 
 ```racket
@@ -722,9 +722,9 @@ the manager clause delegates *without* adding 1:
     [(manager? emp) (count-workers-in-list (manager-reports emp))]))
 ```
 
-**Total salary** — workers produce their salary; managers produce the sum
+**Total salary.** Workers produce their salary; managers produce the sum
 of their reports' salaries (managers have no salary field in this data
-definition — that is a modelling choice, and a good discussion point):
+definition, which is a modelling choice and a good discussion point):
 
 ```racket
 ;; total-salary : Employee -> Number
@@ -741,7 +741,7 @@ definition — that is a modelling choice, and a good discussion point):
 
 Three questions, three function pairs, one skeleton. If you can write
 `count-employees` from scratch, you can write all six functions in
-sections 5–7 — and the file-system versions too.
+sections 5-7, and the file-system versions too.
 
 ---
 
@@ -764,7 +764,7 @@ When you meet a new mutually referential pair, do this in order:
    `item-fn` passes through `list-fn`, and each pass consumes either one
    list element or one level of nesting. Terminates.
 5. **Test with a small, hand-drawn example** before running anything
-   bigger — the traces above are exactly what you should reproduce by
+   bigger. The traces above are exactly what you should reproduce by
    hand.
 
 ---
@@ -798,20 +798,20 @@ the org chart: 9 employees, 5 workers, total salary 400,000.
 
 ## 10. Gotchas
 
-1. **One function per data definition — never fewer.** If you try to
+1. **One function per data definition, never fewer.** If you try to
    write `count-employees` as a single function, you'll find yourself
    duplicating the list recursion inline. The helper is not optional
    cleverness; it *is* the second half of the mutual definition.
 2. **The manager/folder clause often needs a `+ 1` the worker/file
    clause doesn't.** "Count items including the one you started with"
-   (`fsitem-count`) vs "sum sizes of files only" (`fsitem-size`) — read
+   (`fsitem-count`) vs "sum sizes of files only" (`fsitem-size`). Read
    the problem statement and decide whether the container itself counts.
 3. **`or` short-circuits.** In `folder-contains-name?`, the first `#true`
-   stops all further searching. Correct — and usually faster than the
+   stops all further searching. Correct, and usually faster than the
    naive version.
 4. **Don't confuse `first`/`rest` (lists) with selectors (structs).** In
    `count-employees-in-list`, the element is an *Employee*; you must
-   delegate back with `(count-employees (first lst))` — not try to call
+   delegate back with `(count-employees (first lst))`, not try to call
    `manager-reports` on it (a worker has no such field).
 5. **Strings need `string=?`, not `=`.** `(= "a" "a")` is a type error;
    the file-system search uses `string=?`. (And `equal?` would work too,
@@ -825,13 +825,13 @@ the org chart: 9 employees, 5 workers, total salary 400,000.
 
 ## 11. Why this matters
 
-Mutual recursion is how you model *containment* — and containment is
+Mutual recursion is how you model *containment*, and containment is
 everywhere: directories contain files and directories; companies contain
 people who manage companies-shaped things; XML/JSON documents contain
 documents. The two-function pattern you just learned is the shape of
 every recursive-descent parser and every file-system traversal you'll
 ever write. It is also the step that separates "I can follow the list
-template" from "I can decompose a real system into data definitions" —
+template" from "I can decompose a real system into data definitions",
 which is exactly the skill the rest of the course keeps grading.
 
 ---
@@ -846,7 +846,7 @@ exceeds the size limit" error, you can smile: that's just
 `(fsitem-size (make-folder "you" ...))` doing its job.
 
 Why do managers *always* recurse, even when they have zero reports? Try
-`(count-employees (make-manager "lonely" empty))` — it returns 1, not 0.
+`(count-employees (make-manager "lonely" empty))`: it returns 1, not 0.
 A boss with nobody to manage is still an employee. The empty list is the
 tree's `empty`: it terminates the recursion without pretending nothing
 exists. Small modelling decisions like that one are the whole game.

@@ -1,4 +1,4 @@
-# 06-Abstraction, Part 1 — `local`: naming, blocks, and encapsulation
+# 06-Abstraction, Part 1: `local`, naming, blocks, and encapsulation
 
 > **Language level: ISL** (`htdp-intermediate-reader.ss`)
 >
@@ -25,7 +25,7 @@ By the end of this file you can:
    and what `local` does about it.
 2. Write `(local [definitions...] body)` to name intermediate values and
    helper functions.
-3. Trace how `local` evaluates — block structure, visibility, and scope.
+3. Trace how `local` evaluates: block structure, visibility, and scope.
 4. Use `local` for **encapsulation**: hiding helper functions that nobody
    outside the function should call.
 5. Predict what happens when a local name shadows a global name (and
@@ -50,7 +50,7 @@ must be written as one giant expression:
 ```
 
 That's only a *medium* soup. Real programs have formulas where the same
-sub-expression appears three or four times — and then you either retype it
+sub-expression appears three or four times, and then you either retype it
 (risk of typos, wasted computation) or you wrap the whole thing in helper
 functions that pollute your global namespace.
 
@@ -85,9 +85,9 @@ The syntax:
 The brackets hold *definitions* (of values or functions). The body is any
 expression. Evaluation rule: define everything in the block, then evaluate
 the body with those names in scope. The definitions are **only** visible
-inside the body — nothing leaks out, and the names mean nothing outside.
+inside the body. Nothing leaks out, and the names mean nothing outside.
 
-Visualize it as a box — the classic **block structure** diagram:
+Visualize it as a box, the classic **block structure** diagram:
 
 ```
         (define (quadratic a b c x)
@@ -109,9 +109,9 @@ block, on purpose.
 
 ---
 
-## 3. Worked example 1 — the quadratic, traced
+## 3. Worked example 1: the quadratic, traced
 
-**Problem.** Evaluate `(quadratic 1 2 3 2)` — that is, $1x^2 + 2x + 3$ at
+**Problem.** Evaluate `(quadratic 1 2 3 2)`, that is, $1x^2 + 2x + 3$ at
 $x = 2$.
 
 **Design steps.** (1) Recognize the sub-computations: $ax^2$ and $bx$.
@@ -152,7 +152,7 @@ then replace each local name by its definition inside the body:
 
 ---
 
-## 4. Worked example 2 — distance between two points
+## 4. Worked example 2: distance between two points
 
 **Problem.** Write `distance : Point Point -> Number` returning the
 Euclidean distance between two points. A point is a struct:
@@ -165,7 +165,7 @@ Euclidean distance between two points. A point is a struct:
 ```
 
 **Design steps.** (1) The formula is $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$.
-(2) The two differences are the intermediate values — name them `dx` and
+(2) The two differences are the intermediate values; name them `dx` and
 `dy`. (3) Combine.
 
 **Code**:
@@ -193,12 +193,12 @@ Euclidean distance between two points. A point is a struct:
 ⇒ 5
 ```
 
-**Output:** `5` — a 3-4-5 triangle, as Pythagoras promised. Without
+**Output:** `5`, a 3-4-5 triangle, as Pythagoras promised. Without
 `local`, the body would have read
 `(sqrt (+ (sqr (- (point-x p2) (point-x p1))) (sqr (- (point-y p2) (point-y p1)))))`.
 You would *not* want to debug that.
 
-Bonus, same idea — the midpoint names each average before building the
+Bonus, same idea: the midpoint names each average before building the
 struct:
 
 ```racket
@@ -212,13 +212,13 @@ struct:
 
 ---
 
-## 5. Worked example 3 — Heron's formula
+## 5. Worked example 3: Heron's formula
 
 **Problem.** Heron's formula gives the area of a triangle from its three
 side lengths: let $s = \frac{a+b+c}{2}$, then
 $\text{area} = \sqrt{s(s-a)(s-b)(s-c)}$.
 
-**Design steps.** (1) `s` appears **four** times — compute it once, name
+**Design steps.** (1) `s` appears **four** times; compute it once, name
 it. (2) Write the product. Signature:
 `triangle-area-heron : Number Number Number -> Number`.
 
@@ -247,13 +247,13 @@ it. (2) Write the product. Signature:
 ⇒ 6
 ```
 
-**Output:** `6`. The 3-4-5 triangle has area 6 — a famous result. And
+**Output:** `6`. The 3-4-5 triangle has area 6, a famous result. And
 `(triangle-area-heron 5 5 6)` prints `12`: an isosceles triangle, $s=8$,
 $\sqrt{8\cdot 3\cdot 3\cdot 2} = \sqrt{144} = 12$.
 
 **Why the four uses of `s` matter:** imagine `s` were a *long* expression
 instead of `(/ (+ a b c) 2)`. Without `local` you would type it four
-times — four chances for a typo, and four copies of the computation at
+times: four chances for a typo, and four copies of the computation at
 runtime. Naming it once is cheaper **and** safer **and** more readable.
 This is the "naming intermediate values" payoff.
 
@@ -261,7 +261,7 @@ This is the "naming intermediate values" payoff.
 
 ## 6. Local helper *functions*: encapsulation
 
-So far the local definitions were values. They can also be functions —
+So far the local definitions were values. They can also be functions,
 and this is where `local` becomes a *privacy* tool.
 
 ```racket
@@ -275,7 +275,7 @@ and this is where `local` becomes a *privacy* tool.
 
 **Encapsulation** means: the *how* is hidden, only the *what* is exposed.
 `sq` is a private detail of `sum-of-squares`. If you later change the
-helper, nothing outside the function can break — there is nothing outside
+helper, nothing outside the function can break; there is nothing outside
 that can even see it.
 
 The classic example is the accumulator pattern. To compute $n!$ you either
@@ -316,14 +316,14 @@ factorial with a different helper, users of `factorial` never notice.
 
 ---
 
-## 7. Worked example 4 — one intermediate, several branches
+## 7. Worked example 4: one intermediate, several branches
 
 **Problem.** Classify a quadratic's roots from the discriminant
 $D = b^2 - 4ac$: two real roots ($D > 0$), one ($D = 0$), or none
 ($D < 0$).
 
 **Design steps.** (1) The discriminant is computed once but consulted by
-every branch — a perfect `local`. (2) Then a `cond` on it.
+every branch, a perfect `local`. (2) Then a `cond` on it.
 
 ```racket
 ;; Compute the discriminant once, then branch on it:
@@ -354,10 +354,10 @@ every branch — a perfect `local`. (2) Then a `cond` on it.
 
 **Outputs:** `(roots-info 1 2 3)` → `"no real roots"`,
 `(roots-info 1 5 6)` → `"two real roots"`,
-`(roots-info 1 2 1)` → `"one real root"`. (Check: $x^2+2x+1 = (x+1)^2$ —
+`(roots-info 1 2 1)` → `"one real root"`. (Check: $x^2+2x+1 = (x+1)^2$:
 yes, exactly one root.)
 
-The sibling pattern — name the three squared sides, then test the
+The sibling pattern: name the three squared sides, then test the
 Pythagorean relation:
 
 ```racket
@@ -377,7 +377,7 @@ Pythagorean relation:
 ## 8. Shadowing: when a local name hides an outer name
 
 What if a local definition uses a name that already exists outside? The
-local one wins inside the block — the outer name is **shadowed** (hidden)
+local one wins inside the block; the outer name is **shadowed** (hidden)
 for the duration of the block. The global is untouched.
 
 ```racket
@@ -399,7 +399,7 @@ for the duration of the block. The global is untouched.
 
 **Outputs:** `(add-x 1)` → `101` (the global `x` was visible and used),
 `(shadow-global 5)` → `10` (the local `x` took over), and a bare top-level
-`x` still prints `100`. The shadow was local — literally.
+`x` still prints `100`. The shadow was local, literally.
 
 **The shadowing trap.** ISL's `local` definitions are *mutually visible*
 (letrec-style). So this intuitive-but-broken version does **not** mean
@@ -412,7 +412,7 @@ for the duration of the block. The global is untouched.
 ;;                                   ;    its definition: x"
 ```
 
-Inside the local block, `x` already refers to the *local* `x` — which is
+Inside the local block, `x` already refers to the *local* `x`, which is
 not defined yet. ISL rejects it with exactly that message. Rule of thumb:
 **the body of a local definition cannot mention the very name it is
 defining.** If you want to shadow a parameter, the definition body must
@@ -445,7 +445,7 @@ outer block cannot see the inner block's names.
 ```
 
 Nested blocks are occasionally the cleanest spelling, but one `local`
-with several definitions is usually better — the flat version says "these
+with several definitions is usually better; the flat version says "these
 names belong to one block" in a single glance. Both produce `11`.
 
 ---
@@ -456,7 +456,7 @@ names belong to one block" in a single glance. Both produce `11`.
 unlocks). The intermediate results of a pipeline deserve names:
 
 ```racket
-;; Both total and n are used exactly once each — the point is that
+;; Both total and n are used exactly once each. The point is that
 ;; the formula's pieces have names:
 
 (define (mean lst)
@@ -467,10 +467,10 @@ unlocks). The intermediate results of a pipeline deserve names:
 
 `(mean (list 2 4 6 8))` → `5`; `(mean (list 1 2 3 4))` → `2.5`.
 
-And two intermediates feeding one `cond` — the classic payoff:
+And two intermediates feeding one `cond`: the classic payoff:
 
 ```racket
-;; Two intermediates, one cond — the classic local payoff:
+;; Two intermediates, one cond: the classic local payoff:
 
 (define (classify-rect w h)
   (local [(define area (* w h))
@@ -497,36 +497,36 @@ And two intermediates feeding one `cond` — the classic payoff:
    `local: undefined`. The reader header in `01-local.rkt` is
    `htdp-intermediate-reader.ss`; copy it from the file, don't retype it.
 2. **Definitions don't leak.** A local name used outside the block is an
-   unbound-identifier error — *"not visible"*, not a bug in your math.
+   unbound-identifier error, *"not visible"*, not a bug in your math.
    That's the feature, not the failure.
 3. **Mutual visibility (the shadowing trap).** A local definition's body
    that mentions its own name refers to the *local* name → `local variable
    used before its definition`. Shadow a parameter only when the define
    body doesn't reference it.
 4. **`check-expect` does not verify on the CLI.** `racket file.rkt` prints
-   top-level expression values; put those at the bottom of every file —
+   top-level expression values; put those at the bottom of every file;
    that's your proof. (DrRacket's green checkmarks are the in-IDE story.)
 5. **Don't name things you don't use.** A local define that the body never
-   mentions is dead weight — ISL may even complain. Name it because it is
+   mentions is dead weight; ISL may even complain. Name it because it is
    used, not because you can.
 6. **Don't shadow for fun.** If you never need the outer name, give the
    local a *different* name; shadowing is a readability cost.
 
 ## Why this matters
 
-Every real program — in Racket, Python, Java, Rust — has the same two
+Every real program, in Racket, Python, Java, Rust, has the same two
 problems `local` solves: expressions get too deep to read, and helper
 functions accumulate in the global namespace like clutter in a shared
 kitchen. Naming intermediates is the single cheapest readability win in
 programming, and encapsulation is the first line of defense in managing
 complexity. CS135 puts this block first among the abstraction topics
-because *every later idea* — `lambda`, closures, higher-order functions —
+because *every later idea* (`lambda`, closures, higher-order functions)
 builds on "a name bound to a value, with a scope."
 
 ## Fun hook
 
 Think of `local` as a locker in a gym. You stash your intermediate values
-in it, work with them right there, and close the door — nobody else can
+in it, work with them right there, and close the door; nobody else can
 see them, and the locker's contents vanish when you're done. The global
 namespace is the lobby: clutter it with every helper and you'll trip over
 them; use lockers and the lobby stays clean. (Also, Heron of Alexandria
@@ -538,5 +538,5 @@ you can do it in a language with plenty.)
 
 Run `racket 06-abstraction/01-local.rkt` and check the outputs. Then
 reproduce each function in DrRacket from memory. When you're comfortable,
-try the In-class problems 1–4 in `assignments.md` — they are exactly
+try the In-class problems 1 to 4 in `assignments.md`; they are exactly
 these patterns, plus one twist each.

@@ -1,10 +1,10 @@
-# Unit 03 — Syntax and Semantics: Assignments
+# Unit 03: Syntax and Semantics: Assignments
 
 **Rules of the game.** Predict everything *by hand on paper first*, then
 check in DrRacket / with `racket file.rkt`. The hand prediction is the
 learning; the machine check is the feedback. Problems marked 🔥 are the
 challenge tier. Solutions live in `answers.md` (and `solutions.rkt` for the
-coding ones) — no peeking until you have committed to an answer.
+coding ones). No peeking until you have committed to an answer.
 
 ---
 
@@ -17,10 +17,10 @@ Write each infix expression as a BSL expression, then evaluate by hand:
 1. `2 + 3`
 2. `4 * 5 - 2`
 3. `(6 + 2) / 2`
-4. `2 + 3 * 4` — write it **both** ways: `2 + (3*4)` and `(2+3) * 4`.
+4. `2 + 3 * 4`: write it **both** ways: `2 + (3*4)` and `(2+3) * 4`.
 5. `10 / 2 + 3`
 
-Signature: none needed — bare expressions. Expected style: `(+ 2 3)`.
+Signature: none needed, bare expressions. Expected style: `(+ 2 3)`.
 
 ### 2. Hand-trace a one-parameter function
 
@@ -37,7 +37,7 @@ checking in DrRacket.
 ### 3. Hand-trace a nested expression
 
 Trace `(+ (* 2 3) (- 10 4))` step by step. Which sub-expression reduces
-first, and why? (Hint: File 01, section 12 — inside out.)
+first, and why? (Hint: File 01, section 12, inside out.)
 
 ### 4. Hand-trace a two-parameter function
 
@@ -64,7 +64,7 @@ Given
 ```
 
 1. Trace `(sign 0)` completely (show the `#false`/`#true` reductions).
-2. What does `(sign -2)` produce? Just answer — no trace needed.
+2. What does `(sign -2)` produce? Just answer, no trace needed.
 3. What would change if the `[else ...]` line came first? Explain in one
    sentence.
 
@@ -73,11 +73,11 @@ Given
 Each snippet has exactly one problem. Find it, say what grammatical bucket
 the broken piece falls into, and write the fixed line.
 
-1. `(define (f x) (* x x))` then `(f)` — intended to compute `(f 4)`.
-2. `(define (h x) (+ x 1)` — one parenthesis is missing.
-3. `(= "a" "a")` — intended to check whether two strings are equal.
-4. `(if (> 5 3) "yes")` — intended to print `"yes"` when `5 > 3`.
-5. `(define x 10)` then `y` — intended to evaluate to `10`.
+1. `(define (f x) (* x x))` then `(f)`, intended to compute `(f 4)`.
+2. `(define (h x) (+ x 1)`: one parenthesis is missing.
+3. `(= "a" "a")`, intended to check whether two strings are equal.
+4. `(if (> 5 3) "yes")`, intended to print `"yes"` when `5 > 3`.
+5. `(define x 10)` then `y`, intended to evaluate to `10`.
 
 ### 7. Small program: circle area
 
@@ -103,7 +103,7 @@ Given
 (define (sum-squares a b) (+ (square a) (square b)))
 ```
 
-Write the complete substitution trace of `(sum-squares 3 4)` — every line,
+Write the complete substitution trace of `(sum-squares 3 4)`: every line,
 including the intermediate `(square ...)` calls. Then do the same for
 `(discount 100 0.1)` where
 
@@ -115,7 +115,7 @@ including the intermediate `(square ...)` calls. Then do the same for
 ### 10. Vocabulary classification
 
 Classify each token as **primitive**, **variable**, **application**, or
-**definition**. (One of the six is a trick — it is two things at once,
+**definition**. (One of the six is a trick: it is two things at once,
 depending on how you read it.)
 
 1. `42`
@@ -146,29 +146,29 @@ Write the full BSL grammar (program → definitions + expressions; expression
 2. What exactly does BSL+ unlock? Give one example expression that works in
    BSL+ but is a syntax error in BSL.
 3. Which level unlocks `lambda`? Which unlocks `local`? Which unlocks `set!`?
-4. Explain in 2–3 sentences why CS135 does *not* start in full Racket.
+4. Explain in 2 to 3 sentences why CS135 does *not* start in full Racket.
 
 ### 13. Spot-the-error (round 2)
 
 Each has one problem. Fix it and justify with the grammar.
 
-1. `(define (f) 42)` then `(f)` — intended constant function.
+1. `(define (f) 42)` then `(f)`, intended constant function.
 2. `(define (total lst) (+ (first lst) (first (rest lst))))` called as
-   `(total '(1 2))` — hmm, wait: does this actually have a bug? Test it, and
+   `(total '(1 2))`. Hmm, wait: does this actually have a bug? Test it, and
    explain what `(total '(1 2 3))` computes (bug: it *silently ignores* the
-   third element — explain why BSL cannot catch this).
-3. `(cond [(> 5 3) "big"])` — missing the else/other branch.
-4. `(number->string (string-append "a" "b"))` — type mismatch; fix by
-   converting the *string* to a number? No — rethink: what did you intend?
+   third element; explain why BSL cannot catch this).
+3. `(cond [(> 5 3) "big"])`: missing the else/other branch.
+4. `(number->string (string-append "a" "b"))`: type mismatch; fix by
+   converting the *string* to a number? No, rethink: what did you intend?
 5. `'(1 2 3)` typed into a file whose language level is BSL (not BSL+).
-6. `(if #true 1)` — count the branches.
+6. `(if #true 1)`: count the branches.
 
 ### 14. Small program: day of the week
 
-Write `day-type : Number -> Symbol` — input a day number (1 = Monday …
+Write `day-type : Number -> Symbol`. Input a day number (1 = Monday …
 7 = Sunday); output `'weekend` for 6 and 7, `'weekday` otherwise. Include 4
 `check-expect`s. Example I/O: `(day-type 7)` → `'weekend`,
-`(day-type 3)` → `'weekday`. (This one is in `02-grammar.rkt` — write it
+`(day-type 3)` → `'weekday`. (This one is in `02-grammar.rkt`. Write it
 yourself from the spec first, then compare.)
 
 ### 15. Lists with BSL+ literals
@@ -210,4 +210,4 @@ looking anything up: translate infix → prefix; trace a 2-parameter function
 by substitution; classify any token into its grammar bucket; name what each
 language level unlocks; explain why `if` is a special form; use `'()`
 literals. If any of these still feels shaky, redo the matching section of
-Files 01–02 before the next session.
+Files 01 and 02 before the next session.

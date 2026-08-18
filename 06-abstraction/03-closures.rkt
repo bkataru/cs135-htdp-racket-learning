@@ -1,11 +1,11 @@
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname 03-closures) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =====================================================================
-;; 03-closures.rkt — functions that produce functions
+;; 03-closures.rkt: functions that produce functions
 ;; Language: ISL+ (htdp-intermediate-lambda-reader.ss)
 ;;
 ;; A function can RETURN a lambda. The returned lambda remembers the
-;; values of the enclosing function's parameters — we say it "captures"
+;; values of the enclosing function's parameters; we say it "captures"
 ;; or "remembers" its environment. (The technical word is closure;
 ;; CS135 usually just says the function remembers its environment.)
 ;; =====================================================================
@@ -63,7 +63,7 @@
 ;; ------------------------------------------------------------
 ;; 6. make-discounter: business logic as a factory
 ;; ------------------------------------------------------------
-;; One factory, many discount policies — no duplicated code:
+;; One factory, many discount policies, no duplicated code:
 
 (define (make-discounter pct)
   (lambda (price) (- price (* price pct))))
@@ -91,7 +91,7 @@
 ;; ------------------------------------------------------------
 ;; 8. Factories + HOFs: build a function, hand it to map/filter
 ;; ------------------------------------------------------------
-;; This is the real payoff — make-greater-than is a tiny predicate
+;; This is the real payoff: make-greater-than is a tiny predicate
 ;; factory, and filter consumes the result:
 
 (define (make-greater-than n)

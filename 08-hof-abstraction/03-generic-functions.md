@@ -1,13 +1,13 @@
-# 03 — Generic functions: my-map, my-filter, my-foldr, and abstract trees
+# 03: Generic functions, my-map, my-filter, my-foldr, and abstract trees
 
-**Language:** ISL+ — needs `lambda`, `map`, `filter`, `foldr` (we reimplement all three here), plus structs for the tree half. Run `racket 03-generic-functions.rkt`.
+**Language:** ISL+, which needs `lambda`, `map`, `filter`, `foldr` (we reimplement all three here), plus structs for the tree half. Run `racket 03-generic-functions.rkt`.
 
 **Learning goals.** After this file you can:
 
 - derive `my-map`, `my-filter`, and `my-foldr` mechanically from the structural list template;
 - read and write signatures with **type variables**: `(X -> Y)`, `(X -> Boolean)`, `(X Y -> Y)`;
 - state what a **parametric data definition** is (`List-of-X`, `BT-of-X`) and why one generic function serves every instantiation;
-- define `abstract-tree` — the tree analogue of the list folds — and reimplement `tree-sum`, `tree-height`, `tree-count-nodes`, `tree-product`, `tree-all-positive?`, and even `tree-map` in terms of it;
+- define `abstract-tree`, the tree analogue of the list folds, and reimplement `tree-sum`, `tree-height`, `tree-count-nodes`, `tree-product`, `tree-all-positive?`, and even `tree-map` in terms of it;
 - prove your reimplementations agree with the built-ins.
 
 ---
@@ -23,13 +23,13 @@ Unit 05 taught: every list function comes from the same structural template, bec
 ;;       [else (...COMBINE... (first lst) (lst-fn (rest lst)))]))
 ```
 
-Now we flip our perspective: the template is not something each function re-derives — it is a *program skeleton* that three standard functions fill in for us. `my-map`, `my-filter`, and `my-foldr` are those three fillings, written once, with the changing parts as parameters. In files 01–02 you used the built-ins; now you build them.
+Now we flip our perspective: the template is not something each function re-derives; it is a *program skeleton* that three standard functions fill in for us. `my-map`, `my-filter`, and `my-foldr` are those three fillings, written once, with the changing parts as parameters. In files 01 and 02 you used the built-ins; now you build them.
 
-## 2. Worked example 1 — my-map, from the template
+## 2. Worked example 1: my-map, from the template
 
 **Problem.** Reimplement `map` from the template. Don't use the built-in.
 
-**Design-recipe steps.** Data: `List-of-X`. The recursive case must produce `(cons ??? (my-map f (rest lst)))`. What goes in the hole? The template says "combine `(first lst)` with the recursion" — and in a *map*, the combination is: apply `f` to the first element and `cons` the result.
+**Design-recipe steps.** Data: `List-of-X`. The recursive case must produce `(cons ??? (my-map f (rest lst)))`. What goes in the hole? The template says "combine `(first lst)` with the recursion," and in a *map* the combination is: apply `f` to the first element and `cons` the result.
 
 **Code.**
 
@@ -59,7 +59,7 @@ Now we flip our perspective: the template is not something each function re-deri
 ;; = (list 1 4 9)
 ```
 
-**Output.** `(list 1 4 9)` — and the four `check-expect`s show the *same* `my-map` handling numbers, numbers via lambda, strings, and a number→string conversion. That is the payoff of the signature.
+**Output.** `(list 1 4 9)`, and the four `check-expect`s show the *same* `my-map` handling numbers, numbers via lambda, strings, and a number→string conversion. That is the payoff of the signature.
 
 ## 3. Type variables: reading `(X -> Y)`
 
@@ -78,7 +78,7 @@ The signature `my-map : (X -> Y) List-of-X -> List-of-Y` uses **type variables**
 
 When two variables appear (`X` and `Y`) they *may* be the same type but don't have to be. When one variable appears twice (`X` in `List-of-X` and in `X -> Y`) it **must** be the same type both places. That consistency requirement is what makes the signature checkable by you, by Aaron, and eventually by a type checker.
 
-## 4. Worked example 2 — my-filter, from the template
+## 4. Worked example 2: my-filter, from the template
 
 **Problem.** Reimplement `filter`.
 
@@ -112,13 +112,13 @@ When two variables appear (`X` and `Y`) they *may* be the same type but don't ha
 ;; = (list 2)
 ```
 
-**Output.** `(list 2 4)` and `(list 2 4 6)`. Note the signature: `(X -> Boolean)` — a **predicate** — and the output type is `List-of-X`, *the same* X as the input. `filter` can never change the type of the elements; it can only remove some.
+**Output.** `(list 2 4)` and `(list 2 4 6)`. Note the signature: `(X -> Boolean)`, a **predicate**, and the output type is `List-of-X`, *the same* X as the input. `filter` can never change the type of the elements; it can only remove some.
 
-## 5. Worked example 3 — my-foldr, from the template
+## 5. Worked example 3: my-foldr, from the template
 
 **Problem.** Reimplement `foldr`.
 
-**Design-recipe steps.** Now the base case is *not* `empty` — the result is a single value `Y`, and `base` is its starting point. The recursive case hands the first element and the recursion's result to the combiner.
+**Design-recipe steps.** Now the base case is *not* `empty`; the result is a single value `Y`, and `base` is its starting point. The recursive case hands the first element and the recursion's result to the combiner.
 
 **Code.**
 
@@ -153,7 +153,7 @@ When two variables appear (`X` and `Y`) they *may* be the same type but don't ha
 
 **Output.** `10`, `24`, `(list 1 2 3)`, `"abc"`. The signature `(X Y -> Y) Y List-of-X -> Y` says it all: the combiner takes an element (`X`) and an accumulator (`Y`) and returns a new accumulator (`Y`); the base is the first accumulator; the final result is a `Y`.
 
-## 6. Worked example 4 — our versions agree with the built-ins
+## 6. Worked example 4: our versions agree with the built-ins
 
 **Problem.** Convince yourself (and your future self) that the reimplementations are correct.
 
@@ -172,7 +172,7 @@ When two variables appear (`X` and `Y`) they *may* be the same type but don't ha
                       (filter (lambda (n) (> n 4)) lst1)) #true)
 ```
 
-**Output.** `#true` five times. If `my-map` disagreed with `map` on any input, either your reimplementation or your mental model of `map` is wrong — these checks are the fastest way to find out which.
+**Output.** `#true` five times. If `my-map` disagreed with `map` on any input, either your reimplementation or your mental model of `map` is wrong; these checks are the fastest way to find out which.
 
 ## 7. Parametric data definitions
 
@@ -192,7 +192,7 @@ A data definition can have type variables too. This is the *parametric* data def
 ;;
 ;; The signature (X -> Y) in my-map says: "any function that maps one
 ;; type X to one type Y".  The SAME my-map works for every instantiation
-;; — that is what makes it a GENERIC function.
+;; That is what makes it a GENERIC function.
 (define-struct point (x y))
 (define pts2 (list (make-point 3 4) (make-point -1 7)))
 
@@ -202,11 +202,11 @@ A data definition can have type variables too. This is the *parametric* data def
 ;;                                    inexact numbers with a #i prefix)
 ```
 
-Why does this matter? In unit 05 you proved properties like "the template mirrors the data definition." The template for `List-of-Number` and `List-of-String` was *the same template* — you were just filling it in with different element types. A parametric data definition says that explicitly: there was never a separate "number list template" and "string list template", there is one `List-of-X` template, and the functions that respect it (`my-map`, `my-filter`, `my-foldr`) are generic — they work for *every* instantiation of `X`. That is parametric polymorphism, Racket style. (The syllabus names this "parametric data definitions / generic functions"; the type-theory vocabulary — *polymorphism*, *universal quantification* — you can meet in a later PL course.)
+Why does this matter? In unit 05 you proved properties like "the template mirrors the data definition." The template for `List-of-Number` and `List-of-String` was *the same template*; you were just filling it in with different element types. A parametric data definition says that explicitly: there was never a separate "number list template" and "string list template", there is one `List-of-X` template, and the functions that respect it (`my-map`, `my-filter`, `my-foldr`) are generic, so they work for *every* instantiation of `X`. That is parametric polymorphism, Racket style. (The syllabus names this "parametric data definitions / generic functions"; the type-theory vocabulary, *polymorphism* and *universal quantification*, you can meet in a later PL course.)
 
 ## 8. The same move on trees: abstract-tree
 
-The best test of whether you understand the list abstraction is whether you can repeat it on a *different* data structure. Trees have two recursive branches instead of one — the template changes, the move doesn't.
+The best test of whether you understand the list abstraction is whether you can repeat it on a *different* data structure. Trees have two recursive branches instead of one. The template changes, the move doesn't.
 
 ```racket
 ;; A BT-of-X (binary tree of X's) is one of:
@@ -232,11 +232,11 @@ The best test of whether you understand the list abstraction is whether you can 
 ;; the BASE and the COMBINE as parameters.
 ```
 
-**Worked example 5 — define abstract-tree.**
+**Worked example 5: define abstract-tree.**
 
 **Problem.** Write `abstract-tree`: a generic tree-processing function that takes the base (leaf case) and a combine-node function, then folds the tree.
 
-**Design-recipe steps.** Data: `BT-of-X`. Base case: `base` (a value — note the leaf carries no data, so the leaf case needs no input; some variants take a *function* for the leaf case, ours takes the value directly). Recursive case: `combine` receives the node's value and the two folded subtrees.
+**Design-recipe steps.** Data: `BT-of-X`. Base case: `base` (a value. The leaf carries no data, so the leaf case needs no input; some variants take a *function* for the leaf case, ours takes the value directly). Recursive case: `combine` receives the node's value and the two folded subtrees.
 
 **Code.**
 
@@ -264,9 +264,9 @@ The best test of whether you understand the list abstraction is whether you can 
 ;; = 16
 ```
 
-**Output.** `16` — the trace shows the two leaves folding to `3` and `8`, then `combine` gluing them with `5`.
+**Output.** `16`: the trace shows the two leaves folding to `3` and `8`, then `combine` gluing them with `5`.
 
-## 9. Worked example 6 — every tree function becomes a one-liner
+## 9. Worked example 6: every tree function becomes a one-liner
 
 **Problem.** Reimplement unit 05's `tree-sum`, `tree-height`, `tree-count-nodes`, plus `tree-product` and `tree-all-positive?`, all via `abstract-tree`.
 
@@ -292,11 +292,11 @@ The best test of whether you understand the list abstraction is whether you can 
 
 **Output.** `16`, `2`, `3`, `120`, `#true`. Five unit-05 functions, each previously a 6-line `cond` recursion, now five one-liners sharing one skeleton.
 
-## 10. Worked example 7 — abstract-tree also builds trees: tree-map
+## 10. Worked example 7: abstract-tree also builds trees (tree-map)
 
 **Problem.** Abstract over trees even for *transformations*: define `tree-map : (X -> Y) BT-of-X -> BT-of-Y`, the tree analogue of `map`.
 
-**Design-recipe steps.** The result must be a *tree*, so `base` is `empty` and the combine case must *rebuild* a node: `(make-node (f v) l r)` — note `l` and `r` are already-transformed subtrees, because the recursion handed them over after transformation. `abstract-tree` is not just for squashing; it composes.
+**Design-recipe steps.** The result must be a *tree*, so `base` is `empty` and the combine case must *rebuild* a node: `(make-node (f v) l r)`; note `l` and `r` are already-transformed subtrees, because the recursion handed them over after transformation. `abstract-tree` is not just for squashing; it composes.
 
 **Code.**
 
@@ -330,7 +330,7 @@ The best test of whether you understand the list abstraction is whether you can 
 (check-expect (tree-sum-v2 (tree-map sqr t2)) 283)
 ```
 
-**Output.** `37`, `3`, `6`, `15120`, `#true` on `t2`; `(tree-map sqr t2)` prints the squared tree (`100` at the root, `16/1/36` and `49/81` below); and `(tree-sum-v2 (tree-map sqr t2))` = `283` — a *composed* computation, two generic functions piped together.
+**Output.** `37`, `3`, `6`, `15120`, `#true` on `t2`; `(tree-map sqr t2)` prints the squared tree (`100` at the root, `16/1/36` and `49/81` below); and `(tree-sum-v2 (tree-map sqr t2))` = `283`: a *composed* computation, two generic functions piped together.
 
 ## 11. The abstraction table (whole unit in one view)
 
@@ -341,7 +341,7 @@ The best test of whether you understand the list abstraction is whether you can 
 | combine all into one | `List-of-X` | `my-foldr` | `(X Y -> Y) Y List-of-X -> Y` |
 | combine all into one | `BT-of-X` | `abstract-tree` | `Y (X Y Y -> Y) BT-of-X -> Y` |
 
-`abstract-tree` is to `BT-of-X` what `my-foldr` is to `List-of-X` — and `tree-map` shows it also subsumes `my-map`'s job on trees. One idea, four instantiations.
+`abstract-tree` is to `BT-of-X` what `my-foldr` is to `List-of-X`, and `tree-map` shows it also subsumes `my-map`'s job on trees. One idea, four instantiations.
 
 ## 12. Gotchas
 
@@ -349,7 +349,7 @@ The best test of whether you understand the list abstraction is whether you can 
 ;; (1) a type variable must be CONSISTENT within one signature:
 ;;     in my-map, the X of "List-of-X" and the X of "(X -> Y)" are
 ;;     the SAME type.  Feed my-map a (Number -> String) function and
-;;     it works on List-of-Number and produces List-of-String —
+;;     it works on List-of-Number and produces List-of-String,
 ;;     never a mix.
 ;;
 ;; (2) in my-foldr, the base's type, the combiner's SECOND argument
@@ -360,21 +360,21 @@ The best test of whether you understand the list abstraction is whether you can 
 ;;     be defined at base too.  Number base + a combine that adds
 ;;     lists?  Type clash at runtime.
 ;;
-;; (4) the recursion never disappears — my-map, my-filter, my-foldr
+;; (4) the recursion never disappears: my-map, my-filter, my-foldr
 ;;     and abstract-tree still recurse internally.  The abstraction
 ;;     means YOU stop writing that recursion, not that recursion is
 ;;     gone.  The template is still the source of truth for when to
 ;;     use which HOF.
 ```
 
-The deeper version of (4): abstraction buys *reuse*, not *magic*. If you ever get stuck on "which HOF should I use?", go back to the template — the shape of the data's recursion *is* the answer.
+The deeper version of (4): abstraction buys *reuse*, not *magic*. If you ever get stuck on "which HOF should I use?", go back to the template; the shape of the data's recursion *is* the answer.
 
 ## 13. Why this matters
 
-You now own the complete abstraction toolkit of the block: `map`, `filter`, `foldr` on lists and `abstract-tree` on trees — and you can *rebuild* all of them from first principles. That last part is the difference between "knows the library" and "understands the pattern": when you meet a new data structure (a directory tree, a syntax tree, a decision tree), you won't hope someone wrote a library for it; you'll write the `abstract-tree` for it yourself. And type variables (`X`, `Y`) are the first step into type theory proper — every modern language's generics (Java `<T>`, C++ templates, Rust generics) is this same idea, wearing different clothes.
+You now own the complete abstraction toolkit of the block: `map`, `filter`, `foldr` on lists and `abstract-tree` on trees, and you can *rebuild* all of them from first principles. That last part is the difference between "knows the library" and "understands the pattern": when you meet a new data structure (a directory tree, a syntax tree, a decision tree), you won't hope someone wrote a library for it; you'll write the `abstract-tree` for it yourself. And type variables (`X`, `Y`) are the first step into type theory proper; every modern language's generics (Java `<T>`, C++ templates, Rust generics) is this same idea, wearing different clothes.
 
 ## 14. Fun hook
 
-The design recipe is the car mechanic's manual, and `abstract-tree` is the one tool in the box that fits every bolt on the suspension. `tree-sum` and `tree-height` look like different problems — one adds, one measures — but the tool doesn't care: you just swap the bit (the `combine` lambda) and the depth stop (the `base`). The mechanic who understands *why* the ratchet works can rebuild the whole suspension; the one who memorized "turn left to loosen" is lost on the second car. You've just become the first mechanic.
+The design recipe is the car mechanic's manual, and `abstract-tree` is the one tool in the box that fits every bolt on the suspension. `tree-sum` and `tree-height` look like different problems, one adds and one measures, but the tool doesn't care: you just swap the bit (the `combine` lambda) and the depth stop (the `base`). The mechanic who understands *why* the ratchet works can rebuild the whole suspension; the one who memorized "turn left to loosen" is lost on the second car. You've just become the first mechanic.
 
-**Before moving on:** run `racket 03-generic-functions.rkt` and match the output to the `; expect` comments in the final block. Then do `assignments.md` — every problem is solvable with exactly the material of these three files.
+**Before moving on:** run `racket 03-generic-functions.rkt` and match the output to the `; expect` comments in the final block. Then do `assignments.md`: every problem is solvable with exactly the material of these three files.

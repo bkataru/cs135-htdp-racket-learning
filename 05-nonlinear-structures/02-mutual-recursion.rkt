@@ -15,7 +15,7 @@
 ;; contains files AND folders; a manager manages workers AND
 ;; managers; a forest is a list of trees.  The fix is a
 ;; function per data definition, where each function calls the
-;; other one.  Templates still mirror the data -- there are
+;; other one.  Templates still mirror the data.  There are
 ;; just TWO templates, and they call each other.
 
 ;; ------------------------------------------------------------
@@ -28,7 +28,7 @@
 ;; - empty
 ;; - (make-node Number BT BT)
 ;; (same struct as 01-binary-trees.rkt; copied so this file
-;; runs standalone -- a real student file would do the same)
+;; runs standalone.  A real student file would do the same)
 
 ;; A Forest is a List-of-BT.
 ;; interp. a collection of trees that share no nodes
@@ -66,8 +66,8 @@
 
 ;; The pattern: the forest function handles the LIST structure
 ;; (first/rest/empty) and delegates each element to the TREE
-;; function.  The tree function never looks at the forest --
-;; so this is "one-directional" teamwork: forest-sum calls
+;; function.  The tree function never looks at the forest.
+;; So this is "one-directional" teamwork: forest-sum calls
 ;; tree-sum, never the other way around.
 
 ;; Substitution trace for (forest-sum forest):
@@ -129,7 +129,7 @@
 
 ;; NOTE the difference: forest-sum ADDS each tree's sum, but
 ;; forest-height takes the MAX of each tree's height.  Same
-;; template, different combiner -- the combiner always matches
+;; template, different combiner.  The combiner always matches
 ;; the meaning of the question being asked.
 
 ;; tree-contains? : BT Number -> Boolean
@@ -267,7 +267,7 @@
 ;;   = 4150
 ;; Every step shrinks SOME structure: either the list gets
 ;; shorter, or the item gets shallower.  That is why this
-;; terminates -- two structures, two size measures, one loop.
+;; terminates.  Two structures, two size measures, one loop.
 
 ;; ------------------------------------------------------------
 ;; Section 5. More file-system functions
@@ -386,7 +386,7 @@
 ;;             (+ 1 (count-employees-in-list (list QA)))))
 ;;   = (+ 1 (+ (+ 1 (+ 1 1)) (+ 1 1)))          ; 3 + 2
 ;;   = 6                                        ; CTO + DevLead + Alice + Bob + QA
-;; The two functions take turns reducing -- exactly like the
+;; The two functions take turns reducing, exactly like the
 ;; two data definitions take turns containing each other.
 
 ;; ------------------------------------------------------------

@@ -1,16 +1,16 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname sd-strings) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; 05-strings-symbols-chars.rkt — Strings, Symbols, Characters
+;; 05-strings-symbols-chars.rkt: Strings, Symbols, Characters
 ;; Pair with 05-strings-symbols-chars.md.
 ;; Run:  racket 05-strings-symbols-chars.rkt
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1 — strings: text as data
+;; Section 1: strings, text as data
 ;; ---------------------------------------------------------
 ;; A string is a sequence of characters in double quotes: "hello".
-;; Strings are data — first-class values, like numbers.
+;; Strings are data, first-class values, like numbers.
 
 "hello"                          ; a string
 (string-length "hello")          ; => 5      how many characters
@@ -28,7 +28,7 @@
 ;;             0 1 2 3 4 5 6 7 8 9 10
 ;;   (substring "hello world" 0 5) grabs indices 0,1,2,3,4  => "hello"
 
-;; comparing strings — use string=?, NOT = :
+;; comparing strings: use string=?, NOT =
 (string=? "abc" "abc")           ; => #true
 (string=? "abc" "abd")           ; => #false
 (string=? "abc" "ABC")           ; => #false   case matters
@@ -36,7 +36,7 @@
 (string<? "banana" "apple")      ; => #false
 
 ;; ---------------------------------------------------------
-;; Section 2 — converting numbers and strings
+;; Section 2: converting numbers and strings
 ;; ---------------------------------------------------------
 
 (number->string 42)              ; => "42"     number -> string
@@ -56,7 +56,7 @@
 (boolean? (string->number "0"))  ; => #true    even "0" is a number
 
 ;; ---------------------------------------------------------
-;; Section 3 — symbols: tags, not text
+;; Section 3: symbols as tags, not text
 ;; ---------------------------------------------------------
 ;; A symbol ('apple) is an atomic tag. It is NOT a string.
 
@@ -65,7 +65,7 @@
 (symbol=? 'apple 'banana)        ; => #false
 (symbol=? 'north 'north)         ; => #true
 
-;; Symbols vs strings — same "letters", different types:
+;; Symbols vs strings: same "letters", different types:
 (symbol? 'apple)                 ; => #true
 (string? 'apple)                 ; => #false
 (string? "apple")                ; => #true
@@ -74,7 +74,7 @@
 ;; (string=? 'apple "apple")     ; ERROR: string=? needs strings
 
 ;; ---------------------------------------------------------
-;; Section 4 — characters: single letters with a #\ prefix
+;; Section 4: characters (single letters with a #\ prefix)
 ;; ---------------------------------------------------------
 
 #\a                             ; a character literal
@@ -99,7 +99,7 @@
 (= (char->integer (integer->char 65)) 65)   ; => #true
 
 ;; ---------------------------------------------------------
-;; Section 5 — string functions (design recipe applied)
+;; Section 5: string functions (design recipe applied)
 ;; ---------------------------------------------------------
 
 ;; initials : String String -> String
@@ -183,7 +183,7 @@
 (caesar-shift-char #\C 2)       ; => #\E
 
 ;; ---------------------------------------------------------
-;; Section 6 — tests
+;; Section 6: tests
 ;; ---------------------------------------------------------
 (check-expect (string-length "hello") 5)
 (check-expect (string-append "foo" "bar") "foobar")
@@ -214,7 +214,7 @@
 (check-expect (char-upcase #\q) #\Q)
 
 ;; ---------------------------------------------------------
-;; Section 7 — CLI proof
+;; Section 7: CLI proof
 ;; ---------------------------------------------------------
 (string-length "hello")                 ; expect 5
 (string-append "Rack" "et")             ; expect "Racket"

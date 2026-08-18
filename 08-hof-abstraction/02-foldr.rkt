@@ -1,14 +1,14 @@
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname hof02) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; 02-foldr.rkt — foldr: the general "combine a list" pattern
+;; 02-foldr.rkt: foldr, the general "combine a list" pattern
 ;; Pair with 02-foldr.md.  Run:  racket 02-foldr.rkt
 ;; Every top-level expression prints its value when the file
 ;; runs; those printed values are the CLI proof.
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1 — three recursions with the same skeleton
+;; Section 1: three recursions with the same skeleton
 ;; ---------------------------------------------------------
 
 ;; my-sum : List-of-Number -> Number
@@ -49,7 +49,7 @@
 ;; foldr packages exactly this: (foldr combine base lst).
 
 ;; ---------------------------------------------------------
-;; Section 2 — foldr: combine and base, both parameterized
+;; Section 2: foldr: combine and base, both parameterized
 ;; ---------------------------------------------------------
 (foldr + 0 (list 1 2 3 4))                    ; => 10
 (foldr * 1 (list 2 3 4))                      ; => 24
@@ -63,7 +63,7 @@
 (check-expect (product-v2 (list 2 3 4)) 24)
 
 ;; ---------------------------------------------------------
-;; Section 3 — foldr works RIGHT-TO-LEFT
+;; Section 3: foldr works RIGHT-TO-LEFT
 ;; ---------------------------------------------------------
 ;; Definition:
 ;;   (foldr f base empty) = base
@@ -102,7 +102,7 @@
 ;; = "cba"
 
 ;; ---------------------------------------------------------
-;; Section 4 — foldr with lambda: counting and boolean folds
+;; Section 4: foldr with lambda: counting and boolean folds
 ;; ---------------------------------------------------------
 ;; The lambda takes TWO arguments: the current element and the
 ;; accumulated result.  Name them (x acc) by convention.
@@ -137,7 +137,7 @@
 (check-expect (my-max2 (list 3 1 4 1 5)) 5)
 
 ;; ---------------------------------------------------------
-;; Section 5 — folds that BUILD lists
+;; Section 5: folds that BUILD lists
 ;; ---------------------------------------------------------
 ;; (foldr cons empty lst) rebuilds the ORIGINAL list:
 (foldr cons empty (list 1 2 3))               ; => (list 1 2 3)  still forward!
@@ -163,15 +163,15 @@
               (list 1 2 3 4 5))
 
 ;; ---------------------------------------------------------
-;; Section 6 — gotchas in the wild
+;; Section 6: gotchas in the wild
 ;; ---------------------------------------------------------
-;; (1) combiner argument ORDER: (lambda (x acc) ...) — element FIRST,
+;; (1) combiner argument ORDER: (lambda (x acc) ...), element FIRST,
 ;;     accumulated result SECOND.  Flip them and non-commutative
 ;;     operations change their answer (Section 3's "cba" example).
 ;;
 ;; (2) BASE must be the identity of COMBINE: + needs 0, * needs 1,
 ;;     string-append needs "", cons needs empty.
-;;     (foldr + 1 (list 1 2 3)) = 7, not 6 — a silent off-by-base.
+;;     (foldr + 1 (list 1 2 3)) = 7, not 6: a silent off-by-base.
 ;;
 ;; (3) the combiner takes TWO arguments; a unary lambda is an error.
 ;;
@@ -181,13 +181,13 @@
 ;;       (foldl f base (list a b c)) = (f c (f b (f a base)))
 ;;     For commutative operations (+ and *) the two agree, which is
 ;;     why the direction is easy to forget about.  With cons they
-;;     differ visibly — foldl + cons even REVERSES the list:
+;;     differ visibly: foldl + cons even REVERSES the list:
 (foldr - 0 (list 1 2 3))                       ; => 2   (folds right)
 (foldl - 0 (list 1 2 3))                       ; => 2   (folds left; same answer here by luck)
 (foldl cons empty (list 1 2 3))                ; => (list 3 2 1)  reversed!
 
 ;; ---------------------------------------------------------
-;; Section 7 — CLI proof: these values print when the file runs
+;; Section 7: CLI proof: these values print when the file runs
 ;; ---------------------------------------------------------
 (my-sum (list 1 2 3 4))                    ; expect 10
 (my-product (list 2 3 4))                  ; expect 24
@@ -206,4 +206,4 @@
 (my-reverse2 (list 1 2 3))                 ; expect (list 3 2 1)
 (flatten-nested (list (list 1 2) (list 3) empty (list 4 5))) ; expect (list 1 2 3 4 5)
 (foldl - 0 (list 1 2 3))                   ; expect 2
-(foldl cons empty (list 1 2 3))            ; expect (list 3 2 1)  -- reversed
+(foldl cons empty (list 1 2 3))            ; expect (list 3 2 1), reversed

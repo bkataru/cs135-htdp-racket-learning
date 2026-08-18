@@ -1,13 +1,13 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname sd-solutions) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; solutions.rkt — ALL assignment solutions for Unit 01
+;; solutions.rkt: ALL assignment solutions for Unit 01
 ;; (assignments.md problems A1-A7 and B1-B7)
-;; Run:  racket solutions.rkt   — every value below prints
+;; Run:  racket solutions.rkt; every value below prints
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Part A — In-class
+;; Part A: In-class
 ;; ---------------------------------------------------------
 
 ;; ---------- A1. Bare expressions ----------
@@ -65,12 +65,12 @@
 (check-expect (one-or-three-true? #false #false #false) #false)
 
 ;; ---------- A5. cube (full recipe) ----------
-;; STEP 1 — Data Definition: the input is a Number, the output is a Number.
-;; STEP 2 — Signature:       cube : Number -> Number
-;; STEP 3 — Purpose:         produces the cube of x: x * x^2
-;; STEP 4 — Examples:        (cube 2) => 8, (cube 3) => 27, (cube -2) => -8
-;; STEP 5 — Template:        (define (cube x) ...)
-;; STEP 6 — Body + tests:    composition: cube calls sqr
+;; STEP 1: Data Definition: the input is a Number, the output is a Number.
+;; STEP 2: Signature:       cube : Number -> Number
+;; STEP 3: Purpose:         produces the cube of x: x * x^2
+;; STEP 4: Examples:        (cube 2) => 8, (cube 3) => 27, (cube -2) => -8
+;; STEP 5: Template:        (define (cube x) ...)
+;; STEP 6: Body + tests:    composition: cube calls sqr
 (define (cube x)
   (* x (sqr x)))
 (check-expect (cube 2) 8)
@@ -109,7 +109,7 @@
 (check-expect (shout "no") "no!!!")
 
 ;; ---------------------------------------------------------
-;; Part B — Homework
+;; Part B: Homework
 ;; ---------------------------------------------------------
 
 ;; ---------- B1. distance-2d ----------
@@ -128,7 +128,7 @@
 (check-expect (distance-2d 0 0 3 4) 5)
 (check-expect (distance-2d 1 1 1 1) 0)
 (check-expect (distance-2d 0 0 5 12) 13)
-;; (distance-2d 1 1 2 2) would be (sqrt 2) — irrational, so a check-within
+;; (distance-2d 1 1 2 2) would be (sqrt 2), irrational, so a check-within
 ;; case would be the right test for that input:
 (check-within (distance-2d 1 1 2 2) 1.41421 0.001)
 
@@ -188,7 +188,7 @@
 ;;              (fizzbuzz-word 10) => "buzz", (fizzbuzz-word 7) => "7"
 ;; Template:    cond; the combined case MUST come first (else 15 would
 ;;              match "fizz" and never reach "fizzbuzz")
-;; Trace — why the combined clause must come FIRST:
+;; Trace: why the combined clause must come FIRST:
 ;;   (fizzbuzz-word 15)
 ;; = (cond [(and (= 0 (remainder 15 3)) (= 0 (remainder 15 5))) "fizzbuzz"] ...)
 ;; = (cond [(and #true #true) "fizzbuzz"] ...)
@@ -211,7 +211,7 @@
 ;;              uppercase letters are out of scope
 ;; Examples:    (vowel? #\a) => #true, (vowel? #\b) => #false,
 ;;              (vowel? #\A) => #false
-;; Template:    one big or of char=? comparisons — no cond needed
+;; Template:    one big or of char=? comparisons, no cond needed
 (define (vowel? ch)
   (or (char=? ch #\a)
       (char=? ch #\e)
@@ -246,7 +246,7 @@
 (check-expect (initials3 "Alan" "Mathison" "Turing") "AMT")
 
 ;; ---------------------------------------------------------
-;; CLI proof — every line prints; compare with the comments.
+;; CLI proof: every line prints; compare with the comments.
 ;; ---------------------------------------------------------
 (* 3.14159 7 7)                     ; expect 153.93791
 (sqrt (+ (sqr 3) (sqr 4)))          ; expect 5

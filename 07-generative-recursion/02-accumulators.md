@@ -1,4 +1,4 @@
-# 02 — Accumulators and Accumulative Recursion
+# 02 · Accumulators and Accumulative Recursion
 
 > Unit 07 · concept file 2 of 3 · BSL · verify with `racket 02-accumulators.rkt`
 
@@ -6,11 +6,11 @@
 
 By the end of this file you can:
 
-- Explain why plain structural recursion builds its answer "on the way back out" — and what that does to the call stack.
+- Explain why plain structural recursion builds its answer "on the way back out", and what that does to the call stack.
 - Rewrite any structural list function in accumulator style: thread the "answer so far" as an extra parameter.
 - Explain what a *tail call* is, and why tail-recursive functions run in constant stack space.
 - Use the *wrapper pattern* to hide the initial accumulator from callers.
-- Build output lists with an accumulator (`countdown`, `my-reverse`) — including the counter-intuitive "cons to the front" trick.
+- Build output lists with an accumulator (`countdown`, `my-reverse`), including the counter-intuitive "cons to the front" trick.
 - Articulate the difference between "uses an accumulator" and "is tail recursive".
 
 ## Prerequisites
@@ -52,12 +52,12 @@ Now watch the substitution trace of `(sum (list 1 2 3))` very carefully:
 The answer is assembled on the **way back out**. Every `(+ 1 ...)` wrapper sits there *waiting* for the recursive call to finish. That waiting is real machinery: each call's frame must survive on the call stack while the calls below it run.
 
 ```
-;;   call stack grows down — every frame waits for the one below
+;;   call stack grows down; every frame waits for the one below
 ;;
 ;;   sum (1 2 3):  + 1 (…)         waiting for sum of (2 3)
 ;;   sum (2 3):    + 2 (…)         waiting for sum of (3)
 ;;   sum (3):      + 3 (…)         waiting for sum of ()
-;;   sum ():       0               base case — no waiting
+;;   sum ():       0               base case: no waiting
 ;;   --------------------------------------------------------
 ;;   then the additions unwind: 0 -> 3 -> 5 -> 6
 ```
@@ -68,7 +68,7 @@ For a list of length `n`, the stack grows to depth `n`. That's fine for small li
 
 ## 2. The accumulator idea: carry the answer *into* the recursion
 
-What if, instead of each call returning a partial sum that the caller finishes, we **thread the total through the recursion** as an extra parameter? Each call receives "everything computed so far", does its one step of work, and hands the updated total to the next call. When the list runs out, the total *is* the answer — no unwinding needed.
+What if, instead of each call returning a partial sum that the caller finishes, we **thread the total through the recursion** as an extra parameter? Each call receives "everything computed so far", does its one step of work, and hands the updated total to the next call. When the list runs out, the total *is* the answer. No unwinding needed.
 
 ```racket
 ;; sum-acc : List-of-numbers Number -> Number
@@ -104,16 +104,16 @@ No pending `(+ ... )` waiting for the recursive call. Each call *replaces* the p
 ;;   sum-acc (2 3) 1        ->   sum-acc (3) 3
 ;;   sum-acc (3) 3          ->   sum-acc empty 6
 ;;   sum-acc empty 6        ->   6
-;;   each call REPLACES the previous one — stack depth stays 1
+;;   each call REPLACES the previous one; stack depth stays 1
 ```
 
-When the recursive call is the **last thing** the function does — nothing waits on it, its result is returned directly — that call is a **tail call**, and the recursion is **tail-recursive**. Tail-recursive functions run in *constant* stack space: a million-element list needs one frame, not a million.
+When the recursive call is the **last thing** the function does, with nothing waiting on it and its result returned directly, that call is a **tail call**, and the recursion is **tail-recursive**. Tail-recursive functions run in *constant* stack space: a million-element list needs one frame, not a million.
 
 ---
 
 ## 3. The wrapper pattern: hide the initial accumulator
 
-There's an obvious wart: callers now have to know about `acc`, and supply the right starting value. The fix is the wrapper — a public function with the *user's* signature that calls the accumulator engine with the correct initial value:
+There's an obvious wart: callers now have to know about `acc`, and supply the right starting value. The fix is the wrapper: a public function with the *user's* signature that calls the accumulator engine with the correct initial value:
 
 ```racket
 ;; sum3 : List-of-numbers -> Number
@@ -125,11 +125,11 @@ There's an obvious wart: callers now have to know about `acc`, and supply the ri
 (check-expect (sum3 (list 1 2 3 4 5)) 15)
 ```
 
-The initial accumulator is always the answer for the *empty* input: `0` for sum, `1` for product, `empty` for reverse. Get that initial value wrong and every result is off — it's the single most common accumulator bug (see Gotchas).
+The initial accumulator is always the answer for the *empty* input: `0` for sum, `1` for product, `empty` for reverse. Get that initial value wrong and every result is off; it's the single most common accumulator bug (see Gotchas).
 
 ---
 
-## 4. Worked example — `my-length` in accumulator style
+## 4. Worked example: `my-length` in accumulator style
 
 Identical shape to `sum-acc`: carry the count, increment it on the way in, return it at the end. No pending `(+ 1 ...)` frames.
 
@@ -158,11 +158,11 @@ Trace: `(my-length (list "a" "b" "c" "d"))` → `(my-length-acc (list "b" "c" "d
 
 ---
 
-## 5. Worked example — `countdown`: an accumulator that builds a list
+## 5. Worked example: `countdown`, an accumulator that builds a list
 
-Accumulators can carry *lists*, not just numbers — and then the accumulator often **is** the output structure. Problem: produce `(list n n-1 ... 1)` from `n`.
+Accumulators can carry *lists*, not just numbers, and then the accumulator often **is** the output structure. Problem: produce `(list n n-1 ... 1)` from `n`.
 
-Here's the trap: `cons` adds to the **front** of a list. So if we visit `n`, then `n-1`, ... consing each one on, we'd get `(list 1 2 ... n)` — backwards! To make `n` come out *first*, `n` must be consed *last*. So the accumulator version visits `1, 2, ..., n` — counting up while building down. The recursion threads two pieces of state: `lo` (what to cons next) and `acc` (the list built so far).
+Here's the trap: `cons` adds to the **front** of a list. So if we visit `n`, then `n-1`, ... consing each one on, we'd get `(list 1 2 ... n)`, backwards! To make `n` come out *first*, `n` must be consed *last*. So the accumulator version visits `1, 2, ..., n`, counting up while building down. The recursion threads two pieces of state: `lo` (what to cons next) and `acc` (the list built so far).
 
 ```racket
 ;; countdown-acc : Nat Nat List-of-numbers -> List-of-numbers
@@ -200,13 +200,13 @@ The trace makes the counter-intuitive direction visible:
 ;;   (list 3 2 1)
 ```
 
-The element `1` — which appears *last* in the output — is consed *first*. "Build backwards, then it comes out forwards" is the mental model.
+The element `1`, which appears *last* in the output, is consed *first*. "Build backwards, then it comes out forwards" is the mental model.
 
 ---
 
-## 6. Worked example — `my-reverse`: one pass, O(n)
+## 6. Worked example: `my-reverse`, one pass, O(n)
 
-The structural way to reverse a list appends at the *end* each time — `(append (slow-reverse (rest lst)) (list (first lst)))` — which costs `O(n)` per element, `O(n²)` total. The accumulator way: visit elements left to right, cons each onto `acc`. Since cons adds to the front, `acc` ends up holding the elements in reverse order. One pass.
+The structural way to reverse a list appends at the *end* each time: `(append (slow-reverse (rest lst)) (list (first lst)))`, which costs `O(n)` per element, `O(n²)` total. The accumulator way: visit elements left to right, cons each onto `acc`. Since cons adds to the front, `acc` ends up holding the elements in reverse order. One pass.
 
 ```racket
 ;; reverse-acc : List-of-any List-of-any -> List-of-any
@@ -238,7 +238,7 @@ The structural way to reverse a list appends at the *end* each time — `(append
 ;;   (list 3 2 1)
 ```
 
-For contrast, the naive structural reverse — correct, quadratic, and the perfect example of why you should care:
+For contrast, here is the naive structural reverse. It's correct, quadratic, and the perfect example of why you should care:
 
 ```racket
 ;; --- the naive structural reverse, for contrast ---
@@ -263,9 +263,9 @@ For contrast, the naive structural reverse — correct, quadratic, and the perfe
 
 ---
 
-## 7. Worked example — tail-recursive factorial
+## 7. Worked example: tail-recursive factorial
 
-Plain `factorial` has `n` pending multiplications on the stack. The accumulator version multiplies into `acc` on the way in and returns it at the end — same answer, flat stack:
+Plain `factorial` has `n` pending multiplications on the stack. The accumulator version multiplies into `acc` on the way in and returns it at the end. Same answer, flat stack:
 
 ```racket
 ;; factorial-acc : Nat Number -> Number
@@ -281,7 +281,7 @@ Plain `factorial` has `n` pending multiplications on the stack. The accumulator 
 
 ;; factorial : Nat -> Number
 ;; n! (wrapper; note the initial accumulator is 1, the
-;; multiplicative identity — just as 0 was the additive one)
+;; multiplicative identity, just as 0 was the additive one)
 (define (factorial n) (factorial-acc n 1))
 
 (check-expect (factorial 0) 1)
@@ -304,7 +304,7 @@ Notice the initial accumulator pattern recurring: `0` for sum (additive identity
 
 ---
 
-## 8. Nuance — an accumulator need not be tail-recursive
+## 8. Nuance: an accumulator need not be tail-recursive
 
 Here's a function that threads a running total *and* builds an output list of running sums:
 
@@ -342,14 +342,14 @@ Trace:
 ;;   (list 1 3 6)
 ```
 
-`running-sums-acc` carries state forward (`acc`), but the *output list* is still assembled on the way back out — the `cons` waits for the recursive call. So: it uses an accumulator, and it is **not** tail-recursive. The two ideas overlap but are not the same:
+`running-sums-acc` carries state forward (`acc`), but the *output list* is still assembled on the way back out: the `cons` waits for the recursive call. So: it uses an accumulator, and it is **not** tail-recursive. The two ideas overlap but are not the same:
 
 | | Threads state (accumulator) | Assembles answer on the way out |
 |---|---|---|
 | `sum` | no | yes (tail: no) |
-| `sum-acc` | yes | no — tail recursive |
-| `countdown-acc` | yes | no — tail recursive |
-| `running-sums-acc` | yes | yes — NOT tail recursive |
+| `sum-acc` | yes | no; tail recursive |
+| `countdown-acc` | yes | no; tail recursive |
+| `running-sums-acc` | yes | yes; NOT tail recursive |
 
 An accumulator is about *carried state*; tail recursion is about *where the answer is assembled*. Being able to say which one a function uses, and why, is exactly the kind of nuance CS135 quizzes love.
 
@@ -357,18 +357,18 @@ An accumulator is about *carried state*; tail recursion is about *where the answ
 
 ## Gotchas
 
-- **Wrong initial accumulator.** `sum3` starting with `1` instead of `0` makes every answer off by one. The initial value is the empty-input answer — derive it, don't guess it.
+- **Wrong initial accumulator.** `sum3` starting with `1` instead of `0` makes every answer off by one. The initial value is the empty-input answer; derive it, don't guess it.
 - **Forgetting the wrapper.** If callers must supply `acc`, the design leaks. The public signature is the wrapper's; the accumulator is an implementation detail.
-- **cons order.** `(cons (first lst) acc)` reverses; `(cons n acc)` with a descending visit produces ascending output (see `countdown`). If the output comes out backwards, you're consing in the wrong visit order — don't patch it with a `reverse`, fix the visit order.
-- **Tail-recursion ≠ faster in BSL, necessarily.** In the student languages the benefit is conceptual: flat stack, no pending work. The real payoff (constant memory, no stack overflow) shows up in real Racket and other languages — but the *shape* is what exams and interviews test.
+- **cons order.** `(cons (first lst) acc)` reverses; `(cons n acc)` with a descending visit produces ascending output (see `countdown`). If the output comes out backwards, you're consing in the wrong visit order; don't patch it with a `reverse`, fix the visit order.
+- **Tail-recursion ≠ faster in BSL, necessarily.** In the student languages the benefit is conceptual: flat stack, no pending work. The real payoff (constant memory, no stack overflow) shows up in real Racket and other languages, but the *shape* is what exams and interviews test.
 - **`(or (empty? lst) ...)` short-circuits, `(+ ...)` doesn't.** When a base case needs a value, don't write an expression that evaluates it eagerly.
-- **Don't "accumulate" when there's nothing to accumulate.** A Boolean "found so far" that never changes isn't an accumulator — it's a parameter that should be a local or a branch.
+- **Don't "accumulate" when there's nothing to accumulate.** A Boolean "found so far" that never changes isn't an accumulator; it's a parameter that should be a local or a branch.
 
 ---
 
 ## Why this matters
 
-Two reasons. First, memory: a tail-recursive function processes a million-element list in constant stack space; a non-tail one needs a million frames. Real languages (Racket, OCaml, Elixir, Scala) rely on this constantly — it's the difference between a program that runs and one that dies with a stack overflow on large data. Second, clarity: an accumulator makes the *invariant* of the computation explicit. `sum-acc`'s invariant — "`acc` is the sum of everything I've already seen" — is a one-line description of the whole function, and invariants are how you reason about non-trivial programs. You'll also meet accumulators again the moment you study imperative loops: `for` loops *are* accumulator recursion wearing a costume (`i` is the accumulator, the loop body is the recursive call).
+Two reasons. First, memory: a tail-recursive function processes a million-element list in constant stack space; a non-tail one needs a million frames. Real languages (Racket, OCaml, Elixir, Scala) rely on this constantly; it's the difference between a program that runs and one that dies with a stack overflow on large data. Second, clarity: an accumulator makes the *invariant* of the computation explicit. `sum-acc`'s invariant, "`acc` is the sum of everything I've already seen", is a one-line description of the whole function, and invariants are how you reason about non-trivial programs. You'll also meet accumulators again the moment you study imperative loops: `for` loops *are* accumulator recursion wearing a costume (`i` is the accumulator, the loop body is the recursive call).
 
 ## Fun hook
 
@@ -376,4 +376,4 @@ A `for` loop in Python, Java, or C is a tail-recursive accumulator function in a
 
 ## Practice
 
-→ `assignments.md`: P5 (rewrite `sum` and `length` in accumulator style), P6 (count-up — the reverse of countdown). Full solutions in `answers.md` + `solutions.rkt`.
+→ `assignments.md`: P5 (rewrite `sum` and `length` in accumulator style), P6 (count-up, the reverse of countdown). Full solutions in `answers.md` + `solutions.rkt`.

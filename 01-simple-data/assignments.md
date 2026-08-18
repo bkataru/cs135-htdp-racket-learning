@@ -1,10 +1,10 @@
-# 01 — Simple Data: Assignments
+# 01. Simple Data: Assignments
 
 **Files:** this sheet · solutions in `answers.md` + `solutions.rkt` (don't peek until done)
 
-**How to work:** every function gets the full 6-step design recipe — data
+**How to work:** every function gets the full 6-step design recipe: data
 definition, signature, purpose, examples (`check-expect`/`check-within`
-written *before* the body), template, body — then run your file in DrRacket
+written *before* the body), template, body; then run your file in DrRacket
 or from the CLI with `racket YOURFILE.rkt`. The CLI prints every top-level
 expression's value, so the printed output *is* your proof.
 
@@ -14,14 +14,14 @@ expression's value, so the printed output *is* your proof.
   out loud as you go.
 - Homework problems: solo, full recipe in writing, all tests passing. If you
   get stuck for more than ~15 minutes, write down *where* you're stuck and
-  move on — the note is part of the homework.
+  move on; the note is part of the homework.
 - Never use `if` where `cond` fits better, never write
   `(if p #true #false)`, and always ask: *what data is this?* before writing
   code.
 
 ---
 
-## Part A — In-class (guided)
+## Part A: In-class (guided)
 
 ### A1. Bare expressions (warm-up)
 
@@ -45,7 +45,7 @@ predict the value before running it:
 ### A3. `strictly-between?`
 
 **Spec:** Given `x`, `lo`, `hi`, produce `#true` if `x` is *strictly* between
-`lo` and `hi` — i.e., `lo < x < hi` with **both** inequalities exclusive.
+`lo` and `hi`, i.e., `lo < x < hi` with **both** inequalities exclusive.
 This is the exclusive sibling of lesson 02's `in-range?`.
 
 - Signature: `strictly-between? : Number Number Number -> Boolean`
@@ -59,7 +59,7 @@ This is the exclusive sibling of lesson 02's `in-range?`.
 ### A4. `one-or-three-true?`
 
 **Spec:** Given three Booleans, produce `#true` if **exactly one** or
-**exactly three** of them are `#true`. (The "odd number of trues" predicate —
+**exactly three** of them are `#true`. (The "odd number of trues" predicate,
 the generalization of `xor` from lesson 02.)
 
 - Signature: `one-or-three-true? : Boolean Boolean Boolean -> Boolean`
@@ -80,7 +80,7 @@ the generalization of `xor` from lesson 02.)
 - Examples: `(cube 2)` → 8, `(cube 3)` → 27, `(cube -2)` → -8
 - Requirement: write **all six recipe steps in comments** (data definition,
   signature, purpose, examples, template, body), implement the body using
-  `sqr` (function composition — `cube` calls `sqr`), and finish with 3
+  `sqr` (function composition, `cube` calls `sqr`), and finish with 3
   `check-expect`s. This is the recipe-under-supervision drill; the tutor
   will watch you narrate each step.
 
@@ -92,7 +92,7 @@ the generalization of `xor` from lesson 02.)
 - Signature: `sign : Number -> Symbol`
 - Examples: `(sign -5)` → `'negative`, `(sign 0)` → `'zero`, `(sign 5)` → `'positive`
 - Requirement: use `cond` with `else` for the last clause; 3 `check-expect`s.
-  Note the answer type is **Symbol**, not String — the `'` is part of the
+  Note the answer type is **Symbol**, not String; the `'` is part of the
   value and part of the expected values in your tests.
 
 ### A7. `initials` and `shout`
@@ -112,7 +112,7 @@ the generalization of `xor` from lesson 02.)
 
 ---
 
-## Part B — Homework (solo)
+## Part B: Homework (solo)
 
 ### B1. `distance-2d`
 
@@ -123,18 +123,18 @@ produce the Euclidean distance between them: `√((x1−x2)² + (y1−y2)²)`.
 - Examples: `(distance-2d 0 0 3 4)` → `5`, `(distance-2d 1 1 1 1)` → `0`,
   `(distance-2d 0 0 5 12)` → `13`
 - Requirement: 3 `check-expect`s (use `check-within` for any case where the
-  root is irrational — think about which).
+  root is irrational; think about which).
 
 ### B2. `is-teen?`
 
-**Spec:** Given an age, produce `#true` if it is in the teens — 13 through
+**Spec:** Given an age, produce `#true` if it is in the teens, 13 through
 19, **inclusive**.
 
 - Signature: `is-teen? : Number -> Boolean`
 - Examples: `(is-teen? 13)` → `#true`, `(is-teen? 19)` → `#true`,
   `(is-teen? 12)` → `#false`, `(is-teen? 20)` → `#false`
 - Requirement: 4 `check-expect`s, and a one-sentence purpose comment that
-  says *inclusive* — the boundaries are the whole point.
+  says *inclusive*; the boundaries are the whole point.
 
 ### B3. `donut-area` (composition)
 
@@ -145,20 +145,20 @@ circle area.
 - Signature: `donut-area : Number Number -> Number`
 - Examples: `(donut-area 2 1)` → `9.42477`, `(donut-area 3 0)` → `28.27431`
 - Requirement: define `circle-area` first (use `3.14159`), then implement
-  `donut-area` by **calling `circle-area` twice** — no copying the formula.
+  `donut-area` by **calling `circle-area` twice**, not copying the formula.
   Use `check-within` (tolerance `0.001`) since the values are inexact.
 
 ### B4. `days-in-month`
 
-**Spec:** Given a month number 1–12, produce how many days it has (ignore
-leap years — February is 28).
+**Spec:** Given a month number 1 to 12, produce how many days it has (ignore
+leap years; February is 28).
 
 - Signature: `days-in-month : Number -> Number`
 - Examples: `(days-in-month 1)` → `31`, `(days-in-month 2)` → `28`,
   `(days-in-month 4)` → `30`, `(days-in-month 12)` → `31`
 - Requirement: one `cond`, no `if`; use `or`-of-`=` clauses exactly like
   lesson 04's `season`. Decide deliberately what to do for inputs outside
-  1–12 (return `0` is a fine choice — state it in the purpose comment). 4
+  1 to 12 (returning `0` is a fine choice; state it in the purpose comment). 4
   `check-expect`s.
 
 ### B5. `fizzbuzz-word`
@@ -173,7 +173,7 @@ leap years — February is 28).
 - Signature: `fizzbuzz-word : Number -> String`
 - Examples: `(fizzbuzz-word 15)` → `"fizzbuzz"`, `(fizzbuzz-word 9)` →
   `"fizz"`, `(fizzbuzz-word 10)` → `"buzz"`, `(fizzbuzz-word 7)` → `"7"`
-- Requirement: 5 `check-expect`s — one per case plus a second non-multiple
+- Requirement: 5 `check-expect`s, one per case plus a second non-multiple
   case. **Think hard about clause order**: if the "divisible by 3" clause
   comes first, what happens to 15? Write the purpose comment, then the tests,
   then the body.
@@ -186,9 +186,9 @@ leap years — February is 28).
 - Signature: `vowel? : Character -> Boolean`
 - Examples: `(vowel? #\a)` → `#true`, `(vowel? #\e)` → `#true`,
   `(vowel? #\b)` → `#false`, `(vowel? #\A)` → `#false` (uppercase is out of
-  scope — state that in the purpose comment)
+  scope; state that in the purpose comment)
 - Requirement: build it with one big `or` of `char=?` comparisons (no
-  `cond` needed — it's a single Boolean expression). 4 `check-expect`s.
+  `cond` needed; it's a single Boolean expression). 4 `check-expect`s.
 
 ### B7. `username` (challenge)
 
@@ -199,10 +199,10 @@ character of the first name (lowercased) followed by the entire last name
 - Signature: `username : String String -> String`
 - Examples: `(username "Aaron" "Turner")` → `"aturner"`,
   `(username "Grace" "Hopper")` → `"ghopper"`
-- Requirement: combine `substring`, `string-downcase`, and `string-append` —
+- Requirement: combine `substring`, `string-downcase`, and `string-append`:
   one expression, no helper needed. 2 `check-expect`s.
 
-**Stretch (optional):** `initials3 : String String String -> String` — first,
+**Stretch (optional):** `initials3 : String String String -> String`: first,
 middle, last → three initials: `(initials3 "Alan" "Mathison" "Turing")` →
 `"AMT"`.
 

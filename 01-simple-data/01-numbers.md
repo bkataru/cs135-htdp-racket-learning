@@ -1,9 +1,9 @@
-# 01 — Numbers: The First Data Type
+# 01. Numbers: The First Data Type
 
 **File:** `01-numbers.md` · **Code:** `01-numbers.rkt` (verified: `racket 01-numbers.rkt`, EXIT:0)
 
 Before you can write a single program that means anything, you need to know what a
-*number* is in Racket — and that turns out to be richer than in most languages.
+*number* is in Racket, and that turns out to be richer than in most languages.
 Racket has **exact** numbers (fractions that never lose precision), **inexact**
 numbers (floating point), and a whole family of operators for dividing, squaring,
 and comparing them. This lesson teaches the number toolbox *and* the single most
@@ -21,7 +21,7 @@ By the end of this lesson you will be able to:
 3. Evaluate any nested arithmetic expression by hand using substitution, one
    step at a time.
 4. Use the full arithmetic toolbox: `+ - * / sqr sqrt expt abs min max`.
-5. Explain exactly what `quotient`, `remainder`, and `modulo` do — including on
+5. Explain exactly what `quotient`, `remainder`, and `modulo` do, including on
    negative inputs, where most people get it wrong.
 6. Package a computation into a first function with `define` (full recipe comes
    in lesson 03).
@@ -32,14 +32,14 @@ By the end of this lesson you will be able to:
 
 Racket has exactly one syntax rule. Not "mostly one". One.
 
-> **Everything is `(thing thing thing ...)`** — the first thing inside the
+> **Everything is `(thing thing thing ...)`**: the first thing inside the
 > parentheses is *what to do*, everything after it is an *input*.
 
 ```racket
 (+ 1 2)              ; => 3        (+ is the operator, 1 and 2 are inputs)
 (* 3 4)              ; => 12
 (sqrt 16)            ; => 4
-(sqrt 2)             ; => 1.4142135623730951   (inexact — see Section 2)
+(sqrt 2)             ; => 1.4142135623730951   (inexact, see Section 2)
 ```
 
 There is **no** `2 + 3` in Racket. Ever. For any operator, function, or keyword
@@ -71,7 +71,7 @@ talk about that now.
 
 ---
 
-## 2. Exact vs. inexact numbers — Racket's superpower
+## 2. Exact vs. inexact numbers: Racket's superpower
 
 Every number in Racket is one of two kinds:
 
@@ -87,19 +87,19 @@ And here's the surprise that flips the usual story on its head:
 > `157/50`. There is no floating point in sight until you explicitly ask for
 > it.
 
-`1/2` is not "one divided by two" as a computation you have to do — it is a
+`1/2` is not "one divided by two" as a computation you have to do; it is a
 *first-class value*, a single number. And in BSL it prints as `0.5`, because
 it *has* a terminating decimal expansion:
 
 ```racket
 3                     ; exact integer
-3.0                   ; BSL reads this as the exact value 3 — no rounding!
-1/2                   ; exact rational — prints as 0.5 (its decimal form)
+3.0                   ; BSL reads this as the exact value 3. No rounding!
+1/2                   ; exact rational, prints as 0.5 (its decimal form)
 -7
 3.14159               ; exact too: the rational 157/50
 ```
 
-Don't take my word for it — ask the language:
+Don't take my word for it; ask the language:
 
 ```racket
 ;; Proof that decimal literals are exact in this BSL:
@@ -107,12 +107,12 @@ Don't take my word for it — ask the language:
 (exact? 0.5)          ; => #true
 (exact? 3.14)         ; => #true
 (= 0.1 1/10)          ; => #true    same exact value
-(+ 0.1 0.2)           ; => 0.3      EXACTLY 0.3 — no float drift
+(+ 0.1 0.2)           ; => 0.3      EXACTLY 0.3, no float drift
 ```
 
 `(+ 0.1 0.2)` is *exactly* `0.3`. In most languages this is the classic
 floating-point gotcha (you get `0.30000000000000004`); in BSL it's exact.
-That's the "repeating-decimal" behavior of the Beginning Student reader — a
+That's the "repeating-decimal" behavior of the Beginning Student reader, a
 deliberate teaching design: you get exact arithmetic by default, so you never
 fight rounding errors while learning the fundamentals.
 
@@ -128,12 +128,12 @@ floating-point value is to ask for it:
 ```
 
 So where does genuine inexactness come from? Operations whose results can't
-be exact — square roots of non-perfect-squares, for instance — and once an
+be exact, such as square roots of non-perfect-squares. And once an
 inexact value enters a computation, it spreads:
 
 ```racket
 ;; Inexactness enters through operations that can't be exact
-;; (irrational results) — and once in, it spreads:
+;; (irrational results), and once in, it spreads:
 (sqrt 2)              ; => #i1.4142135623730951   genuinely inexact
 (+ 1/2 (sqrt 2))      ; => #i1.9142135623730951   exact + inexact => inexact
 ```
@@ -143,13 +143,13 @@ The mixing rule is one line and worth memorizing:
 > **Exact + Inexact → Inexact.** If any input to an arithmetic operation is
 > genuinely inexact, the result is inexact.
 
-(In the CLI, inexact values print with a `#i` prefix, e.g. `#i1.4142135623730951`
-— that's the command line being explicit that the value is inexact. DrRacket's
+(In the CLI, inexact values print with a `#i` prefix, e.g. `#i1.4142135623730951`;
+that's the command line being explicit that the value is inexact. DrRacket's
 interactions window omits the prefix.)
 
 Why does this matter? Because exact arithmetic **stays exact forever**, and
-inexact arithmetic quietly accumulates rounding error. A fraction like `1/3`
-cannot be represented exactly in floating point — try it in any other language
+inexact arithmetic silently accumulates rounding error. A fraction like `1/3`
+cannot be represented exactly in floating point; try it in any other language
 and you'll get `0.3333333333333333`. Racket just... keeps it as `1/3`. CS135
 students routinely use this to their advantage: computations on money or
 geometry stay exact until the very last step, when you explicitly convert with
@@ -161,7 +161,7 @@ geometry stay exact until the very last step, when you explicitly convert with
 
 This is the single most powerful teaching tool in the whole course, so we stop
 and give it real estate. **Every expression in Racket reduces to a value by
-substitution — exactly like algebra.**
+substitution, exactly like algebra.**
 
 Consider `(+ 2 (* 3 4))`. To evaluate it you can't add `2` to anything until you
 know what `(* 3 4)` is. So you evaluate the inner expression first:
@@ -184,7 +184,7 @@ value:
 (* (+ 1 1) (+ 2 2))  ; => 8
 ```
 
-When you write your own functions later, the *same rule* applies — a function
+When you write your own functions later, the *same rule* applies: a function
 call is replaced by its body with the parameters swapped for the arguments:
 
 ```racket
@@ -198,8 +198,8 @@ call is replaced by its body with the parameters swapped for the arguments:
 > **Why we drill this:** every recursive program you write in this course is
 > just this substitution rule applied over and over. There is no separate
 > "recursion model" to learn later. If you can substitute, you can debug
-> anything. Get comfortable doing these traces by hand — on paper, in comments,
-> wherever — for every new function.
+> anything. Get comfortable doing these traces by hand (on paper, in comments,
+> wherever) for every new function.
 
 ---
 
@@ -243,7 +243,7 @@ Two subtleties worth noting:
 `/` gives you exact division, but programmers constantly need *integer*
 division: "how many whole times does 5 fit into 17, and what's left over?"
 That's what this trio is for. They are the workhorses of digit extraction,
-clock arithmetic, hashing, and — later in this course — recursion on natural
+clock arithmetic, hashing, and, later in this course, recursion on natural
 numbers.
 
 ```racket
@@ -267,7 +267,7 @@ inputs they deliberately disagree, and this is a classic exam gotcha:
 | `(remainder -17 5)` | `-2` | keeps the sign of the **dividend** (n) |
 | `(modulo -17 5)` | `3` | keeps the sign of the **divisor** (d) |
 
-There is also an iron invariant that always holds — use it to sanity-check any
+There is also an iron invariant that always holds; use it to sanity-check any
 division work:
 
 ```racket
@@ -278,7 +278,7 @@ division work:
 That reads as: **n = d × quotient + remainder**. If you ever doubt what a
 division result should be, check this equation.
 
-### Digit extraction — the classic use
+### Digit extraction: the classic use
 
 `quotient`/`remainder` by 10 peel a number apart digit by digit:
 
@@ -290,7 +290,7 @@ division result should be, check this equation.
 ```
 
 This "divide by 10, take the remainder" pattern is how you'll later implement
-functions like "sum the digits of a number" — and it's the *exact same* pattern
+functions like "sum the digits of a number", and it's the *exact same* pattern
 you'll use on lists of digits in the lists unit.
 
 ---
@@ -300,9 +300,9 @@ you'll use on lists of digits in the lists unit.
 From here on, every function gets the **design recipe** treatment: data
 definition → signature → purpose → examples → template → body. For simple
 data the template step is nearly trivial (there's nothing to destructure), but
-we write it anyway — the habit is what scales to complex data later.
+we write it anyway; the habit is what scales to complex data later.
 
-### Example 1 — `circle-area`
+### Example 1: `circle-area`
 
 **Problem:** Given a circle's radius, produce its area.
 
@@ -327,7 +327,7 @@ we write it anyway — the habit is what scales to complex data later.
 
 **Output:** `(circle-area 2)` → `12.56636`
 
-### Example 2 — `hypotenuse`
+### Example 2: `hypotenuse`
 
 **Problem:** Given the two legs of a right triangle, produce the hypotenuse.
 
@@ -353,7 +353,7 @@ we write it anyway — the habit is what scales to complex data later.
 
 **Output:** `(hypotenuse 3 4)` → `5`
 
-### Example 3 — `average3`
+### Example 3: `average3`
 
 **Problem:** Given three numbers, produce their mean.
 
@@ -372,7 +372,7 @@ we write it anyway — the habit is what scales to complex data later.
 
 **Output:** `(average3 1 2 3)` → `2`
 
-### Example 4 — `compound-interest`
+### Example 4: `compound-interest`
 
 **Problem:** Given principal, annual rate (as a decimal), and years, produce
 the account balance after compound interest.
@@ -386,10 +386,10 @@ the account balance after compound interest.
 ```
 
 **Output:** `(compound-interest 1000 0.05 2)` → `1102.5`. (With BSL's exact
-rationals, `1.05` is `21/20` and the whole computation is exact — the
+rationals, `1.05` is `21/20` and the whole computation is exact; the
 `check-within` is the safe habit, not a necessity here; see Section 7.)
 
-### Example 5 — `distance-1d`
+### Example 5: `distance-1d`
 
 **Problem:** Given two positions on a number line, produce the distance
 between them.
@@ -404,10 +404,10 @@ between them.
 ```
 
 **Output:** `(distance-1d 3 10)` → `7` and `(distance-1d 10 3)` → `7`. The
-`abs` makes it symmetric — order of arguments doesn't matter. That's the
+`abs` makes it symmetric; order of arguments doesn't matter. That's the
 definition of a distance.
 
-### Example 6 — `discriminant`
+### Example 6: `discriminant`
 
 **Problem:** Given the coefficients `a b c` of a quadratic `ax² + bx + c`,
 produce `b² − 4ac` (the discriminant, which tells you how many real roots the
@@ -422,7 +422,7 @@ quadratic has: positive → two, zero → one, negative → none).
 ```
 
 **Output:** `(discriminant 1 -5 6)` → `1`, `(discriminant 1 0 -4)` → `16`,
-`(discriminant 2 4 2)` → `0`. (The last one is the "exactly one root" case —
+`(discriminant 2 4 2)` → `0`. (The last one is the "exactly one root" case;
 note the `-4ac` term: use `(* 4 a c)`, not `(* 4 a) c`.)
 
 ---
@@ -438,7 +438,7 @@ important habit in the course (after the design recipe itself):
 ```
 
 - `check-expect` asks: "does this expression produce *exactly* this value?"
-  Use it when the expected result is exact — integers, fractions, exact roots.
+  Use it when the expected result is exact: integers, fractions, exact roots.
 - `check-within` asks: "is this expression within `tolerance` of this value?"
   Use it whenever floating-point arithmetic is involved. `(circle-area 2)` is
   inexact, so comparing it to `12.56636` *exactly* would be fragile; the
@@ -453,7 +453,7 @@ common source of "my tests fail randomly" confusion in week one.
 ## Gotchas
 
 1. **`(/ 1 3)` is not `0.333...`.** It's the exact fraction `1/3`. If you
-   expected a decimal, you need `(exact->inexact (/ 1 3))` — writing
+   expected a decimal, you need `(exact->inexact (/ 1 3))`; writing
    `1.0/3` won't help, because in BSL `1.0` is itself exact.
 2. **`2 + 3` doesn't parse.** Prefix notation is not optional. Every operator
    goes first. If DrRacket highlights something weird, check the order of your
@@ -466,30 +466,30 @@ common source of "my tests fail randomly" confusion in week one.
    `(+ 1/2 (sqrt 2))` gives an inexact result. If you need exact answers,
    keep everything exact until the final step, and convert with
    `exact->inexact` only at the end.
-6. **The invariant `n = d * quotient + remainder`** — if your digit math
+6. **The invariant `n = d * quotient + remainder`:** if your digit math
    looks off, check it against this equation before debugging anything else.
 7. **CLI prints inexact numbers with a `#i` prefix** (`#i1.4142135623730951`).
-   That's normal — it's the CLI being explicit, not a bug.
+   That's normal; it's the CLI being explicit, not a bug.
 
 ---
 
 ## Why this matters
 
-Every program — a calculator, a physics sim, a game engine, a database — is
+Every program (a calculator, a physics sim, a game engine, a database) is
 ultimately arithmetic over numbers, and the two ideas in this lesson (exact vs
 inexact, evaluation by substitution) are the foundation everything else sits
 on. The substitution rule, in particular, is the *one* debugging tool you will
 use every single session for the rest of this course: when a function returns
 something unexpected, you trace by hand, substituting step by step, until the
 wrong step announces itself. And exact rational arithmetic is a genuine Racket
-superpower — later, when other students' floating-point money calculations
+superpower. Later, when other students' floating-point money calculations
 drift by a cent, yours won't.
 
 ## Fun hook
 
 `quotient`/`remainder` by 10 is literally how a digital clock counts time, how
 credit-card numbers are checksummed, and how your computer's hash table finds
-your data. And here's a party trick: Racket computes `2^1024` **exactly** —
+your data. And here's a party trick: Racket computes `2^1024` **exactly**;
 try `(expt 2 1024)` in DrRacket. That's a 309-digit number, and the language
 doesn't blink. In most languages that overflows instantly. Exact arithmetic
 isn't a classroom nicety; it's a feature you'll keep discovering uses for.
@@ -501,7 +501,7 @@ isn't a classroom nicety; it's a feature you'll keep discovering uses for.
 - Re-run `01-numbers.rkt` and read the CLI output. Every printed value should
   match the `; =>` comment above it.
 - Do the bare-expression drills from the assignment sheet: "area of a circle
-  with radius 7", "hypotenuse of a 3-4-5 triangle" — as *expressions*, no
+  with radius 7", "hypotenuse of a 3-4-5 triangle", as *expressions*, no
   `define` needed.
 - Hand-trace `(compound-interest 1000 0.05 2)` by substitution before you
   check the output. Substitution is a skill; drills are how it becomes reflex.

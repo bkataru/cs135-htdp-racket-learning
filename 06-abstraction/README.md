@@ -1,6 +1,6 @@
-# Unit 06 — Abstraction Through Local Definitions, Part 1
+# Unit 06: Abstraction Through Local Definitions, Part 1
 
-> **Syllabus block:** Abstraction Through Local Definitions — 9h total
+> **Syllabus block:** Abstraction Through Local Definitions (9h total)
 > across Units 06 and 08. This unit (06) covers the *mechanics*:
 > `local`, `lambda`, and functions that produce functions. Unit 08
 > (HOF Abstraction) covers the *payoff*: `map`/`filter`/`foldr` and
@@ -11,7 +11,7 @@
 The pivot of the course. Up to now Aaron wrote functions that consumed
 data and produced data. In this unit, functions themselves become
 values: nameable, passable, and producible. That's the load-bearing idea
-for everything after — higher-order functions, parametric polymorphism,
+for everything after: higher-order functions, parametric polymorphism,
 and (later, in any real PL) callbacks, factories, and configuration.
 
 Three concept files, one new language level each:
@@ -23,14 +23,14 @@ Three concept files, one new language level each:
 | `03-closures.md` / `.rkt` | Functions that produce functions: factories, captured environments, currying flavor | **ISL+** | (uses `lambda`) |
 
 **Language-level rule to hammer home:** BSL rejects `local` and BSL/ISL
-reject `lambda`. Each level is a deliberate unlock — the reader headers
+reject `lambda`. Each level is a deliberate unlock; the reader headers
 in the `.rkt` files are the switch.
 
 ## Prerequisites
 
-- Units 01–05: BSL data definitions, `define`, `cond`, structs,
+- Units 01 to 05: BSL data definitions, `define`, `cond`, structs,
   lists, structural recursion. In particular, comfort with the design
-  recipe — every example in this unit is a design-recipe walkthrough.
+  recipe; every example in this unit is a design-recipe walkthrough.
 - `foldr` is used freely (ISL unlocks it); a quick re-read of
   `08-hof-abstraction/01-map-filter.md` §1 is enough warm-up.
 
@@ -67,34 +67,34 @@ DrRacket teaching value only).
 
 ## Suggested sessions (~4.5h of the 9h block)
 
-1. **Session A (1.5h):** `01-local.md` — naming intermediates, block
+1. **Session A (1.5h):** `01-local.md`: naming intermediates, block
    structure, encapsulation via local helpers, shadowing. Do in-class
-   problems 1–4.
-2. **Session B (1.5h):** `02-lambda.md` — anonymous functions, the two
+   problems 1 to 4.
+2. **Session B (1.5h):** `02-lambda.md`: anonymous functions, the two
    define forms, lambdas with `map`/`filter`/`foldr`, when-to-name.
-   In-class problems 5–6.
-3. **Session C (1.5h):** `03-closures.md` — factories, "remembers its
-   environment", currying flavor. In-class problems 7–8 + homework
-   set (problems 9–16 as take-home; homework 16 is the stretch).
+   In-class problems 5 to 6.
+3. **Session C (1.5h):** `03-closures.md`: factories, "remembers its
+   environment", currying flavor. In-class problems 7 to 8 + homework
+   set (problems 9 to 16 as take-home; homework 16 is the stretch).
 4. Homework review, then hand off to Unit 08 (`08-hof-abstraction`)
    for `map`/`filter`/`foldr` as first-class abstractions and
    parametric data definitions.
 
 ## Gotchas this unit pre-empts
 
-- BSL/ISL reject the new syntax — wrong reader header = confusing
+- BSL/ISL reject the new syntax; wrong reader header = confusing
   errors (`local: undefined`, `lambda: undefined`).
 - `local` definitions are mutually visible: a define whose body mentions
   its own name errors (`local variable used before its definition`).
-- `((lambda (x) ...) arg)` — two pairs of parentheses, the #1 lambda
+- `((lambda (x) ...) arg)`: two pairs of parentheses, the #1 lambda
   typo.
 - A factory call is not the final call: `(make-adder 5)` is a function,
   not a number; apply it with a second pair of parentheses.
-- `(lambda () ...)` is illegal in ISL+ — at least one parameter required.
+- `(lambda () ...)` is illegal in ISL+: at least one parameter required.
 
 ## Fun fact to open the unit with
 
-The syllabus block is the biggest of the course (9h) — and it's the
+The syllabus block is the biggest of the course (9h), and it's the
 block where Aaron stops writing "programs that shuffle data" and starts
 writing "programs that *build* programs." That's also literally how the
 unit title works: *abstraction* (naming what varies) *through local

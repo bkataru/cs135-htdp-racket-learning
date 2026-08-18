@@ -133,7 +133,7 @@
 ;; The node itself contributes one level; below it, the tree
 ;; extends as deep as its TALLER child.  Hence max, not +.
 ;; (Adding the two child heights would double-count shared
-;; levels -- a classic trap.)
+;; levels; a classic trap.)
 
 ;; ------------------------------------------------------------
 ;; Section 6. tree-count-nodes and tree-count-leaves
@@ -170,7 +170,7 @@
              (tree-count-leaves (node-right t)))]))
 
 ;; NOTE the extra clause!  The template has two clauses, but
-;; "leaf" is not a separate case of the DATA -- it is a node
+;; "leaf" is not a separate case of the DATA; it is a node
 ;; with two empty children.  We special-case it by inspecting
 ;; the node's children.  This is the standard trick for
 ;; "count the interesting nodes" functions.
@@ -193,7 +193,7 @@
              (tree-product (node-left t))
              (tree-product (node-right t)))]))
 
-;; The base case is 1, not 0 -- multiplying by 0 would zero
+;; The base case is 1, not 0; multiplying by 0 would zero
 ;; out every tree.  Same lesson as product over a list.
 
 ;; ------------------------------------------------------------
@@ -303,7 +303,7 @@
 ;; Read the else-clause as: "everything on the left, then my
 ;; value, then everything on the right."  append glues the
 ;; three pieces.  On t2 (a proper BST shape) this produces a
-;; sorted list -- that is not an accident, and we will use it
+;; sorted list.  That is not an accident, and we will use it
 ;; in the BST assignments.
 
 ;; Substitution trace for (tree->list t1):

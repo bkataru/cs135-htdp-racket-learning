@@ -1,13 +1,13 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname syntax-evaluation) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =====================================================================
-;; Unit 03, File 01 — Evaluation: prefix notation and substitution
+;; Unit 03, File 01: Evaluation: prefix notation and substitution
 ;; Language level: Beginning Student (BSL)
 ;; Run with: racket 01-evaluation.rkt
 ;;
 ;; Every top-level expression below prints its value. Before you run the
 ;; file, PREDICT each printed value by hand. That prediction habit is
-;; the single most valuable skill in this whole course.
+;; the most important skill in this whole course.
 ;; =====================================================================
 
 ;; ---------------------------------------------------------------
@@ -21,7 +21,7 @@
 (- 10 3)               ; 10 - 3
 (/ 10 2)               ; 10 / 2
 (sqrt 16)              ; square root is a function like any other
-(sqrt 2)               ; inexact result — fine
+(sqrt 2)               ; inexact result, which is fine
 
 ;; ---------------------------------------------------------------
 ;; 2. One operator, any number of operands
@@ -33,7 +33,7 @@
 (+ 1/2 1/3)            ; exact rational arithmetic stays exact
 
 ;; ---------------------------------------------------------------
-;; 3. No operator precedence — the parentheses ARE the precedence
+;; 3. No operator precedence: the parentheses ARE the precedence
 ;; ---------------------------------------------------------------
 ;; In infix, "2 + 3 * 4" is ambiguous: (2+3)*4 or 2+(3*4)?
 ;; In BSL you write the grouping you mean, explicitly. There is no
@@ -42,7 +42,7 @@
 (* (+ 2 3) 4)          ; (2 + 3) * 4
 (- (* 5 5) (* 4 4))    ; 25 - 16
 (/ (+ 6 2) 2)          ; (6 + 2) / 2
-(expt 2 10)            ; 2^10 — same shape as everything else
+(expt 2 10)            ; 2^10, same shape as everything else
 
 ;; ---------------------------------------------------------------
 ;; 4. Every value is an expression
@@ -130,7 +130,7 @@ course
 ;; ---------------------------------------------------------------
 ;; 9. if: exactly one condition, exactly two branches
 ;; ---------------------------------------------------------------
-;; Shape: (if <condition> <if-true> <if-false>) — no more, no less.
+;; Shape: (if <condition> <if-true> <if-false>), no more, no less.
 (if (> 5 3) "yes" "no")
 (define (abs-val x)
   (if (< x 0)
@@ -146,7 +146,7 @@ course
 ;; = 5
 
 ;; if is a SPECIAL FORM: only the chosen branch is evaluated.
-;; The branch that is NOT chosen never runs — even if running it
+;; The branch that is NOT chosen never runs, even if running it
 ;; would crash. No ordinary function could do this for you.
 (if #false (/ 1 0) 42)      ; => 42, no "division by zero" error
 
@@ -181,7 +181,7 @@ course
 ;; 11. check-expect: let DrRacket verify your substitution
 ;; ---------------------------------------------------------------
 ;; check-expect does not fail the CLI run (racket file.rkt exits 0
-;; either way) — it is for DrRacket's green/red feedback. The printed
+;; either way). It is for DrRacket's green/red feedback. The printed
 ;; values below are your real CLI proof.
 (check-expect (double 5) 10)
 (check-expect (abs-val -7) 7)
@@ -200,7 +200,7 @@ course
 ;; ---------------------------------------------------------------
 ;; DrRacket highlights the matching pair when the cursor touches any
 ;; parenthesis. Nested expressions are read from the innermost pair
-;; outward — never "left to right".
+;; outward, never "left to right".
 (+ (* 2 (+ 3 4)) (/ (- 10 2) 4))
 ;; = (+ (* 2 7) (/ 8 4))
 ;; = (+ 14 2)

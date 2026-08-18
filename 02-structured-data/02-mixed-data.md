@@ -1,4 +1,4 @@
-# 02 — Mixed Data: When a Value Is "One Of" Several Types
+# 02: Mixed Data: When a Value Is "One Of" Several Types
 
 **File:** `02-mixed-data.rkt` (run it: `racket 02-mixed-data.rkt`) · **Time:** ~1.5 h
 
@@ -17,7 +17,7 @@ By the end of this lesson you can:
 - Use the built-in type predicates `number?`, `string?`, `boolean?`, `symbol?`
   as clause questions, exactly like struct predicates.
 - Predict what happens (and why) when a clause's question can't handle another
-  case's values — and order your clauses safely.
+  case's values, and order your clauses safely.
 
 ## The Problem: One Value, Several Possible Shapes
 
@@ -36,8 +36,8 @@ Here is the notation, exactly as you'll write it every time:
 
 ```racket
 ;; A Shape is one of:
-;; - (make-circle Number)      -- a circle; field is the radius
-;; - (make-square Number)      -- a square; field is the side length
+;; - (make-circle Number): a circle; field is the radius
+;; - (make-square Number): a square; field is the side length
 
 (define-struct circle (radius))
 (define-struct square (side))
@@ -53,7 +53,7 @@ Here is the notation, exactly as you'll write it every time:
 
 Three pieces of notation to internalize:
 
-- `;; A Shape is one of:` — the headline: "values of type Shape come in more
+- `;; A Shape is one of:` is the headline: "values of type Shape come in more
   than one flavor."
 - One bullet per flavor. Each bullet names a *constructor pattern* with
   placeholder types for its fields: `(make-circle Number)` means "any value
@@ -61,10 +61,10 @@ Three pieces of notation to internalize:
 - The `--` trailing comment gives the **interpretation** of the case: what that
   flavor *means*. Same job as `interp.` in a plain struct data definition.
 
-`square?` on a circle is `#false` — the predicates are what make mixed data
+`square?` on a circle is `#false`; the predicates are what make mixed data
 manageable. Every case gets a question you can ask a value.
 
-## 2. THE Key Skill: Deriving the Template from the Data Definition
+## 2. The Assessed Skill: Deriving the Template from the Data Definition
 
 This is the one thing the exam will hammer. It's also completely mechanical.
 Look at the two sides:
@@ -81,11 +81,11 @@ rule converts this data definition…
 
 ```racket
 ;; A Shape is one of:
-;; - (make-circle Number)      -- a circle; field is the radius
-;; - (make-square Number)      -- a square; field is the side length
+;; - (make-circle Number): a circle; field is the radius
+;; - (make-square Number): a square; field is the side length
 ```
 
-…into this skeleton *before you've thought about a single computation* — here
+…into this skeleton *before you've thought about a single computation*; here
 is the exact comment block from `02-mixed-data.rkt`:
 
 ```racket
@@ -107,10 +107,10 @@ Every part of the skeleton's *shape* came from the comment. The only thing left
 is the thinking: what goes in the dots. That's the entire design recipe for
 mixed data, in one paragraph:
 
-> **Write the data definition. Copy it into a `cond` skeleton — one clause per
+> **Write the data definition. Copy it into a `cond` skeleton, one clause per
 > case, predicate as question, selectors listed in the body. Fill in the dots.**
 
-Writing that skeleton as a comment first is a habit worth keeping — it's also
+Writing that skeleton as a comment first is a habit worth keeping; it's also
 exactly what your grader wants to see when they read your code.
 
 ## 3. Worked Example 1: area of a shape
@@ -120,7 +120,7 @@ exactly what your grader wants to see when they read your code.
 
 **Recipe steps.**
 1. *Data definition:* the `one of` comment above.
-2. *Template:* the skeleton above — two clauses, `circle?`/`square?` questions.
+2. *Template:* the skeleton above, with two clauses and `circle?`/`square?` questions.
 3. *Body (circle clause):* needs `radius` → `(circle-radius s)`; area is
    `(* pi (sqr (circle-radius s)))`.
 4. *Body (square clause):* needs `side` → `(square-side s)`; area is
@@ -159,7 +159,7 @@ The cond asks `circle?` first; it's `#true`, so it takes that branch and the
 **Problem.** `shape-description : Shape -> String` producing e.g.
 `"a circle of radius 2"` or `"a square of side 5"`.
 
-**Recipe steps.** Same template — new bodies. Each clause's answer must be a
+**Recipe steps.** Same template, new bodies. Each clause's answer must be a
 string; `number->string` converts the field before `string-append` mixes it in.
 
 **Code** (from `02-mixed-data.rkt`):
@@ -179,7 +179,7 @@ string; `number->string` converts the field before `string-append` mixes it in.
 
 Note the *discipline*: in the circle clause you only ever use `circle-radius`;
 in the square clause, only `square-side`. Using the wrong case's selector in a
-clause is a logic error waiting to happen — the template keeps you honest.
+clause is a logic error waiting to happen; the template keeps you honest.
 
 ## 5. A Three-Case Union: circle, rect, triangle
 
@@ -189,9 +189,9 @@ Same drill, one more clause:
 (define-struct rect (width height))
 (define-struct triangle (base height))
 ;; A Shape3 is one of:
-;; - (make-circle Number)          -- radius
-;; - (make-rect Number Number)     -- width, height
-;; - (make-triangle Number Number) -- base, height
+;; - (make-circle Number):         radius
+;; - (make-rect Number Number):    width, height
+;; - (make-triangle Number Number): base, height
 
 (define (area3 s)
   (cond
@@ -216,7 +216,7 @@ Same drill, one more clause:
 determined in general. A documented decision fixes it: **assume the triangle is
 right-angled, with base and height as the two legs**, so the third side is
 `(sqrt (+ (sqr base) (sqr height)))`. In real code, that assumption lives in a
-comment next to the function — a grader can then see you *knew* it was an
+comment next to the function; a grader can then see you *knew* it was an
 assumption.
 
 **Code** (from `02-mixed-data.rkt`):
@@ -238,7 +238,7 @@ assumption.
 
 **Output:** `#i12.566370614359172` then `14` then `12` (3 + 4 + 5).
 
-Two functions, one union — `area3` and `perimeter3` have the *same template*
+Two functions, one union: `area3` and `perimeter3` have the *same template*
 and different bodies. That's the point: the template comes from the data
 definition; the bodies come from the problem.
 
@@ -259,7 +259,7 @@ values, and plain values with each other. For that you need predicates for the
 (symbol? "red")
 ```
 
-**Output:** `#true`, `#false`, `#true`, `#false`, `#true`, `#false`, `#true`, `#false` — exactly mirroring the eight expressions above.
+**Output:** `#true`, `#false`, `#true`, `#false`, `#true`, `#false`, `#true`, `#false`, exactly mirroring the eight expressions above.
 
 | predicate | `#true` for | `#false` for |
 |---|---|---|
@@ -268,14 +268,14 @@ values, and plain values with each other. For that you need predicates for the
 | `boolean?` | `#true`, `#false` | `0`, `"true"`, `'true` |
 | `symbol?` | `'red`, `'green` | `"red"`, `42`, `#false` |
 
-They behave *exactly* like struct predicates — they answer "is this value of
+They behave *exactly* like struct predicates; they answer "is this value of
 this type?" and never error. In a mixed-data `cond`, they play the same role
 `circle?` does: the question for a clause.
 
 ## 7. Struct-or-Primitive: `MaybeNumber`
 
-The single most common mixed type in real code is "a number, or `#false`" —
-"a value, or nothing":
+The single most common mixed type in real code is "a number, or `#false`",
+which is "a value, or nothing":
 
 ```racket
 ;; A MaybeNumber is one of:
@@ -304,11 +304,11 @@ The single most common mixed type in real code is "a number, or `#false`" —
 
 Notes on this little function:
 
-- The `#false` case has **no predicate of its own** — `else` catches it.
+- The `#false` case has **no predicate of its own**; `else` catches it.
   That's idiomatic: after `number?` fails, whatever is left (per the data
   definition) must be `#false`. `else` here means "the remaining case(s)".
 - `(double-if-present #false)` returns `#false` unchanged. A function that
-  takes "maybe a number" often returns "maybe a number" — the `#false`
+  takes "maybe a number" often returns "maybe a number"; the `#false`
   *passes through* untouched. That pass-through is a hugely useful pattern:
   it means you can chain maybe-functions without checking anything between
   calls.
@@ -328,13 +328,13 @@ A second function on the same type, converting to a human-readable string:
 
 ## 8. Worked Example 4: `SearchResult`
 
-Same skeleton, new meaning — this is the "found vs not found" pattern that
+Same skeleton, new meaning: this is the "found vs not found" pattern that
 every search function in every language eventually returns:
 
 ```racket
 ;; A SearchResult is one of:
-;; - Number     -- index where the value was found
-;; - #false     -- value not found
+;; - Number:    index where the value was found
+;; - #false:    value not found
 (define (describe-search sr)
   (cond
     [(number? sr) (string-append "found at index " (number->string sr))]
@@ -345,7 +345,7 @@ every search function in every language eventually returns:
 
 **Output:** `"found at index 3"` then `"not found"`.
 
-## 9. Worked Example 5: a Union of Symbols — `TrafficSignal`
+## 9. Worked Example 5: a Union of Symbols (`TrafficSignal`)
 
 Data definitions can list *values* as cases, not just structs. Symbols are
 perfect for small fixed sets of named choices:
@@ -377,8 +377,8 @@ perfect for small fixed sets of named choices:
 
 **Output:** `#false`, `#false`, `#true`.
 
-The question for a symbol case is `(symbol=? signal 'red)` — the symbol
-comparison — and each case is one clause. `next-signal` in the file shows the
+The question for a symbol case is `(symbol=? signal 'red)`, the symbol
+comparison, and each case is one clause. `next-signal` in the file shows the
 same shape with a *cycle* (red → green → yellow → red):
 
 ```racket
@@ -393,17 +393,17 @@ same shape with a *cycle* (red → green → yellow → red):
 
 **Output:** `'green` then `'yellow`.
 
-## 10. Worked Example 6: Zero-Field Structs — `Grade`
+## 10. Worked Example 6: Zero-Field Structs (`Grade`)
 
 A struct with **no fields** is legal and useful: it's a value that carries no
 data, only its own existence. The `make-excused` case of a grade is exactly
-that — "this student was excused" needs no payload:
+that: "this student was excused" needs no payload:
 
 ```racket
 (define-struct excused ())
 ;; A Grade is one of:
-;; - Number            -- a score out of 100
-;; - (make-excused)    -- student was excused
+;; - Number:           a score out of 100
+;; - (make-excused):   student was excused
 
 (define (grade->points g)
   (cond
@@ -417,9 +417,9 @@ that — "this student was excused" needs no payload:
 
 The `excused?` predicate is the clause question, just like any struct predicate.
 And since a zero-field struct has no selectors, the clause body has nothing to
-extract — it just returns the answer for that case.
+extract; it just returns the answer for that case.
 
-`grade->letter` in the file layers a *nested* `cond` inside the number case —
+`grade->letter` in the file layers a *nested* `cond` inside the number case;
 the outer cond dispatches on the union, the inner cond grades the number:
 
 ```racket
@@ -439,7 +439,7 @@ the outer cond dispatches on the union, the inner cond grades the number:
 
 **Output:** `'B`, `'F`, `'EX`.
 
-## 11. Worked Example 7: Symbol + Structs — `Tender`
+## 11. Worked Example 7: Symbol + Structs (`Tender`)
 
 Now all the pieces at once: a union whose cases are a symbol, a struct, and
 another struct:
@@ -449,8 +449,8 @@ another struct:
 (define-struct check (amount))
 ;; A Tender is one of:
 ;; - 'cash
-;; - (make-card String)     -- credit card; field is the issuer
-;; - (make-check Number)    -- bank check; field is the amount in dollars
+;; - (make-card String):    credit card; field is the issuer
+;; - (make-check Number):   bank check; field is the amount in dollars
 ;;
 ;; The cash case is asked with (symbol? t), NOT (symbol=? t 'cash):
 ;; cond questions run in order, and symbol=? would ERROR on a card or
@@ -468,12 +468,12 @@ another struct:
 
 **Output:** `"cash"`, `"card (Visa)"`, `"check for $50"`.
 
-Read the comment above the function twice — it records a **real bug we hit
+Read the comment above the function twice; it records a **real bug we hit
 while writing this file**. The first version asked `(symbol=? t 'cash)` first.
 That works for `'cash`… and then `(tender-summary (make-card "Visa"))` crashed,
 because `symbol=?` demands *two symbols* and got a struct. `cond` asks
 questions in order, and every question must be safe for every value that can
-reach it. The fix — ask `(symbol? t)` (safe for anything) first — is the
+reach it. The fix, ask `(symbol? t)` (safe for anything) first, is the
 pattern to copy. This ordering hazard is exactly why the template says "one
 clause per case": each case's question must handle *every earlier case's
 values*, so put the broadest, safest questions first.
@@ -494,11 +494,11 @@ The file's `tender-value` shows a numeric function over the same union
 
 **Output:** `20`, `100`, `50`.
 
-## 12. Worked Example 8: Unions of Structs with Different Fields — `Employee`
+## 12. Worked Example 8: Unions of Structs with Different Fields (`Employee`)
 
 The most general flavor of union: each case is a struct, and the structs don't
 share fields. A manager has `department` and `team-size`; a worker has
-`hourly-rate`. A single function still handles both — it just uses *different
+`hourly-rate`. A single function still handles both; it just uses *different
 selectors in different clauses*:
 
 ```racket
@@ -548,11 +548,11 @@ definition (two struct cases plus a primitive case):
 (define-struct temperature (celsius location))
 (define-struct wind (speed direction))
 ;; A SensorReading is one of:
-;; - (make-temperature Number String)  -- degrees C, location
-;; - (make-wind Number String)         -- km/h, compass direction
-;; - #false                            -- sensor offline
+;; - (make-temperature Number String): degrees C, location
+;; - (make-wind Number String):        km/h, compass direction
+;; - #false:                           sensor offline
 ;;
-;; Skeleton -- always write this first:
+;; Skeleton, always write this first:
 ;;   (define (sensor->string r)
 ;;     (cond
 ;;       [(temperature? r) ... (temperature-celsius r) (temperature-location r) ...]
@@ -561,7 +561,7 @@ definition (two struct cases plus a primitive case):
 ```
 
 Step by step: three cases → three clauses. Questions: `temperature?`, `wind?`,
-and `else` for `#false` (it has no predicate — the remaining case). Bodies:
+and `else` for `#false` (it has no predicate, the remaining case). Bodies:
 each clause builds a string from *its own* selectors. The skeleton in the
 comment was written before any thought about content; the function is the
 skeleton with the dots filled:
@@ -585,21 +585,21 @@ That's the entire lesson in miniature: **data definition → skeleton → bodies
 If you can do that, you can write a function for *any* "one of" type, no matter
 how many cases or how different their fields.
 
-## Gotchas — Read Before You Code
+## Gotchas: Read Before You Code
 
 1. **One clause per case, in the same order as the data definition.** If the
    comment lists circle then square, the cond lists circle then square. A
-   missing clause is a silent bug — the function just never handles that case.
+   missing clause is a silent bug; the function just never handles that case.
 2. **Clause order can cause *errors*, not just wrong answers.** `symbol=?`
    (and `string=?`, `=`) demand specific types. If a value of a later case can
    reach an earlier clause's question, that question must be *safe* for it:
    `(symbol? t)` is safe, `(symbol=? t 'cash)` is not. Struct predicates and
-   `number?`/`string?`/`boolean?`/`symbol?` are always safe — use them as the
+   `number?`/`string?`/`boolean?`/`symbol?` are always safe; use them as the
    questions.
 3. **Each clause uses only its own case's selectors.** In the circle clause,
    `(square-side s)` is a bug, full stop. If you ever want a square field in
    the circle clause, you've mis-designed the data.
-4. **`else` means "the remaining case(s)"** — use it only for the last case,
+4. **`else` means "the remaining case(s)"**, so use it only for the last case,
    and only when the data definition guarantees nothing else can arrive. It
    *is* the right question for `#false` and for a lone symbol case.
 5. **The predicate order in the data definition matters for reading, not
@@ -608,11 +608,11 @@ how many cases or how different their fields.
 6. **Struct predicates never error; `symbol=?`/`string=?`/`=` do.** This
    asymmetry trips everyone once. `(circle? 5)` → `#false`; `(symbol=? 5 'x)`
    → error. Remember the tender bug above.
-7. **Don't write `(number? x)` as `(number? (x))`** or vice versa — and don't
+7. **Don't write `(number? x)` as `(number? (x))`** or vice versa, and don't
    confuse `number?` (predicate) with `number->string` (converter). Same word,
    different jobs.
 8. **A zero-field struct is still a struct.** `(define-struct excused ())`
-   generates `make-excused` and `excused?` — just no selectors. It's the
+   generates `make-excused` and `excused?`, just no selectors. It's the
    type-safe replacement for "some magic string" when a case carries no data.
 9. **Symbols are not strings.** `'red` and `"red"` are different types
    (`symbol?` vs `string?`), different comparisons (`symbol=?` vs `string=?`),
@@ -624,9 +624,9 @@ how many cases or how different their fields.
 
 ## Why This Matters
 
-"One of" types are the backbone of data modeling. Every language has them —
+"One of" types are the backbone of data modeling. Every language has them:
 C unions, Java sealed classes, Python `Union`, TypeScript discriminated unions,
-Rust enums — and the idea is always the same: *enumerate the shapes a value
+Rust enums, and the idea is always the same: *enumerate the shapes a value
 can take, then handle each shape separately.* The HtDP discipline of deriving
 the `cond` from the data definition means you literally cannot forget a case:
 the template shows you exactly how many clauses you need. When professional
@@ -634,7 +634,7 @@ programmers "miss a case" in a `switch`, they've skipped the step you're about
 to automate.
 
 Also, `MaybeNumber`-style types (value or `#false`) are the ancestor of
-`Option`/`Maybe` types in modern languages — the single most common way
+`Option`/`Maybe` types in modern languages; it's the single most common way
 production code expresses "this might not exist." You're learning the pattern
 at its most naked, which is the best time to learn it.
 
@@ -642,9 +642,9 @@ at its most naked, which is the best time to learn it.
 
 The `MaybeNumber` pattern (Section 7) answers a question every programmer has
 faced: what should a function return when there's nothing to return? C says
-"here's a garbage value, good luck" — the infamous *null pointer*, which
+"here's a garbage value, good luck": the infamous *null pointer*, which
 invented an entire category of crashes. Racket's answer is *a type*: "Number
-or #false" — and the `cond` forces you to handle both branches. Decades of
+or #false", and the `cond` forces you to handle both branches. Decades of
 `null` bugs, and the fix is one comment and one `else` clause. You just learned
 the pattern that the most-used programming language in the world is still
 catching up to.
@@ -655,14 +655,14 @@ catching up to.
 |---|---|
 | "one of" data definition | `;; A Shape is one of:` + one bullet per case, with field types and `--` meaning |
 | template rule | one `cond` clause per case; predicate as question; case's selectors in the body |
-| struct union | `[(circle? s) ...]` `[(square? s) ...]` — different fields per clause |
-| struct-or-primitive | `[(number? mn) ...] [else ...]` — `else` covers `#false` |
-| symbol union | `[(symbol=? signal 'green) ...]` — one clause per symbol value |
-| built-in predicates | `number?` `string?` `boolean?` `symbol?` — safe questions, never error |
+| struct union | `[(circle? s) ...]` `[(square? s) ...]`: different fields per clause |
+| struct-or-primitive | `[(number? mn) ...] [else ...]`: `else` covers `#false` |
+| symbol union | `[(symbol=? signal 'green) ...]`: one clause per symbol value |
+| built-in predicates | `number?` `string?` `boolean?` `symbol?`: safe questions, never error |
 | clause order | questions must be safe for all values that can reach them; `symbol?` before `symbol=?` |
-| zero-field struct | `(define-struct excused ())` — a payload-free case with `make-excused` and `excused?` |
+| zero-field struct | `(define-struct excused ())`: a payload-free case with `make-excused` and `excused?` |
 | the assessed skill | data definition → skeleton → bodies; the comment *is* the plan |
 
-**Next:** `assignments.md` — twelve problems from both lessons, in-class first,
+**Next:** `assignments.md`, twelve problems from both lessons, in-class first,
 homework after, one genuine challenge at the end. Then check your work against
 `answers.md` and `solutions.rkt`.

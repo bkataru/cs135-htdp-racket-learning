@@ -1,12 +1,12 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname sd-booleans) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; 02-booleans.rkt — Booleans and Comparisons in BSL
+;; 02-booleans.rkt: Booleans and Comparisons in BSL
 ;; Pair with 02-booleans.md. Run:  racket 02-booleans.rkt
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1 — The two Boolean values
+;; Section 1: The two Boolean values
 ;; ---------------------------------------------------------
 ;; A Boolean is a value that is either #true or #false.
 ;; #t and #f are shorthand (they are the SAME values).
@@ -17,7 +17,7 @@
 #f                    ; shorthand for #false
 
 ;; ---------------------------------------------------------
-;; Section 2 — Comparisons: < > <= >= =
+;; Section 2: Comparisons: < > <= >= =
 ;; ---------------------------------------------------------
 
 (< 3 5)               ; => #true
@@ -28,13 +28,13 @@
 (= 3 3.0)             ; => #true    3.0 is the exact value 3 in BSL
 (= 3 4)               ; => #false
 
-;; = is NOT limited to two arguments — it chains:
+;; = is NOT limited to two arguments; it chains:
 (= 4 4 4)             ; => #true    all equal
 (< 1 2 3)             ; => #true    chained: 1<2 AND 2<3
 (< 1 3 2)             ; => #false
 
 ;; ---------------------------------------------------------
-;; Section 3 — equal? vs =
+;; Section 3: equal? vs =
 ;; ---------------------------------------------------------
 ;; =  works on NUMBERS ONLY (and compares by value).
 ;; equal? works on ANY data (and for numbers, does the same thing).
@@ -49,7 +49,7 @@
 ;; (= "cat" "cat")   ; ERROR: = expects numbers!
 
 ;; ---------------------------------------------------------
-;; Section 4 — and / or / not
+;; Section 4: and / or / not
 ;; ---------------------------------------------------------
 ;; and: #true only if EVERY input is #true
 ;; or : #true if ANY input is #true
@@ -82,7 +82,7 @@
 ;;   (or  #false x)  = x        (or  #true  x) = #true
 
 ;; ---------------------------------------------------------
-;; Section 5 — Predicates: functions that answer yes/no
+;; Section 5: Predicates (functions that answer yes/no)
 ;; ---------------------------------------------------------
 ;; A predicate is a function whose result is a Boolean. Many are built in.
 ;; Naming convention: predicates end in "?".
@@ -97,7 +97,7 @@
 (odd? 4)              ; => #false
 (odd? 7)              ; => #true
 
-;; Type predicates — "is this value a ...?":
+;; Type predicates: the "is this value a ...?" family
 (number? 3)           ; => #true
 (number? "three")     ; => #false
 (boolean? #true)      ; => #true
@@ -108,7 +108,7 @@
 (symbol? "hi")        ; => #false
 
 ;; ---------------------------------------------------------
-;; Section 6 — Composing it all: boolean functions
+;; Section 6: Composing it all (boolean functions)
 ;; ---------------------------------------------------------
 
 ;; in-range? : Number Number Number -> Boolean
@@ -161,7 +161,7 @@
 ;; Examples:    (xor #true #false) => #true
 ;;              (xor #true #true) => #false
 ;;              (xor #false #false) => #false
-;; (BSL has no built-in xor — build it from and/or/not)
+;; (BSL has no built-in xor; build it from and/or/not)
 (define (xor p q)
   (or (and p (not q))
       (and (not p) q)))
@@ -204,7 +204,7 @@
 (check-expect (xor #false #false) #false)
 
 ;; ---------------------------------------------------------
-;; Section 7 — CLI proof
+;; Section 7: CLI proof
 ;; ---------------------------------------------------------
 (in-range? 15 10 20)            ; expect #true
 (in-range? 9 10 20)             ; expect #false

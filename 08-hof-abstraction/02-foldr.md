@@ -1,12 +1,12 @@
-# 02 — foldr: the general "combine a list into one result" pattern
+# 02: foldr, the general "combine a list into one result" pattern
 
-**Language:** ISL+ — needs `foldr` (and `foldl` for one comparison). Run `racket 02-foldr.rkt`; the printed values at the end are the proof.
+**Language:** ISL+, which needs `foldr` (and `foldl` for one comparison). Run `racket 02-foldr.rkt`; the printed values at the end are the proof.
 
 **Learning goals.** After this file you can:
 
-- recognize the third template shape — *combine all elements into one result* — in `sum`, `product`, and string concatenation;
+- recognize the third template shape, *combine all elements into one result*, in `sum`, `product`, and string concatenation;
 - write any such computation with `(foldr combine base lst)`, choosing `combine` and `base` deliberately;
-- explain — and trace — why foldr computes *right to left*: `(foldr f base (list a b c)) = (f a (f b (f c base)))`;
+- explain and trace why foldr computes *right to left*: `(foldr f base (list a b c)) = (f a (f b (f c base)))`;
 - use a two-argument `lambda` as the combiner for counting folds, boolean folds, and list-building folds;
 - state the identity requirement: `base` must be the identity of `combine`;
 - explain how `foldl` differs from `foldr` (and why it's invisible for `+` and `*`).
@@ -62,13 +62,13 @@ Read the three recursive cases as one sentence each: *combine the first element 
 ;; foldr packages exactly this: (foldr combine base lst).
 ```
 
-Two things change — the **base value** and the **combine operation**. File 01's move applies again: parameterize both. That's `foldr` in one line: `(foldr combine base lst)`.
+Two things change: the **base value** and the **combine operation**. File 01's move applies again: parameterize both. That's `foldr` in one line: `(foldr combine base lst)`.
 
-## 2. Worked example 1 — sum, product, rebuild, all via foldr
+## 2. Worked example 1: sum, product, rebuild, all via foldr
 
 **Problem.** Recompute `my-sum`, `my-product`, and `my-strings-concat` with `foldr`; also rebuild a list with `cons`.
 
-**Design-recipe steps.** Data: `List-of-X`. `foldr`'s contract: `(X Y -> Y) Y List-of-X -> Y` — combiner, base, list. Fill in: `+` with base `0`, `*` with base `1`, `string-append` with base `""`, `cons` with base `empty`.
+**Design-recipe steps.** Data: `List-of-X`. `foldr`'s contract: `(X Y -> Y) Y List-of-X -> Y`, combiner, base, list. Fill in: `+` with base `0`, `*` with base `1`, `string-append` with base `""`, `cons` with base `empty`.
 
 **Code.**
 
@@ -85,7 +85,7 @@ Two things change — the **base value** and the **combine operation**. File 01'
 (check-expect (product-v2 (list 2 3 4)) 24)
 ```
 
-**Output.** `10`, `24`, `"abc"`, `(list 1 2 3)`. The last one deserves a beat: `(foldr cons empty lst)` returns a *copy of the input list*. That's not a bug — it's the identity of the list world, and it's the key to Section 5.
+**Output.** `10`, `24`, `"abc"`, `(list 1 2 3)`. The last one deserves a beat: `(foldr cons empty lst)` returns a *copy of the input list*. That's the identity of the list world, not a bug, and it's the key to Section 5.
 
 ## 3. Right-to-left semantics
 
@@ -116,7 +116,7 @@ The name has the answer: **fold-**r** = fold from the *right***. The precise def
 
 Read the tree top-down: `a` is combined with "the result of folding `b c`", `b` with "the result of folding `c`", `c` with `base`. The *rightmost* element meets `base` first; the *leftmost* element is combined last, on the outside.
 
-**Worked example 2 — a non-commutative operation exposes the direction.**
+**Worked example 2: a non-commutative operation exposes the direction.**
 
 **Problem.** What is `(foldr - 0 (list 1 2 3))`? For `+` and `*` the direction is invisible (they commute); `-` is not commutative, so the trace shows the association explicitly.
 
@@ -132,9 +132,9 @@ Read the tree top-down: `a` is combined with "the result of folding `b c`", `b` 
 
 **Output.** `2`. Note it is *not* `1 - 2 - 3 = -4` and not `0 - 1 - 2 - 3`; the parens group to the right: `1 − (2 − (3 − 0))`.
 
-**Worked example 3 — the combiner's argument order.**
+**Worked example 3: the combiner's argument order.**
 
-**Problem.** Fold the strings `"a" "b" "c"` with the combiner `(lambda (x acc) (string-append acc x))` — which *prepends* the accumulator. Which string comes out?
+**Problem.** Fold the strings `"a" "b" "c"` with the combiner `(lambda (x acc) (string-append acc x))`, which *prepends* the accumulator. Which string comes out?
 
 **Code.**
 
@@ -146,13 +146,13 @@ Read the tree top-down: `a` is combined with "the result of folding `b c`", `b` 
 ;; = "cba"
 ```
 
-**Output.** `"cba"` — the reversed string. Two lessons in one: the combiner receives **(element, accumulated result)** in that order (`x` first, `acc` second), and the accumulated result is the *right side* of the fold. Reversing the two arguments of `string-append` reversed the whole string.
+**Output.** `"cba"`, the reversed string. Two lessons in one: the combiner receives **(element, accumulated result)** in that order (`x` first, `acc` second), and the accumulated result is the *right side* of the fold. Reversing the two arguments of `string-append` reversed the whole string.
 
 ## 4. foldr with lambda: counting and boolean folds
 
-Not every fold uses a named operation like `+`. The general form is a two-argument `lambda`, conventionally `(lambda (x acc) ...)` — current element and accumulated result.
+Not every fold uses a named operation like `+`. The general form is a two-argument `lambda`, conventionally `(lambda (x acc) ...)`, taking the current element and the accumulated result.
 
-**Worked example 4 — counting with a fold.**
+**Worked example 4: counting with a fold.**
 
 **Problem.** `count-evens` as a fold: walk the list, adding 1 to the accumulator exactly when the element is even.
 
@@ -169,9 +169,9 @@ Not every fold uses a named operation like `+`. The general form is a two-argume
 
 **Trace** of the combiner's behavior: on `6` it's `(+ 1 0)` → `1`; on `5` it's `acc` → `1`; on `4` it's `(+ 1 1)` → `2`; … final answer `3`. **Output.** `3`.
 
-**Worked example 5 — a boolean fold: "all even?".**
+**Worked example 5: a boolean fold, "all even?".**
 
-**Problem.** `all-even?` must be `#true` exactly when *every* element is even. The accumulator starts `#true` and each element must keep it `#true` — that's `and`.
+**Problem.** `all-even?` must be `#true` exactly when *every* element is even. The accumulator starts `#true` and each element must keep it `#true`; that's `and`.
 
 **Code.**
 
@@ -187,9 +187,9 @@ Not every fold uses a named operation like `+`. The general form is a two-argume
 
 **Output.** `#true` / `#false`. The `and` short-circuits: the first odd element poisons the accumulator forever after.
 
-**Worked example 6 — length and max, two more folds.**
+**Worked example 6: length and max, two more folds.**
 
-**Problem.** `my-length` and `my-max` with foldr. Length: every element contributes `(+ 1 acc)` — the element's *value* is irrelevant. Max: the combiner is just `max`, and the base is the first element (so the input must be non-empty — a precondition worth stating in the signature).
+**Problem.** `my-length` and `my-max` with foldr. Length: every element contributes `(+ 1 acc)`; the element's *value* is irrelevant. Max: the combiner is just `max`, and the base is the first element (so the input must be non-empty, a precondition worth stating in the signature).
 
 **Code.**
 
@@ -209,15 +209,15 @@ Not every fold uses a named operation like `+`. The general form is a two-argume
 (check-expect (my-max2 (list 3 1 4 1 5)) 5)
 ```
 
-**Output.** `3` and `5`. Look at `my-max2`: the combiner is the *named* function `max` — no `lambda` needed when the operation already exists.
+**Output.** `3` and `5`. Look at `my-max2`: the combiner is the *named* function `max`, so no `lambda` is needed when the operation already exists.
 
 ## 5. Folds that build lists: reverse and flatten
 
 `foldr`'s result type `Y` doesn't have to be a number. When `Y` is "a list", folds build lists.
 
-**Worked example 7 — the reverse trap.**
+**Worked example 7: the reverse trap.**
 
-**Problem.** Reverse a list with one `foldr`. The "obvious" combiner, `cons`, gives back the *original* list — figure out why, then find the combiner that reverses.
+**Problem.** Reverse a list with one `foldr`. The "obvious" combiner, `cons`, gives back the *original* list. Figure out why, then find the combiner that reverses.
 
 **Code and analysis.**
 
@@ -238,9 +238,9 @@ Not every fold uses a named operation like `+`. The general form is a two-argume
 (check-expect (my-reverse2 (list 1 2 3)) (list 3 2 1))
 ```
 
-**Trace:** foldr processes `3` first: `(append empty (list 3))` → `(3)`. Then `2`: `(append (list 3) (list 2))` → `(3 2)`. Then `1`: `(append (list 3 2) (list 1))` → `(3 2 1)`. **Output.** `(list 3 2 1)`. The trap: `cons` puts the *element* on the front, but foldr hands you elements from the *back* first — so the front element arrives last and would be prepended last, staying in front. (Trade-off note: `append` copies, so this reverse is O(n²); fine for teaching, worth knowing later.)
+**Trace:** foldr processes `3` first: `(append empty (list 3))` → `(3)`. Then `2`: `(append (list 3) (list 2))` → `(3 2)`. Then `1`: `(append (list 3 2) (list 1))` → `(3 2 1)`. **Output.** `(list 3 2 1)`. The trap: `cons` puts the *element* on the front, but foldr hands you elements from the *back* first, so the front element arrives last and would be prepended last, staying in front. (Trade-off note: `append` copies, so this reverse is O(n²); fine for teaching, worth knowing later.)
 
-**Worked example 8 — flatten a list of lists.**
+**Worked example 8: flatten a list of lists.**
 
 **Problem.** `flatten-nested` turns `(list (list 1 2) (list 3) empty (list 4 5))` into `(list 1 2 3 4 5)`.
 
@@ -256,7 +256,7 @@ Not every fold uses a named operation like `+`. The general form is a two-argume
               (list 1 2 3 4 5))
 ```
 
-**Output.** `(list 1 2 3 4 5)`. Note that `empty` inside the input is simply absorbed — `(append x empty) = x`.
+**Output.** `(list 1 2 3 4 5)`. Note that `empty` inside the input is simply absorbed: `(append x empty) = x`.
 
 ## 6. The summary table
 
@@ -267,22 +267,22 @@ Not every fold uses a named operation like `+`. The general form is a two-argume
 | concatenate strings | `my-strings-concat` | `(foldr string-append "" lst)` |
 | count elements | `my-length` | `(foldr (lambda (x acc) (+ 1 acc)) 0 lst)` |
 | every element even? | `all-even?` recursion | `(foldr (lambda (x acc) (and (even? x) acc)) #true lst)` |
-| copy a list | — | `(foldr cons empty lst)` |
+| copy a list | n/a | `(foldr cons empty lst)` |
 | reverse a list | `my-reverse` | `(foldr (lambda (x acc) (append acc (list x))) empty lst)` |
 | flatten nested lists | `llon-flatten` (unit 05) | `(foldr append empty lst)` |
 
-One function, eight uses. The three template shapes of unit 05 — transform (`map`), keep (`filter`), combine (`foldr`) — are now all packaged.
+One function, eight uses. The three template shapes of unit 05, transform (`map`), keep (`filter`), combine (`foldr`), are now all packaged.
 
 ## 7. Gotchas
 
 ```racket
-;; (1) combiner argument ORDER: (lambda (x acc) ...) — element FIRST,
+;; (1) combiner argument ORDER: (lambda (x acc) ...), element FIRST,
 ;;     accumulated result SECOND.  Flip them and non-commutative
 ;;     operations change their answer (Section 3's "cba" example).
 ;;
 ;; (2) BASE must be the identity of COMBINE: + needs 0, * needs 1,
 ;;     string-append needs "", cons needs empty.
-;;     (foldr + 1 (list 1 2 3)) = 7, not 6 — a silent off-by-base.
+;;     (foldr + 1 (list 1 2 3)) = 7, not 6: a silent off-by-base.
 ;;
 ;; (3) the combiner takes TWO arguments; a unary lambda is an error.
 ;;
@@ -292,22 +292,22 @@ One function, eight uses. The three template shapes of unit 05 — transform (`m
 ;;       (foldl f base (list a b c)) = (f c (f b (f a base)))
 ;;     For commutative operations (+ and *) the two agree, which is
 ;;     why the direction is easy to forget about.  With cons they
-;;     differ visibly — foldl + cons even REVERSES the list:
+;;     differ visibly: foldl + cons even REVERSES the list:
 (foldr - 0 (list 1 2 3))                       ; => 2   (folds right)
 (foldl - 0 (list 1 2 3))                       ; => 2   (folds left; same answer here by luck)
 (foldl cons empty (list 1 2 3))                ; => (list 3 2 1)  reversed!
 ```
 
-Gotcha (2) is the classic silent bug: the base is the *identity* of the operation, not "zero-ish". `+` wants `0` (`x + 0 = x`), `*` wants `1` (`x * 1 = x`), `string-append` wants `""`, `cons` wants `empty`. Get it wrong and the answer is off by exactly the base — with no error message.
+Gotcha (2) is the classic silent bug: the base is the *identity* of the operation, not "zero-ish". `+` wants `0` (`x + 0 = x`), `*` wants `1` (`x * 1 = x`), `string-append` wants `""`, `cons` wants `empty`. Get it wrong and the answer is off by exactly the base, with no error message.
 
 ## 8. Why this matters
 
-`foldr` is the *reduce* you'll meet in every functional language (and as `reduce`/`inject` in Python/Ruby, `reduce` in JavaScript, `fold` in Rust/Swift). More importantly: recognizing "this is a fold" lets you think about a whole class of functions at once. When you see "squash a list into one value," you no longer write a `cond`; you ask two questions — *what operation? what identity?* — and the answer is the program.
+`foldr` is the *reduce* you'll meet in every functional language (and as `reduce`/`inject` in Python/Ruby, `reduce` in JavaScript, `fold` in Rust/Swift). More importantly: recognizing "this is a fold" lets you think about a whole class of functions at once. When you see "squash a list into one value," you no longer write a `cond`; you ask two questions, *what operation? what identity?*, and the answer is the program.
 
 ## 9. Fun hook
 
-`foldr` is the warehouse worker on the packing line. The empty list is an empty box (`base`); each element is an item, and `combine` is the packer's one move. Working *right to left*, the packer picks up item `c`, wraps the empty box, then item `b` gets wrapped around that, then item `a` around the whole thing. The box you get at the end has `a` on the outside — which is why the first element is the last thing wrapped, and why `foldr` "reaches into" the list from the back. `foldl` is the same packer, but the line runs the other way: the *front* item gets wrapped first, so in the final bundle it's deepest inside. For `+` it doesn't matter how you wrap — the total weight is the same. For `cons`, the wrapping order is the list itself.
+`foldr` is the warehouse worker on the packing line. The empty list is an empty box (`base`); each element is an item, and `combine` is the packer's one move. Working *right to left*, the packer picks up item `c`, wraps the empty box, then item `b` gets wrapped around that, then item `a` around the whole thing. The box you get at the end has `a` on the outside, which is why the first element is the last thing wrapped and why `foldr` "reaches into" the list from the back. `foldl` is the same packer, but the line runs the other way: the *front* item gets wrapped first, so in the final bundle it's deepest inside. For `+` it doesn't matter how you wrap; the total weight is the same. For `cons`, the wrapping order is the list itself.
 
-**Before moving on:** run `racket 02-foldr.rkt` and read the output against the final block's `; expect` comments — including the foldl reversal at the end.
+**Before moving on:** run `racket 02-foldr.rkt` and read the output against the final block's `; expect` comments, including the foldl reversal at the end.
 
-Next: `03-generic-functions.md` — where we reimplement `map`, `filter`, and `foldr` from the templates, meet type variables (`X -> Y`), and run the whole move on trees with `abstract-tree`.
+Next: `03-generic-functions.md`, where we reimplement `map`, `filter`, and `foldr` from the templates, meet type variables (`X -> Y`), and run the whole move on trees with `abstract-tree`.

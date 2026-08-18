@@ -1,7 +1,7 @@
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname hof-solutions) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; solutions.rkt — all assignment solutions for unit 08
+;; solutions.rkt: all assignment solutions for unit 08
 ;; Pair with assignments.md and answers.md.
 ;; Run:  racket solutions.rkt
 ;; Every top-level expression prints its value when the file
@@ -9,7 +9,7 @@
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Shared data — trees used by the abstract-tree problems
+;; Shared data: trees used by the abstract-tree problems
 ;; ---------------------------------------------------------
 (define-struct node (val left right))
 
@@ -33,7 +33,7 @@
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; IC1 — count-positives : List-of-Number -> Number
+;; IC1: count-positives : List-of-Number -> Number
 ;; produces how many elements of lst are positive
 ;; one line: filter keeps the positives, length counts them
 ;; ---------------------------------------------------------
@@ -44,7 +44,7 @@
 (check-expect (count-positives empty) 0)
 
 ;; ---------------------------------------------------------
-;; IC2 — sum-of-squares : List-of-Number -> Number
+;; IC2: sum-of-squares : List-of-Number -> Number
 ;; produces the sum of the squares of the elements
 ;; one line: map squares each element, foldr sums them
 ;; ---------------------------------------------------------
@@ -55,7 +55,7 @@
 (check-expect (sum-of-squares empty) 0)
 
 ;; ---------------------------------------------------------
-;; IC3 — total-string-length : List-of-String -> Number
+;; IC3: total-string-length : List-of-String -> Number
 ;; produces the sum of the lengths of all the strings
 ;; one line: map string-length, then foldr +
 ;; ---------------------------------------------------------
@@ -66,7 +66,7 @@
 (check-expect (total-string-length empty) 0)
 
 ;; ---------------------------------------------------------
-;; IC4 — keep-positives : List-of-Number -> List-of-Number
+;; IC4: keep-positives : List-of-Number -> List-of-Number
 ;; produces the sublist containing only the positive elements
 ;; filter does the whole job
 ;; ---------------------------------------------------------
@@ -77,7 +77,7 @@
 (check-expect (keep-positives empty) empty)
 
 ;; ---------------------------------------------------------
-;; IC5 — my-filter : (X -> Boolean) List-of-X -> List-of-X
+;; IC5: my-filter : (X -> Boolean) List-of-X -> List-of-X
 ;; produces the sublist of lst whose elements pass the keep? test
 ;; reimplemented from the structural template (no builtin filter)
 ;; ---------------------------------------------------------
@@ -92,7 +92,7 @@
 (check-expect (my-filter even? (list 1 2 3 4)) (list 2 4))
 
 ;; ---------------------------------------------------------
-;; IC6 — abstract-tree : Y (X Y Y -> Y) BT-of-X -> Y
+;; IC6: abstract-tree : Y (X Y Y -> Y) BT-of-X -> Y
 ;; folds a tree: empty -> base; node -> (combine v (fold left) (fold right))
 ;; then tree-product : BT-of-Number -> Number via abstract-tree
 ;; ---------------------------------------------------------
@@ -114,7 +114,7 @@
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; HW1 — my-length : List-of-X -> Number
+;; HW1: my-length : List-of-X -> Number
 ;; produces how many elements are in lst
 ;; ONE foldr call: every element contributes (+ 1 acc)
 ;; ---------------------------------------------------------
@@ -125,10 +125,10 @@
 (check-expect (my-length empty) 0)
 
 ;; ---------------------------------------------------------
-;; HW2 — my-reverse : List-of-X -> List-of-X
+;; HW2: my-reverse : List-of-X -> List-of-X
 ;; produces lst with its elements in the opposite order
 ;; ONE foldr call.  Naive idea (foldr cons empty lst) rebuilds the
-;; ORIGINAL list — cons puts each element at the FRONT, and foldr
+;; ORIGINAL list: cons puts each element at the FRONT, and foldr
 ;; processes from the back, so the front element is added last and
 ;; ends up first.  Fix: append the element at the END of the
 ;; accumulated result instead.
@@ -140,7 +140,7 @@
 (check-expect (my-reverse (list 1 2 3 4 5)) (list 5 4 3 2 1))
 
 ;; ---------------------------------------------------------
-;; HW3 — all-even? : List-of-Number -> Boolean
+;; HW3: all-even? : List-of-Number -> Boolean
 ;; produces #true if every element of lst is even
 ;; foldr + and: acc starts #true; each element must pass even?
 ;; ---------------------------------------------------------
@@ -152,7 +152,7 @@
 (check-expect (all-even? empty) #true)
 
 ;; ---------------------------------------------------------
-;; HW4 — price-lines : List-of-Number -> List-of-String
+;; HW4: price-lines : List-of-Number -> List-of-String
 ;; produces one "$X.00" line per price (3 -> "$3.00")
 ;; map + lambda + number->string
 ;; ---------------------------------------------------------
@@ -163,7 +163,7 @@
 (check-expect (price-lines empty) empty)
 
 ;; ---------------------------------------------------------
-;; HW5 — flatten-nested : List-of-List-of-X -> List-of-X
+;; HW5: flatten-nested : List-of-List-of-X -> List-of-X
 ;; concatenates all the inner lists, in order
 ;; foldr + append: append IS the combine operation
 ;; ---------------------------------------------------------
@@ -175,7 +175,7 @@
 (check-expect (flatten-nested empty) empty)
 
 ;; ---------------------------------------------------------
-;; HW6 — tree-height : BT-of-X -> Number  (via abstract-tree)
+;; HW6: tree-height : BT-of-X -> Number  (via abstract-tree)
 ;; produces the height of the tree (empty tree has height 0)
 ;; combine: 1 + the taller of the two subtrees
 ;; ---------------------------------------------------------
@@ -187,7 +187,7 @@
 (check-expect (tree-height empty) 0)
 
 ;; ---------------------------------------------------------
-;; HW7 — tree-map : (X -> Y) BT-of-X -> BT-of-Y  (via abstract-tree)
+;; HW7: tree-map : (X -> Y) BT-of-X -> BT-of-Y  (via abstract-tree)
 ;; produces a new tree with f applied to every node value
 ;; combine rebuilds the node around the transformed value
 ;; ---------------------------------------------------------
@@ -204,7 +204,7 @@
                          (make-node 49 empty (make-node 81 empty empty))))
 
 ;; ---------------------------------------------------------
-;; HW8 (challenge) — filter-via-foldr : (X -> Boolean) List-of-X -> List-of-X
+;; HW8 (challenge): filter-via-foldr : (X -> Boolean) List-of-X -> List-of-X
 ;; my-filter reimplemented with foldr instead of explicit recursion.
 ;; The foldr combiner decides per element: keep it (cons it onto the
 ;; accumulator) or drop it (pass the accumulator through unchanged).
@@ -216,7 +216,7 @@
 (check-expect (filter-via-foldr even? (list 1 2 3 4 5 6)) (list 2 4 6))
 
 ;; =========================================================
-;; CLI PROOF — these values print when the file runs
+;; CLI PROOF: these values print when the file runs
 ;; =========================================================
 (count-positives (list -1 2 -3 4))        ; expect 2
 (sum-of-squares (list 1 2 3))            ; expect 14

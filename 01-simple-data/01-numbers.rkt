@@ -1,23 +1,23 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname sd-numbers) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; 01-numbers.rkt — Numbers in BSL
+;; 01-numbers.rkt: Numbers in BSL
 ;; Pair with 01-numbers.md. Run:  racket 01-numbers.rkt
-;; Every top-level expression below prints its value —
+;; Every top-level expression below prints its value;
 ;; those printed values are the proof the file works.
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1 — The one syntax rule that explains everything
+;; Section 1: The one syntax rule that explains everything
 ;; ---------------------------------------------------------
 ;; Everything in Racket is: (thing thing thing ...)
 ;;   the first thing = WHAT to do, the rest = the INPUTS.
-;; There is no "2 + 3" — it is always (+ 2 3).
+;; There is no "2 + 3"; it is always (+ 2 3).
 
 (+ 1 2)              ; => 3        (+ is the operator, 1 and 2 are inputs)
 (* 3 4)              ; => 12
 (sqrt 16)            ; => 4
-(sqrt 2)             ; => 1.4142135623730951   (inexact — see Section 2)
+(sqrt 2)             ; => 1.4142135623730951   (inexact, see Section 2)
 
 ;; + * - / all accept several arguments:
 (+ 1 2 3 4 5)        ; => 15
@@ -28,7 +28,7 @@
 (/ 1 3)              ; => 1/3      (exact fraction! not 0.333...)
 
 ;; ---------------------------------------------------------
-;; Section 2 — Exact vs inexact numbers
+;; Section 2: Exact vs inexact numbers
 ;; ---------------------------------------------------------
 ;; An EXACT number is stored with perfect precision: 3, 1/2, 22/7.
 ;; An INEXACT number is a floating-point approximation: #i1.4142...
@@ -37,8 +37,8 @@
 ;; The #i prefix marks a genuinely inexact value.
 
 3                     ; exact integer
-3.0                   ; BSL reads this as the exact value 3 — no rounding!
-1/2                   ; exact rational — prints as 0.5 (its decimal form)
+3.0                   ; BSL reads this as the exact value 3. No rounding!
+1/2                   ; exact rational, prints as 0.5 (its decimal form)
 -7
 3.14159               ; exact too: the rational 157/50
 
@@ -47,7 +47,7 @@
 (exact? 0.5)          ; => #true
 (exact? 3.14)         ; => #true
 (= 0.1 1/10)          ; => #true    same exact value
-(+ 0.1 0.2)           ; => 0.3      EXACTLY 0.3 — no float drift
+(+ 0.1 0.2)           ; => 0.3      EXACTLY 0.3, no float drift
 
 ;; Exact arithmetic stays exact forever:
 (+ 1/2 1/3)           ; => 5/6      exact stays exact
@@ -56,7 +56,7 @@
 ;; (exact->inexact is how you ASK for floating point in BSL)
 
 ;; Inexactness enters through operations that can't be exact
-;; (irrational results) — and once in, it spreads:
+;; (irrational results), and once in, it spreads:
 (sqrt 2)              ; => #i1.4142135623730951   genuinely inexact
 (+ 1/2 (sqrt 2))      ; => #i1.9142135623730951   exact + inexact => inexact
 
@@ -72,7 +72,7 @@
 (* (+ 1 1) (+ 2 2))  ; => 8
 
 ;; ---------------------------------------------------------
-;; Section 3 — The power tools: sqr sqrt expt abs min max
+;; Section 3: The power tools (sqr sqrt expt abs min max)
 ;; ---------------------------------------------------------
 
 (sqr 5)              ; => 25       square
@@ -86,7 +86,7 @@
 (min 4 -2 9 0)       ; => -2
 
 ;; ---------------------------------------------------------
-;; Section 4 — The division family: quotient remainder modulo
+;; Section 4: The division family (quotient remainder modulo)
 ;; ---------------------------------------------------------
 ;; quotient  : how many times d fits into n, rounding toward 0
 ;; remainder : what is left over, WITH the sign of n
@@ -113,7 +113,7 @@
 (remainder 123 10)   ; => 3        ones digit
 
 ;; ---------------------------------------------------------
-;; Section 5 — From expressions to functions (preview of 03)
+;; Section 5: From expressions to functions (preview of 03)
 ;; ---------------------------------------------------------
 ;; A function packages a computation so you can run it on many inputs.
 
@@ -196,7 +196,7 @@
 (check-within (compound-interest 1000 0.05 2) 1102.5 0.01)
 
 ;; ---------------------------------------------------------
-;; Section 6 — CLI proof: evaluate each function on samples.
+;; Section 6: CLI proof, evaluating each function on samples.
 ;; Every line below prints; compare with the expected value.
 ;; ---------------------------------------------------------
 (circle-area 2)                 ; expect 12.56636

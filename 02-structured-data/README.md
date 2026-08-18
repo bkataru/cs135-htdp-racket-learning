@@ -1,4 +1,4 @@
-# Unit 02 — Structured Data
+# Unit 02: Structured Data
 
 **Time budget:** ~3 h (two ~1.5 h concept lessons + assignments) · **Language:**
 Beginning Student (BSL) · **Prerequisites:** Unit 01 (numbers, strings,
@@ -9,7 +9,7 @@ booleans, symbols, `cond`, `define`, `check-expect`).
 Structured data is the first step from "computing with numbers" to "computing
 with *things*." A struct bundles named fields into one value; a **mixed data**
 definition ("one of") lets one value be several kinds of thing. The headline
-skill of the unit — and the one CS135 assesses — is **deriving a function's
+skill of the unit, and the one CS135 assesses, is **deriving a function's
 template from the data definition**: one `cond` clause per case, the case's
 predicate as the question, the case's selectors in the body.
 
@@ -31,12 +31,12 @@ predicate as the question, the case's selectors in the body.
    Do the six worked examples with the design recipe; write the substitution
    traces by hand before reading them.
 2. **`02-mixed-data.md`** (~1 h). The template derivation in Section 2 is the
-   exam skill — practice it on every function in the file. Note the `Tender`
+   exam skill; practice it on every function in the file. Note the `Tender`
    clause-ordering trap in Section 11: it's a real BSL error, and knowing why
    it errors is half the lesson.
-3. **`assignments.md`** (~1 h). In-class problems 1–5 first (with a tutor or
-   solo), then homework 6–12. The challenge (Problem 12) requires a
-   *documented design decision* — that's deliberate.
+3. **`assignments.md`** (~1 h). In-class problems 1-5 first (with a tutor or
+   solo), then homework 6-12. The challenge (Problem 12) requires a
+   *documented design decision*; that's deliberate.
 4. Check against **`answers.md`** and **`solutions.rkt`**.
 
 ## Verification
@@ -51,7 +51,7 @@ racket solutions.rkt
 
 All three exit with code 0, and each file ends with top-level expressions
 whose printed values are the expected answers (the `check-expect`s are kept
-for DrRacket teaching value only — the printed stdout is the CLI proof).
+for DrRacket teaching value only; the printed stdout is the CLI proof).
 Every code block in the `.md` files is copied verbatim from one of these
 verified files.
 

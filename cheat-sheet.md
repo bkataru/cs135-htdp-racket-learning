@@ -1,6 +1,6 @@
 # BSL Cheat Sheet (Beginning Student Language)
 
-Every function below appears in a **verified** course file — run the file named next to it and watch it print. `check-expect` lines live in the files for DrRacket's test window.
+Every function below appears in a **verified** course file; run the file named next to it and watch it print. `check-expect` lines live in the files for DrRacket's test window.
 
 ## Arithmetic
 
@@ -99,7 +99,7 @@ Every function below appears in a **verified** course file — run the file name
 
 | Level | Unlocks | Where taught |
 |---|---|---|
-| BSL | numbers, define, cond, structs, cons lists | units 01–05 |
+| BSL | numbers, define, cond, structs, cons lists | units 01-05 |
 | BSL+ | `'(...)` list literals | `04-lists-recursion/02-structural-recursion.rkt` |
 | ISL | `local`, `map`, `filter`, `foldr` | unit 06, 08 |
 | ISL+ | `lambda` | unit 06 |

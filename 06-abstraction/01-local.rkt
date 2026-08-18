@@ -1,7 +1,7 @@
 #reader(lib "htdp-intermediate-reader.ss" "lang")((modname 01-local) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =====================================================================
-;; 01-local.rkt — local definitions: naming, encapsulation, shadowing
+;; 01-local.rkt: local definitions (naming, encapsulation, shadowing)
 ;; Language: ISL (htdp-intermediate-reader.ss)
 ;;
 ;; WHY ISL?  `local` is NOT part of BSL. Try (local ...) in a BSL program
@@ -121,7 +121,7 @@
     x))
 
 ;; GOTCHA: local definitions are mutually visible (letrec-style).
-;; So (define x (* x 2)) would NOT mean "double the parameter" —
+;; So (define x (* x 2)) would NOT mean "double the parameter".
 ;; x in the definition body already refers to the LOCAL x, which is
 ;; not defined yet, and ISL reports:
 ;;   local variable used before its definition: x
@@ -132,7 +132,7 @@
 ;;     (local [(define x 42)]   ; body mentions no x -> legal
 ;;       x))                    ; returns 42, ignoring the parameter
 ;;
-;; For contrast, the intuitive but BROKEN version (never write this —
+;; For contrast, the intuitive but BROKEN version (never write this:
 ;; ISL reports: local variable used before its definition: x):
 ;;
 ;;   (define (broken x)
@@ -154,7 +154,7 @@
 ;; ------------------------------------------------------------
 ;; 9. Local for list processing: name intermediate results
 ;; ------------------------------------------------------------
-;; Both total and n are used exactly once each — the point is that
+;; Both total and n are used exactly once each. The point is that
 ;; the formula's pieces have names:
 
 (define (mean lst)
@@ -162,7 +162,7 @@
           (define n (length lst))]
     (/ total n)))
 
-;; Two intermediates, one cond — the classic local payoff:
+;; Two intermediates, one cond: the classic local payoff:
 
 (define (classify-rect w h)
   (local [(define area (* w h))

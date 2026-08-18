@@ -1,14 +1,14 @@
-# 05 — Strings, Symbols, and Characters: Text as Data
+# 05. Strings, Symbols, and Characters: Text as Data
 
 **File:** `05-strings-symbols-chars.md` · **Code:** `05-strings-symbols-chars.rkt`
 (verified: `racket 05-strings-symbols-chars.rkt`, EXIT:0)
 
 Numbers are measured; booleans are answered; but a huge amount of real
-programming is about **text** — names, messages, file contents, user input.
+programming is about **text**: names, messages, file contents, user input.
 This lesson covers Racket's three text-adjacent data types, and they are
 deliberately three, not one: **strings** (text you manipulate), **symbols**
 (labels you compare), and **characters** (single letters with numeric codes).
-Knowing which is which — and refusing to mix them up — is a surprisingly
+Knowing which is which, and refusing to mix them up, is a surprisingly
 large part of writing correct BSL programs.
 
 ---
@@ -19,7 +19,7 @@ By the end of this lesson you will be able to:
 
 1. Manipulate strings: `string-length`, `string-append`, `substring`,
    `string-upcase`/`string-downcase`.
-2. Compare strings correctly with `string=?` and `string<?` — and explain
+2. Compare strings correctly with `string=?` and `string<?`, and explain
    why `=` doesn't work.
 3. Convert between numbers and strings (`number->string`,
    `string->number`) and handle `string->number`'s `#false` failure safely.
@@ -31,7 +31,7 @@ By the end of this lesson you will be able to:
 
 ---
 
-## 1. Strings — text you can manipulate
+## 1. Strings: text you can manipulate
 
 A **string** is a sequence of characters written in double quotes. Strings
 are first-class data: you can measure them, join them, and slice them.
@@ -59,7 +59,7 @@ The `substring` shape is the one real trap:
 ```
 
 **Start included, end excluded.** `(substring s 0 5)` gives you characters at
-positions 0, 1, 2, 3, 4 — five characters, not six. This "half-open" range
+positions 0, 1, 2, 3, 4; five characters, not six. This "half-open" range
 convention is the same one you'll see in nearly every programming language
 (and later, in Racket's own list functions). The payoff: `(substring s 0 n)`
 always has exactly `n` characters, and adjacent slices never overlap or gap:
@@ -68,7 +68,7 @@ always has exactly `n` characters, and adjacent slices never overlap or gap:
 ### Comparing strings: `string=?`, not `=`
 
 ```racket
-;; comparing strings — use string=?, NOT = :
+;; comparing strings: use string=?, NOT =
 (string=? "abc" "abc")           ; => #true
 (string=? "abc" "abd")           ; => #false
 (string=? "abc" "ABC")           ; => #false   case matters
@@ -76,26 +76,26 @@ always has exactly `n` characters, and adjacent slices never overlap or gap:
 (string<? "banana" "apple")      ; => #false
 ```
 
-`string=?` is the *specialized* string equality — it's to strings what `=`
+`string=?` is the *specialized* string equality; it's to strings what `=`
 is to numbers, and what you should use instead of `equal?` when you know the
 inputs are strings (it reads better and errors on wrong types). `string<?`
-is alphabetical order — and yes, `"abc"` vs `"ABC"` is `#false`: uppercase
+is alphabetical order, and yes, `"abc"` vs `"ABC"` is `#false`: uppercase
 and lowercase are different characters, so the strings are different.
 
 | Operator | Means | Like |
 |---|---|---|
 | `(string=? a b)` | same text, exactly (case matters) | `=` for numbers |
 | `(string<? a b)` | a comes before b alphabetically | `<` for numbers |
-| `(string-length s)` | how many characters | — |
+| `(string-length s)` | how many characters | none |
 | `(string-append a b ...)` | join strings | `+` for strings |
-| `(substring s i j)` | characters i..j−1 | — |
+| `(substring s i j)` | characters i..j−1 | none |
 
 ---
 
 ## 2. Converting numbers and strings
 
-Two functions bridge the number world and the string world — essential the
-moment you want to print a computed value inside a message.
+Two functions bridge the number world and the string world, which you
+need the moment you want to print a computed value inside a message.
 
 ```racket
 (number->string 42)              ; => "42"     number -> string
@@ -116,7 +116,7 @@ Two things to notice:
    decimal string, convert first: `(number->string (exact->inexact 3.14))`
    → `"3.14"`.)
 2. **`string->number` reports failure with `#false`.** Parse `"abc"` as a
-   number and there's nothing sensible to produce — so BSL produces `#false`.
+   number and there's nothing sensible to produce, so BSL produces `#false`.
    That's useful, and also the source of a classic bug:
 
 ```racket
@@ -128,8 +128,8 @@ Two things to notice:
 (boolean? (string->number "0"))  ; => #true    even "0" is a number
 ```
 
-The problem: `"0"` parses fine — to the number `0`. And `0` is `#false`-ish
-when used as a question (anything that isn't `#false` is "true" — except `0`
+The problem: `"0"` parses fine, to the number `0`. And `0` is `#false`-ish
+when used as a question (anything that isn't `#false` is "true", except `0`
 *looks* false to beginners). So a naive `cond` on `(string->number s)` would
 misclassify `"0"`. The fix is the `boolean?` guard: "did the parse *succeed*
 (return a Boolean-verified number)?" We'll use exactly this in the
@@ -137,7 +137,7 @@ misclassify `"0"`. The fix is the `boolean?` guard: "did the parse *succeed*
 
 ---
 
-## 3. Symbols — tags, not text
+## 3. Symbols: tags, not text
 
 You met symbols in lesson 04 (`'positive`, `'red`). Here's the full picture:
 
@@ -149,18 +149,18 @@ You met symbols in lesson 04 (`'positive`, `'red`). Here's the full picture:
 ```
 
 A **symbol** is an atomic label. `'apple` doesn't contain the letters
-a-p-p-l-e the way a string does — it *is* a single indivisible tag that
+a-p-p-l-e the way a string does; it *is* a single indivisible tag that
 happens to be spelled "apple". You can't take its first character, you can't
 append to it; you can only compare it and pass it around. That's exactly what
-you want from an enum: `'north`, `'red`, `'positive` — values that mean
+you want from an enum: `'north`, `'red`, `'positive`, values that mean
 "this case, not that case".
 
-### Symbols vs strings — same letters, different types
+### Symbols vs strings: same letters, different types
 
 The most common beginner confusion in this whole lesson:
 
 ```racket
-;; Symbols vs strings — same "letters", different types:
+;; Symbols vs strings: same "letters", different types:
 (symbol? 'apple)                 ; => #true
 (string? 'apple)                 ; => #false
 (string? "apple")                ; => #true
@@ -174,17 +174,17 @@ The most common beginner confusion in this whole lesson:
 | Written with | leading quote | double quotes |
 | Is | an atomic tag | a sequence of characters |
 | Compare with | `symbol=?` | `string=?` |
-| Manipulate? | no — compare only | yes: length, append, substring |
+| Manipulate? | no, compare only | yes: length, append, substring |
 | Typical use | enum tags, cases | text, messages, names |
 
 Rule: **if you manipulate it, it's a string; if you only compare it, it's a
-symbol.** Mixing them up is a type error — `(symbol=? 'apple "apple")`
+symbol.** Mixing them up is a type error; `(symbol=? 'apple "apple")`
 refuses to run, which is BSL telling you the data model is wrong, not the
 parentheses.
 
 ---
 
-## 4. Characters — single letters with numbers underneath
+## 4. Characters: single letters with numbers underneath
 
 A **character** is one letter, digit, or symbol, written with `#\`:
 
@@ -195,7 +195,7 @@ A **character** is one letter, digit, or symbol, written with `#\`:
 #\space                         ; the space character
 ```
 
-Underneath every character is a number — its Unicode code point (ASCII for
+Underneath every character is a number, its Unicode code point (ASCII for
 the basic letters). The conversion pair is `char->integer` and
 `integer->char`:
 
@@ -216,7 +216,7 @@ the basic letters). The conversion pair is `char->integer` and
 (char-alphabetic? #\9)          ; => #false
 ```
 
-And the round trip is exact — converting there and back lands you on the
+And the round trip is exact; converting there and back lands you on the
 same character:
 
 ```racket
@@ -225,7 +225,7 @@ same character:
 ```
 
 Why would you ever convert a character to a number? Because it unlocks
-*arithmetic on letters* — shifting `#\A` forward three positions to get
+*arithmetic on letters*: shifting `#\A` forward three positions to get
 `#\D`, which is the entire trick behind ciphers (see `caesar-shift-char` in
 Section 5) and all sorting/encoding logic. `char->integer`/`integer->char`
 are the bridge that makes letters computable.
@@ -234,7 +234,7 @@ are the bridge that makes letters computable.
 
 ## 5. Worked examples (design recipe applied to text)
 
-### Example 1 — `initials`
+### Example 1: `initials`
 
 **Problem:** Given a first and last name, produce the initials (e.g.
 "Aaron Turner" → "AT").
@@ -254,7 +254,7 @@ are the bridge that makes letters computable.
 character of the first name; `string-append` joins the two single-char
 strings. Output: `"AT"`.
 
-### Example 2 — `shout`
+### Example 2: `shout`
 
 **Problem:** Given a string, produce it with `"!!!"` appended.
 
@@ -269,9 +269,9 @@ strings. Output: `"AT"`.
 ```
 
 Output: `"no!!!"`. Notice `string-append` takes the original string and the
-literal — the literal is data too, not magic.
+literal; the literal is data too, not magic.
 
-### Example 3 — `abbreviate-month`
+### Example 3: `abbreviate-month`
 
 **Problem:** Given a full month name, produce its first three characters.
 
@@ -288,7 +288,7 @@ literal — the literal is data too, not magic.
 Output: `"Sep"`. This is the half-open range paying off: `(substring m 0 3)`
 is exactly the first 3 characters, by construction.
 
-### Example 4 — `first-and-last-char-same?`
+### Example 4: `first-and-last-char-same?`
 
 **Problem:** Given a string, answer: are its first and last characters the
 same? (Palindromes like `"radar"` and `"abba"` → `#true`.)
@@ -304,13 +304,13 @@ same? (Palindromes like `"radar"` and `"abba"` → `#true`.)
 (first-and-last-char-same? "abba")    ; => #true
 ```
 
-**Recipe notes:** data is a String, output a Boolean — so this is a
+**Recipe notes:** data is a String, output a Boolean, so this is a
 predicate. The last character lives at index `(string-length s) − 1` (indices
 run 0 to length−1); `(substring s 0 1)` is the first. Compare the two
 one-character strings with `string=?`. Output: `(first-and-last-char-same?
 "radar")` → `#true`.
 
-### Example 5 — `numeric-string?`
+### Example 5: `numeric-string?`
 
 **Problem:** Given a string, answer: does it parse as a number?
 
@@ -327,13 +327,13 @@ one-character strings with `string=?`. Output: `(first-and-last-char-same?
 ```
 
 **Why not just `(string->number s)` as the answer?** Because the *answer*
-must be a Boolean — and while `(string->number "abc")` is `#false` (a
+must be a Boolean, and while `(string->number "abc")` is `#false` (a
 Boolean), `(string->number "0")` is `0` (a number, and `#false`-ish in a
 `cond`). `boolean?` normalizes: "did the parse succeed?" is `#true` for
-`"0"` and `#false` for `"abc"` — exactly the contract. This is the Section 2
+`"0"` and `#false` for `"abc"`, exactly the contract. This is the Section 2
 gotcha, weaponized correctly.
 
-### Example 6 — `describe-char` and `grade-letter->gpa` (tags everywhere)
+### Example 6: `describe-char` and `grade-letter->gpa` (tags everywhere)
 
 Two short ones showing `cond` on text data:
 
@@ -370,11 +370,11 @@ Two short ones showing `cond` on text data:
 
 Two lesson-04 patterns showing up with text: ordered questions with `cond`,
 and `else` as the catch-all. Note `"a"` → `0.0`: string comparison is
-case-sensitive, so a lowercase `"a"` is *not* an `"A"` — it falls through to
+case-sensitive, so a lowercase `"a"` is *not* an `"A"`; it falls through to
 `else`. If you want case-insensitive matching, that's a design decision you
 make explicitly (e.g. via `string-upcase` first).
 
-### Example 7 — `caesar-shift-char` (challenge: arithmetic on letters)
+### Example 7: `caesar-shift-char` (challenge: arithmetic on letters)
 
 **Problem:** Given an uppercase letter and a shift amount, produce the letter
 `n` positions later in the alphabet, wrapping `Z → A`.
@@ -391,11 +391,11 @@ make explicitly (e.g. via `string-upcase` first).
 (caesar-shift-char #\C 2)       ; => #\E
 ```
 
-**How to read it:** `(char->integer ch)` gives 65–90 for A–Z. Subtract 65 to
-get a 0–25 position, add the shift `n`, take `modulo 26` so it wraps, add 65
+**How to read it:** `(char->integer ch)` gives 65 to 90 for A to Z. Subtract 65 to
+get a 0 to 25 position, add the shift `n`, take `modulo 26` so it wraps, add 65
 back, convert to a character. The `modulo` is doing the "Z → A" wrap: at
 position 25 with shift 1, `(modulo 26 26)` = 0 → `#\A`. This is the classic
-Caesar cipher, one of the oldest encryption schemes in history — and your
+Caesar cipher, one of the oldest encryption schemes in history, and your
 first real "arithmetic on text."
 
 ---
@@ -403,13 +403,13 @@ first real "arithmetic on text."
 ## 6. Gotchas
 
 1. **`substring` is start-included, end-excluded.** `(substring s 0 5)` is 5
-   characters (indices 0–4). Off-by-one errors here are the most common
+   characters (indices 0 to 4). Off-by-one errors here are the most common
    string bug in the universe.
 2. **`=` does not work on strings.** `(= "a" "a")` is an error. Use
    `string=?` (strings), `symbol=?` (symbols), `equal?` (anything).
 3. **`'apple` is not `"apple"`.** Symbols aren't strings. `(symbol=? 'a "a")`
-   errors — and the fix is a data-model decision, not a cast.
-4. **`(string->number "abc")` is `#false` — and `(string->number "0")` is
+   errors, and the fix is a data-model decision, not a cast.
+4. **`(string->number "abc")` is `#false`, and `(string->number "0")` is
    `0`.** Never use the parse result directly as a question; wrap it in
    `boolean?` (see `numeric-string?`).
 5. **`(number->string 3.14)` is `"157/50"`.** BSL's exact rationals show up
@@ -418,7 +418,7 @@ first real "arithmetic on text."
 6. **Case matters everywhere.** `string=?` distinguishes `"A"` from `"a"`;
    `(grade-letter->gpa "a")` is `0.0`, not `4.0`.
 7. **`string<?` is alphabetical, but case-sensitive** and uses Unicode code
-   points — don't assume "A" and "a" sort adjacently. For this course,
+   points; don't assume "A" and "a" sort adjacently. For this course,
    compare strings that are already normalized (all same case).
 
 ---
@@ -427,11 +427,11 @@ first real "arithmetic on text."
 
 Text handling is everywhere: form validation (`numeric-string?`), display
 formatting (`number->string` inside messages), name processing (`initials`),
-cryptography (`caesar-shift-char`), and — a preview — later units will model
+cryptography (`caesar-shift-char`), and later units (a preview) will model
 documents, code, and messages as strings and symbols. More importantly, this
 lesson completes your "data types" toolkit: numbers, booleans, strings,
 symbols, characters. Every function from here on is a `cond` over *which
-type or case* its input is — and symbols are how BSL represents "case". The
+type or case* its input is, and symbols are how BSL represents "case". The
 discipline of choosing the right type (tag vs text vs letter) is a large
 fraction of what it means to design data well, which is step 1 of the
 design recipe, forever.
@@ -439,13 +439,13 @@ design recipe, forever.
 ## Fun hook
 
 The Caesar cipher you just built is the same algorithm Julius Caesar used to
-communicate with his generals — shift each letter three positions. Your
+communicate with his generals, shifting each letter three positions. Your
 `(caesar-shift-char #\A 3)` → `#\D` is literally the encryption step.
 Caesar's shift is trivially breakable today (that's why your bank doesn't use
 it), but it was state-of-the-art military crypto for centuries, and its
-descendant — modular arithmetic on character codes — is the foundation of
+descendant, modular arithmetic on character codes, is the foundation of
 everything from ISBN checksums to the error-detection codes in your hard
-drive. Also: `char->integer` is why computers can sort text at all — "apple"
+drive. Also: `char->integer` is why computers can sort text at all: "apple"
 comes before "banana" *because* `(char->integer #\a)` is less than
 `(char->integer #\b)`. The alphabet is just numbers wearing costumes.
 
@@ -453,12 +453,12 @@ comes before "banana" *because* `(char->integer #\a)` is less than
 
 ## Practice pointers
 
-- Re-run `05-strings-symbols-chars.rkt` and match the output — and *notice*
+- Re-run `05-strings-symbols-chars.rkt` and match the output, and *notice*
   the `"157/50"` line; that's exact-rational behavior, not a bug.
-- Drill: for each of `"hello"`, `"radar"`, `"Sep"`, answer by hand —
+- Drill: for each of `"hello"`, `"radar"`, `"Sep"`, answer by hand:
   what is its length, what are its first/last characters, what is
   `(substring s 0 3)`?
 - Before the assignments: write `numeric-string?` from memory (the
   `boolean?` guard included), and hand-trace `(caesar-shift-char #\Z 1)`.
-- Then tackle problems 5.1–5.7 in `assignments.md` — including the
+- Then tackle problems 5.1 to 5.7 in `assignments.md`, including the
   `initials` with a middle name and the full `caesar` string version.

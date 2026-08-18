@@ -1,7 +1,7 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname structs) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; ============================================================
-;; Unit 02, Concept 1: Structs -- define-struct and friends
+;; Unit 02, Concept 1: Structs (define-struct and friends)
 ;; ============================================================
 ;; Run this file with:  racket 01-structs.rkt
 ;; Every top-level expression below prints its value; the
@@ -24,15 +24,15 @@
 (point? "origin")
 
 ;; define-struct NAME (f1 f2 ...) auto-creates:
-;;   make-NAME   -- constructor  (builds a struct value)
-;;   NAME-f1 ... -- selectors    (pull a field back out)
-;;   NAME?       -- predicate    (ask "is this a NAME?")
+;;   make-NAME   : constructor  (builds a struct value)
+;;   NAME-f1 ... : selectors    (pull a field back out)
+;;   NAME?       : predicate    (ask "is this a NAME?")
 
 ;; ------------------------------------------------------------
 ;; 2. Naming struct values with define
 ;; ------------------------------------------------------------
 
-;; The WRONG way -- three loose values, nothing ties them together:
+;; The WRONG way: three loose values, nothing ties them together
 ;;   (define book-title-1 "Dune")
 ;;   (define book-author-1 "Frank Herbert")
 ;;   (define book-pages-1 412)
@@ -143,7 +143,7 @@
 ;; interp. a straight line from start to end
 
 (define s1 (make-segment origin p1))
-;; Picture the nesting -- a box inside a box:
+;; Picture the nesting, a box inside a box:
 ;;   s1:  +------------------------------+
 ;;        | start:  +---------+           |
 ;;        |         | x: 0    |           |
@@ -217,7 +217,7 @@
 
 ;; raise-salary : Employee Number -> Employee
 ;; e with its salary raised by percent (e.g. 10 means +10%).
-;; The original e1 is untouched -- we return a NEW employee.
+;; The original e1 is untouched; we return a NEW employee.
 (define (raise-salary e percent)
   (make-employee (employee-name e)
                  (* (employee-salary e) (+ 1 (/ percent 100)))

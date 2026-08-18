@@ -1,7 +1,7 @@
-# Unit 02 — Structured Data: Assignments
+# Unit 02: Structured Data (Assignments)
 
 **Twelve problems: five for in-class work, seven for homework.** Do them in
-order — each tier assumes the previous ones. Type your solutions into
+order; each tier assumes the previous ones. Type your solutions into
 DrRacket (language: **Beginning Student**) and test them with `check-expect`
 before you look at anything. When you're done (or truly stuck for 15 minutes
 on one problem), compare against `answers.md` and run `solutions.rkt`.
@@ -13,14 +13,14 @@ Rules of the game:
 - Every function you write gets at least two `check-expect`s.
 - Every data definition gets an `interp.` line.
 - For mixed-data problems, write the `cond` **skeleton** as a comment before
-  the body — the grader (that's me, and eventually the exam) wants to see the
+  the body; the grader (that's me, and eventually the exam) wants to see the
   derivation from the data definition.
 
 ---
 
 ## In-Class Problems (work these together, then finish solo)
 
-### Problem 1 — `movie` and `newer?` *(easy)*
+### Problem 1: `movie` and `newer?` *(easy)*
 
 A movie is a title, a release year, and a rating out of 10.
 
@@ -53,7 +53,7 @@ was released after the second.
 (check-expect (newer? m1 m2) #true)
 ```
 
-### Problem 2 — `vector2`: magnitude and addition *(easy)*
+### Problem 2: `vector2`, magnitude and addition *(easy)*
 
 A 2D vector has an x and a y component.
 
@@ -76,7 +76,7 @@ A 2D vector has an x and a y component.
 ```
 
 **Spec.** `vector-magnitude` returns `(sqrt (+ (sqr x) (sqr y)))`.
-`vector-add` adds component-wise and returns a **new** vector — the two inputs
+`vector-add` adds component-wise and returns a **new** vector; the two inputs
 are unchanged (immutability!).
 
 **Example I/O.**
@@ -90,7 +90,7 @@ are unchanged (immutability!).
 (check-expect (vector-add (make-vector2 1 2) (make-vector2 3 4)) (make-vector2 4 6))
 ```
 
-### Problem 3 — `student` and `honor-roll?` *(easy)*
+### Problem 3: `student` and `honor-roll?` *(easy)*
 
 ```racket
 (define-struct student (name gpa credits))
@@ -114,7 +114,7 @@ are unchanged (immutability!).
 (check-expect (honor-roll? (make-student "Tara" 3.2 45)) #false)
 ```
 
-### Problem 4 — `temperature-reading` to a Fahrenheit string *(medium)*
+### Problem 4: `temperature-reading` to a Fahrenheit string *(medium)*
 
 ```racket
 (define-struct temperature-reading (celsius location))
@@ -135,7 +135,7 @@ are unchanged (immutability!).
 ```
 
 **Spec.** `celsius->fahrenheit` converts with `F = 9/5 * C + 32` (keep it
-exact — use `9/5`). `reading->fahrenheit-string` combines the converted
+exact; use `9/5`). `reading->fahrenheit-string` combines the converted
 temperature with the location into one string like `"68 F at Waterloo"`.
 You'll need `number->string` and `string-append`.
 
@@ -146,16 +146,16 @@ You'll need `number->string` and `string-append`.
 (check-expect (reading->fahrenheit-string (make-temperature-reading 0 "Regina")) "32 F at Regina")
 ```
 
-### Problem 5 — mixed data: `Shape` area *(medium)*
+### Problem 5: mixed data, `Shape` area *(medium)*
 
 ```racket
 (define-struct circle (radius))
 (define-struct rect (width height))
 (define-struct triangle (base height))
 ;; A Shape is one of:
-;; - (make-circle Number)          -- radius
-;; - (make-rect Number Number)     -- width, height
-;; - (make-triangle Number Number) -- base, height
+;; - (make-circle Number):         radius
+;; - (make-rect Number Number):    width, height
+;; - (make-triangle Number Number): base, height
 ```
 
 **Signature.**
@@ -182,7 +182,7 @@ predicate as question), then fill it in.
 
 ## Homework Problems
 
-### Problem 6 — `playing-card` and `card-name` *(medium)*
+### Problem 6: `playing-card` and `card-name` *(medium)*
 
 ```racket
 (define-struct playing-card (rank suit))
@@ -205,7 +205,7 @@ predicate as question), then fill it in.
 
 **Spec.** `rank-name` converts a rank number to its word (`1` → `"Ace"`,
 `11` → `"Jack"`, `12` → `"Queen"`, `13` → `"King"`, anything else → the
-digits, via `number->string`). `card-name` produces `"Queen of spades"` —
+digits, via `number->string`). `card-name` produces `"Queen of spades"`:
 rank word, `" of "`, suit as a string (`symbol->string`). Use a `cond` with
 four rank cases and an `else`.
 
@@ -217,7 +217,7 @@ four rank cases and an `else`.
 (check-expect (card-name (make-playing-card 7 'clubs)) "7 of clubs")
 ```
 
-### Problem 7 — nested structs: `address` inside `person` *(medium)*
+### Problem 7: nested structs, `address` inside `person` *(medium)*
 
 ```racket
 (define-struct address (street city))
@@ -243,7 +243,7 @@ four rank cases and an `else`.
 ;; e.g. "Ada lives at 10 University Ave, Waterloo"
 ```
 
-**Spec.** `person-city` returns just the city — you'll have to use **two**
+**Spec.** `person-city` returns just the city; you'll have to use **two**
 selectors in a row. `person->string` produces the one-line description; note
 it needs both `address` selectors. Watch the selector order: `(person-addr p)`
 gives you an `Address`, and *then* you can select from it.
@@ -258,7 +258,7 @@ gives you an `Address`, and *then* you can select from it.
 (check-expect (person->string ada) "Ada lives at 10 University Ave, Waterloo")
 ```
 
-### Problem 8 — `time`, there and back again *(medium-hard)*
+### Problem 8: `time`, there and back again *(medium-hard)*
 
 ```racket
 (define-struct time (hours minutes))
@@ -284,8 +284,8 @@ gives you an `Address`, and *then* you can select from it.
 ```
 
 **Spec.** `time->minutes` converts a `Time` to minutes since midnight
-(`1:30` → `90`, `23:59` → `1439`). `minutes->time` is its exact inverse —
-use `quotient` and `remainder` — and returns a **new** `Time`.
+(`1:30` → `90`, `23:59` → `1439`). `minutes->time` is its exact inverse,
+using `quotient` and `remainder`, and returns a **new** `Time`.
 `time-between` (bonus, but do it) computes the elapsed time between two
 `Time`s: convert both to minutes, subtract, convert back.
 
@@ -305,13 +305,13 @@ use `quotient` and `remainder` — and returns a **new** `Time`.
 (check-expect (time-between (make-time 9 0) (make-time 11 15)) (make-time 2 15))
 ```
 
-### Problem 9 — mixed data: `Grade` *(medium)*
+### Problem 9: mixed data, `Grade` *(medium)*
 
 ```racket
 (define-struct excused ())
 ;; A Grade is one of:
-;; - Number          -- a score out of 100
-;; - (make-excused)  -- the student was excused
+;; - Number:         a score out of 100
+;; - (make-excused): the student was excused
 ```
 
 **Signatures.**
@@ -330,7 +330,7 @@ use `quotient` and `remainder` — and returns a **new** `Time`.
 `grade-status` returns `"pass"` for a score of 50 or more, `"fail"` below 50,
 and `"excused"` for an excused grade. Note `grade-status` needs a **nested
 cond** inside the number case. Zero-field structs are legal and have no
-selectors — their clause just returns the answer.
+selectors; their clause just returns the answer.
 
 **Example I/O.**
 
@@ -345,7 +345,7 @@ selectors — their clause just returns the answer.
 (check-expect (grade-status (make-excused)) "excused")
 ```
 
-### Problem 10 — mixed data: `TrafficSignal` *(medium)*
+### Problem 10: mixed data, `TrafficSignal` *(medium)*
 
 ```racket
 ;; A TrafficSignal is one of:
@@ -368,7 +368,7 @@ selectors — their clause just returns the answer.
 
 **Spec.** `safe-to-go?` is `#true` only for `'green`. `describe-signal`
 returns `"stop"` for red, `"slow down and prepare to stop"` for yellow, and
-`"go"` for green. Use `symbol=?` in the questions — and in `safe-to-go?`
+`"go"` for green. Use `symbol=?` in the questions, and in `safe-to-go?`
 notice you can collapse two clauses into one `else`.
 
 **Example I/O.**
@@ -384,15 +384,15 @@ notice you can collapse two clauses into one `else`.
 (check-expect (describe-signal 'green) "go")
 ```
 
-### Problem 11 — mixed data: `Tender` *(hard)*
+### Problem 11: mixed data, `Tender` *(hard)*
 
 ```racket
 (define-struct card (issuer))
 (define-struct check (amount))
 ;; A Tender is one of:
 ;; - 'cash
-;; - (make-card String)    -- credit card; field is the issuer
-;; - (make-check Number)   -- bank check; field is the amount
+;; - (make-card String):   credit card; field is the issuer
+;; - (make-check Number):  bank check; field is the amount
 ;;
 ;; The cash case must be asked with (symbol? t): symbol=? would
 ;; error on a card or check value (it demands two symbols).
@@ -407,8 +407,8 @@ notice you can collapse two clauses into one `else`.
 
 **Spec.** `tender-summary` produces `"cash"`, `"card (Visa)"`, or
 `"check for $50"`. The comment above the data definition records a trap you
-*will* hit: ask the cash case with `(symbol? t)`, **not** `(symbol=? t 'cash)`
-— the clauses run in order, and `symbol=?` crashes on a struct. Write the
+*will* hit: ask the cash case with `(symbol? t)`, **not** `(symbol=? t 'cash)`:
+the clauses run in order, and `symbol=?` crashes on a struct. Write the
 comment in your own words before you code.
 
 **Example I/O.**
@@ -419,16 +419,16 @@ comment in your own words before you code.
 (check-expect (tender-summary (make-check 50)) "check for $50")
 ```
 
-### Problem 12 — challenge: the toll booth *(hard)*
+### Problem 12: challenge, the toll booth *(hard)*
 
 ```racket
 (define-struct sedan (make year plate))
 (define-struct truck (make year plate axles))
 (define-struct bike (make))
 ;; A Vehicle is one of:
-;; - (make-sedan String Natural String)           -- make, year, plate
-;; - (make-truck String Natural String Natural)   -- make, year, plate, axles
-;; - (make-bike String)                           -- make
+;; - (make-sedan String Natural String):          make, year, plate
+;; - (make-truck String Natural String Natural):  make, year, plate, axles
+;; - (make-bike String):                          make
 ```
 
 **Signatures.**
@@ -448,7 +448,7 @@ comment in your own words before you code.
 **Spec.** `toll-fee` charges: sedan `5`; truck `5 + 2 * (axles - 2)`;
 bike `0`. `vehicle->string` produces e.g. `"Toyota sedan, plate ABC 123"`,
 `"Mack truck with 5 axles"`, `"Trek bicycle"`. This is a three-case union
-where the cases have **different numbers of fields** — the template handles
+where the cases have **different numbers of fields**; the template handles
 it, and each clause uses only its own case's selectors. The
 "at least 2 axles" assumption is part of the spec: document it, don't fight it.
 
@@ -474,7 +474,7 @@ it, and each clause uses only its own case's selectors. The
 2. Every mixed-data function shows a template skeleton comment first.
 3. You can explain, in words, why the `Tender` cash clause uses `symbol?` and
    why the triangle/perimeter-style problems need a documented assumption.
-4. You ran your file and every `check-expect` passed in DrRacket — and the
+4. You ran your file and every `check-expect` passed in DrRacket, and the
    top-level expressions printed the values you predicted.
 
 Then: `answers.md` for the reasoning, `solutions.rkt` for the full verified

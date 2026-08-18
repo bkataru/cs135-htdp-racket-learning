@@ -1,6 +1,6 @@
-# 04 — 03: Natural Numbers as Recursive Data
+# 04-03: Natural Numbers as Recursive Data
 
-> **Language level:** BSL. Run with `racket 03-natural-numbers.rkt` — every
+> **Language level:** BSL. Run with `racket 03-natural-numbers.rkt`. Every
 > expression prints; the printed values are the CLI proof.
 
 ## Learning goals
@@ -8,18 +8,18 @@
 - Write the recursive data definition for a natural number: `0` or `(add1 Nat)`.
 - See the template that mirrors it: check `zero?`, base case at `0`, recurse on `(sub1 n)`.
 - Implement `factorial`, `sum-to`, `pow2`, `countdown`, `count-up`, `star-string`, and `rocket-line`.
-- Appreciate that a *number* is just as much "recursive data" as a list — the same template idea works on both.
+- Appreciate that a *number* is just as much "recursive data" as a list; the same template idea works on both.
 - Hand-evaluate a Nat-recursive function by substitution.
 - Notice the base-case type rule again, this time when the output is a list (`countdown`).
-- Understand that recursion only needs the argument to *move toward the base case* — `sub1` is a habit, not a requirement (`digit-sum`).
+- Understand that recursion only needs the argument to *move toward the base case*: `sub1` is a habit, not a requirement (`digit-sum`).
 
-File 02 showed recursion on lists. This file shows recursion on the *simplest* recursive data of all — a plain number. Numbers come before lists in nature, so this is the natural place to feel the template pattern with the least machinery in the way.
+File 02 showed recursion on lists. This file shows recursion on the *simplest* recursive data of all: a plain number. Numbers come before lists in nature, so this is the natural place to feel the template pattern with the least machinery in the way.
 
 ---
 
 ## 1. The data definition: a natural number
 
-A natural number — `0, 1, 2, 3, ...` — can be described the same way we described lists:
+A natural number, `0, 1, 2, 3, ...`, can be described the same way we described lists:
 
 ```racket
 ;; A Nat is one of:
@@ -27,7 +27,7 @@ A natural number — `0, 1, 2, 3, ...` — can be described the same way we desc
 ;; - (add1 Nat)
 ```
 
-Read the second line: "one more than a Nat." `5` is `(add1 4)`, which is `(add1 (add1 3))`, and so on down to `(add1 (add1 (add1 (add1 (add1 0)))))`. Every natural number is a finite chain of `add1`s ending in `0` — exactly the way every list is a finite chain of `cons`es ending in `empty`.
+Read the second line: "one more than a Nat." `5` is `(add1 4)`, which is `(add1 (add1 3))`, and so on down to `(add1 (add1 (add1 (add1 (add1 0)))))`. Every natural number is a finite chain of `add1`s ending in `0`, exactly the way every list is a finite chain of `cons`es ending in `empty`.
 
 The parallel is worth making loud:
 
@@ -41,11 +41,11 @@ Nat:                   0   |   (add1 Nat)
   take apart: first / rest      sub1
 ```
 
-Same skeleton, different clothes. If you understood file 02, you already understand 90% of this file — the rest is just meeting the cast.
+Same skeleton, different clothes. If you understood file 02, you already understand 90% of this file; the rest is just meeting the cast.
 
 ### Why teach this at all?
 
-Two reasons. First, some students find recursion on lists abstract — a list is invisible machinery. A number is something you've counted with since you were five; if you can see recursion in `5`, you can see it anywhere. Second, the syllabus explicitly wants you comfortable with "recursion on a simpler recursive structure than lists." `factorial` is the classic first recursive function in every programming course ever taught, and this is where it belongs.
+Two reasons. First, some students find recursion on lists abstract; a list is invisible machinery. A number is something you've counted with since you were five; if you can see recursion in `5`, you can see it anywhere. Second, the syllabus explicitly wants you comfortable with "recursion on a simpler recursive structure than lists." `factorial` is the classic first recursive function in every programming course ever taught, and this is where it belongs.
 
 ---
 
@@ -66,7 +66,7 @@ BSL gives us exactly three tools for Nat recursion:
 
 *Output:* `1`, `2`, `3`, `4`, `#true`, `#false`, `5`, `5`.
 
-`add1` is the constructor (like `cons`), `sub1` takes one step back toward `0` (like `rest` — but note: `sub1` works on *any* number, so on a `Nat` it's the "rest"), and `zero?` is the base-case test (like `empty?`). The last two lines show they cancel: `(add1 (sub1 5))` and `(sub1 (add1 5))` are both `5`.
+`add1` is the constructor (like `cons`), `sub1` takes one step back toward `0` (like `rest`, but note: `sub1` works on *any* number, so on a `Nat` it's the "rest"), and `zero?` is the base-case test (like `empty?`). The last two lines show they cancel: `(add1 (sub1 5))` and `(sub1 (add1 5))` are both `5`.
 
 ---
 
@@ -99,9 +99,9 @@ Termination is the same free argument: `(sub1 n)` is structurally smaller than `
 
 ---
 
-## 4. Worked example — `factorial`: the classic
+## 4. Worked example: `factorial` (the classic)
 
-**Problem.** Compute `n!` = `n × (n−1) × ⋯ × 2 × 1`, with the convention `0! = 1`.
+**Problem.** Compute `n!` = `n × (n-1) × ⋯ × 2 × 1`, with the convention `0! = 1`.
 
 **Design recipe.**
 
@@ -109,7 +109,7 @@ Termination is the same free argument: `(sub1 n)` is structurally smaller than `
 2. *Signature/purpose:* `factorial : Nat -> Number`. "Produces n! = n * (n-1) * ... * 1, with 0! = 1."
 3. *Examples:* `(factorial 0)` → `1`; `(factorial 5)` → `120`.
 4. *Template:* the two-branch Nat skeleton.
-5. *Fill:* base case: `0! = 1` (the identity for multiplication again — same reasoning as `product` in file 02). Recursive case: `n! = n × (n−1)!`, so `(* n (factorial (sub1 n)))`.
+5. *Fill:* base case: `0! = 1` (the identity for multiplication again, same reasoning as `product` in file 02). Recursive case: `n! = n × (n-1)!`, so `(* n (factorial (sub1 n)))`.
 6. *Test.*
 
 ```racket
@@ -144,15 +144,15 @@ Termination is the same free argument: `(sub1 n)` is structurally smaller than `
 = 120
 ```
 
-The trace *is* the definition `n! = n × (n−1)!` unfolding. The base case `1` is the floor that stops the descent — with base case `0` (a common slip), the whole product would collapse to `0`. You now know exactly why the identity matters: the base value is the last thing the tower collapses onto.
+The trace *is* the definition `n! = n × (n-1)!` unfolding. The base case `1` is the floor that stops the descent; with base case `0` (a common slip), the whole product would collapse to `0`. You now know exactly why the identity matters: the base value is the last thing the tower collapses onto.
 
 ### Why 0! = 1 and not 0?
 
-`3! = 6`, `2! = 2`, `1! = 1` — and to keep the pattern `n! = n × (n−1)!` true at `n = 1`, we need `1! = 1 × 0!`, so `0!` must be `1`. It's the same identity argument as `product`'s base case: the factorial function is `product` over the list `'(1 2 ... n)`, and an empty product is `1`.
+`3! = 6`, `2! = 2`, `1! = 1`, and to keep the pattern `n! = n × (n-1)!` true at `n = 1`, we need `1! = 1 × 0!`, so `0!` must be `1`. It's the same identity argument as `product`'s base case: the factorial function is `product` over the list `'(1 2 ... n)`, and an empty product is `1`.
 
 ---
 
-## 5. Worked example — `sum-to`: the triangle numbers
+## 5. Worked example: `sum-to` (the triangle numbers)
 
 **Problem.** Add the numbers from `1` to `n`. `(sum-to 4)` → `1 + 2 + 3 + 4 = 10`.
 
@@ -195,11 +195,11 @@ The trace *is* the definition `n! = n × (n−1)!` unfolding. The base case `1` 
 = 10
 ```
 
-The triangle numbers (1, 3, 6, 10, 15, ...) get their name from arranging dots in triangles — and the recursive definition `sum-to n = n + sum-to (n−1)` is the computer's way of stacking the rows. This function will reappear in the assignments disguised as `running-sum`.
+The triangle numbers (1, 3, 6, 10, 15, ...) get their name from arranging dots in triangles, and the recursive definition `sum-to n = n + sum-to (n-1)` is the computer's way of stacking the rows. This function will reappear in the assignments disguised as `running-sum`.
 
 ---
 
-## 6. Worked example — `pow2`: doubling your way up
+## 6. Worked example: `pow2` (doubling your way up)
 
 **Problem.** Compute `2^n` without `expt`. `(pow2 5)` → `32`.
 
@@ -237,11 +237,11 @@ Five doublings, five nested `* 2`s. `pow2` is a nice contrast with `factorial`: 
 
 ---
 
-## 7. Worked example — `countdown`: output is a list, base case is `empty`
+## 7. Worked example: `countdown` (output is a list, base case is `empty`)
 
-**Problem.** Produce the list `(n n−1 ... 1)`. `(countdown 3)` → `'(3 2 1)`.
+**Problem.** Produce the list `(n n-1 ... 1)`. `(countdown 3)` → `'(3 2 1)`.
 
-**Recipe.** The output is a `List`, so — per file 02's rule — the base case is `empty`, not `0`:
+**Recipe.** The output is a `List`, so per file 02's rule the base case is `empty`, not `0`:
 
 ```racket
 ;; ---------- 7. countdown: Nat -> List-of-numbers ----------
@@ -270,15 +270,15 @@ Five doublings, five nested `* 2`s. `pow2` is a nice contrast with `factorial`: 
 = '(3 2 1)
 ```
 
-Read the recursive case as a sentence: "the countdown from `n` is `n` followed by the countdown from `n−1`." The list is built front-to-back because that's the only direction `cons` knows, and the countdown is naturally descending — the two fit together perfectly. This is why `countdown` is easy: the recursion order (down) matches the output order (down). The next example shows the flip side.
+Read the recursive case as a sentence: "the countdown from `n` is `n` followed by the countdown from `n-1`." The list is built front-to-back because that's the only direction `cons` knows, and the countdown is naturally descending; the two fit together perfectly. This is why `countdown` is easy: the recursion order (down) matches the output order (down). The next example shows the flip side.
 
 ---
 
-## 8. Worked example — `count-up`: ascending order needs `append`
+## 8. Worked example: `count-up` (ascending order needs `append`)
 
 **Problem.** Produce the list `(1 2 ... n)`. `(count-up 4)` → `'(1 2 3 4)`.
 
-**Recipe.** The recursion still descends (`sub1`), but the output must ascend. You can't `cons` onto the *back* of a list — `cons` only adds to the front. So the recursive case appends the new element at the end: `(append (count-up (sub1 n)) (cons n empty))`.
+**Recipe.** The recursion still descends (`sub1`), but the output must ascend. You can't `cons` onto the *back* of a list; `cons` only adds to the front. So the recursive case appends the new element at the end: `(append (count-up (sub1 n)) (cons n empty))`.
 
 ```racket
 ;; ---------- 8. count-up: build the list in increasing order ----------
@@ -313,11 +313,11 @@ The tower of `append`s builds the list right-to-left: the smallest elements are 
 
 ---
 
-## 9. Worked example — `star-string`: recursion builds strings, too
+## 9. Worked example: `star-string` (recursion builds strings, too)
 
 **Problem.** Produce a string of `n` asterisks. `(star-string 4)` → `"****"`.
 
-**Recipe.** Strings and lists are cousins: a string is a chain of characters, and `string-append` glues a character-string onto the front the way `cons` glues an element onto a list. Base case: the empty string `""` (the string version of `empty` — the identity for `string-append`). Recursive case: `(string-append "*" (star-string (sub1 n)))`.
+**Recipe.** Strings and lists are cousins: a string is a chain of characters, and `string-append` glues a character-string onto the front the way `cons` glues an element onto a list. Base case: the empty string `""` (the string version of `empty`, the identity for `string-append`). Recursive case: `(string-append "*" (star-string (sub1 n)))`.
 
 ```racket
 ;; star-string : Nat -> String
@@ -350,11 +350,11 @@ The tower of `append`s builds the list right-to-left: the smallest elements are 
 
 ---
 
-## 10. Worked example — `rocket-line`: a countdown that talks
+## 10. Worked example: `rocket-line` (a countdown that talks)
 
 **Problem.** Build the string `"3... 2... 1... LIFTOFF!"` from a starting `Nat`.
 
-**Recipe.** Same template; the recursive case converts `n` to a string, appends the ellipsis and a space, then recurses. The base case is the mission's climax: `"LIFTOFF!"`. Watch how the base-case string ends up at the *end* of the result — recursion stacks the pieces in order, then the collapse assembles them.
+**Recipe.** Same template; the recursive case converts `n` to a string, appends the ellipsis and a space, then recurses. The base case is the mission's climax: `"LIFTOFF!"`. Watch how the base-case string ends up at the *end* of the result: recursion stacks the pieces in order, then the collapse assembles them.
 
 ```racket
 ;; ---------- 10. rocket-line: a countdown string for liftoff ----------
@@ -380,15 +380,15 @@ The tower of `append`s builds the list right-to-left: the smallest elements are 
 = "3... 2... 1... LIFTOFF!"
 ```
 
-The base case doesn't have to be a "nothing" value — it can be the *payload* of the recursion, the thing that makes the final answer interesting. `rocket-line` is just `star-string` with a more dramatic `""`.
+The base case doesn't have to be a "nothing" value; it can be the *payload* of the recursion, the thing that makes the final answer interesting. `rocket-line` is just `star-string` with a more dramatic `""`.
 
 ---
 
-## 11. Worked example — `digit-sum`: recursion without `sub1`
+## 11. Worked example: `digit-sum` (recursion without `sub1`)
 
 **Problem.** Sum the digits of a number. `(digit-sum 1234)` → `1 + 2 + 3 + 4 = 10`.
 
-**Recipe.** Here's the twist: we do *not* recurse on `(sub1 n)`. We recurse on `(quotient n 10)` — the number with its last digit chopped off. `(remainder n 10)` gives that last digit. Is this still structural recursion on `Nat`? No — `(quotient 1234 10)` is `123`, which is not "one less than" `1234`. This is a *peek* at generative recursion (unit 07). What keeps it honest is the one rule that matters: **the recursive argument moves toward the base case.** `1234 → 123 → 12 → 1 → 0` strictly decreases, so it must terminate.
+**Recipe.** Here's the twist: we do *not* recurse on `(sub1 n)`. We recurse on `(quotient n 10)`, the number with its last digit chopped off. `(remainder n 10)` gives that last digit. Is this still structural recursion on `Nat`? No: `(quotient 1234 10)` is `123`, which is not "one less than" `1234`. This is a *peek* at generative recursion (unit 07). What keeps it honest is the one rule that matters: **the recursive argument moves toward the base case.** `1234 → 123 → 12 → 1 → 0` strictly decreases, so it must terminate.
 
 ```racket
 ;; ---------- 11. digit-sum: recursion does NOT need sub1 ----------
@@ -419,26 +419,26 @@ The base case doesn't have to be a "nothing" value — it can be the *payload* o
 = 10
 ```
 
-Each call peels the last digit and shrinks the number tenfold. The lesson generalizes: structural recursion (on lists, on Nat via `sub1`) gets termination *for free* from the data definition, but the deeper principle is just **make progress toward the base case** — anything that does that, in any step size, is a legitimate recursion.
+Each call peels the last digit and shrinks the number tenfold. The lesson generalizes: structural recursion (on lists, on Nat via `sub1`) gets termination *for free* from the data definition, but the deeper principle is just **make progress toward the base case**: anything that does that, in any step size, is a legitimate recursion.
 
 ---
 
 ## Gotchas
 
-- **Base case is `0`, not `1`** — unless the problem says otherwise. `factorial` and `pow2` need `1` (identity), but `sum-to`, `countdown`, `count-up`, `star-string`, `rocket-line`, and `digit-sum` all bottom out at `0`. As always: the base value is decided by the *output type* and the combining operation, never by the input range.
-- **`(sub1 n)` is a habit, not a law.** `digit-sum` recurses on `(quotient n 10)`. Any strictly-decreasing step is fine — but with non-`sub1` steps you inherit the obligation to argue termination.
+- **Base case is `0`, not `1`** unless the problem says otherwise. `factorial` and `pow2` need `1` (identity), but `sum-to`, `countdown`, `count-up`, `star-string`, `rocket-line`, and `digit-sum` all bottom out at `0`. As always: the base value is decided by the *output type* and the combining operation, never by the input range.
+- **`(sub1 n)` is a habit, not a law.** `digit-sum` recurses on `(quotient n 10)`. Any strictly-decreasing step is fine, but with non-`sub1` steps you inherit the obligation to argue termination.
 - **`sub1` on `0` gives `-1`.** BSL is happy to compute it; your recursion is not. If a base case is missing or the test is `(zero? n)` but you call `(sub1 n)` on `0`, you'll descend into negative numbers forever (until Racket's stack gives out). The template prevents this; improvising invites it.
-- **Output-is-a-list → base case is `empty`.** `countdown 0` is `empty`, not `0` — the same base-case-type rule as `double-all` in file 02. `(cons 0 ...)` would build a wrong list with a `0` parked in front.
-- **Ascending lists need `append`, which costs.** `count-up` uses `append` in every recursive case, so it's quadratic in the length. `countdown` is linear. When performance matters (and in the `running-sum` assignment), the fix is threading information through a helper — a preview of accumulators.
+- **Output-is-a-list → base case is `empty`.** `countdown 0` is `empty`, not `0`: the same base-case-type rule as `double-all` in file 02. `(cons 0 ...)` would build a wrong list with a `0` parked in front.
+- **Ascending lists need `append`, which costs.** `count-up` uses `append` in every recursive case, so it's quadratic in the length. `countdown` is linear. When performance matters (and in the `running-sum` assignment), the fix is threading information through a helper, a preview of accumulators.
 - **`number->string` is required to glue numbers into strings.** `(string-append "3" "...")` errors if you pass the number `3` directly.
-- **`factorial` grows fast.** `(factorial 20)` is `2432902008176640000` — exact, because BSL's arithmetic is exact for integers, but your patience for traces should not be.
+- **`factorial` grows fast.** `(factorial 20)` is `2432902008176640000`; that's exact, because BSL's arithmetic is exact for integers. Your patience for traces should not be.
 
 ## Why this matters
 
-Recursion on numbers is the smallest possible stage for the biggest idea in the course: a function's shape mirrors its data's shape. `factorial` is the function that appears in the very first lecture of almost every programming course on earth, and by now you can see why it's the perfect introduction — no data structures, no pointers, just `n` and `n−1` and the template. And the number-template shows up for real in systems programming: counting loops, range generation, power series, digit processing (`digit-sum` is one line away from "does this credit-card number pass the Luhn check?"). Every `for` loop you'll ever write in another language is a disguised structural recursion on a natural number.
+Recursion on numbers is the smallest possible stage for the biggest idea in the course: a function's shape mirrors its data's shape. `factorial` is the function that appears in the very first lecture of almost every programming course on earth, and by now you can see why it's the perfect introduction: no data structures, no pointers, just `n` and `n-1` and the template. And the number-template shows up for real in systems programming: counting loops, range generation, power series, digit processing (`digit-sum` is one line away from "does this credit-card number pass the Luhn check?"). Every `for` loop you'll ever write in another language is a disguised structural recursion on a natural number.
 
 ## Fun hook
 
-Apollo-era flight software had a famous display: `T-10, 9, 8...` — a countdown as data. Your `rocket-line` is the same thing with better punctuation. And here's the genuinely weird bit: the computer that ran those countdowns was, in a very real sense, doing what `(countdown 3)` does — starting from a number and peeling one off at a time until the base case says *go*. Recursion isn't a programming trick; it's how countdowns actually work. You've been running recursive algorithms in your head every time you've counted backward from ten.
+Apollo-era flight software had a famous display: `T-10, 9, 8...`, a countdown as data. Your `rocket-line` is the same thing with better punctuation. And here's the genuinely weird bit: the computer that ran those countdowns was, in a very real sense, doing what `(countdown 3)` does: starting from a number and peeling one off at a time until the base case says *go*. Recursion isn't a programming trick; it's how countdowns actually work. You've been running recursive algorithms in your head every time you've counted backward from ten.
 
-**Next:** `assignments.md` — twelve-plus problems from "build a list" to `running-sum`, then check your work against `answers.md` and `solutions.rkt`.
+**Next:** `assignments.md` (twelve-plus problems from "build a list" to `running-sum`, then check your work against `answers.md` and `solutions.rkt`).

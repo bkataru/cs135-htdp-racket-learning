@@ -1,7 +1,7 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname accumulators) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; ============================================================
-;; 02 — ACCUMULATORS AND ACCUMULATIVE RECURSION
+;; 02 · ACCUMULATORS AND ACCUMULATIVE RECURSION
 ;; Companion file: 02-accumulators.md
 ;; Language: BSL (Beginning Student)
 ;; Verify:  racket 02-accumulators.rkt
@@ -21,16 +21,16 @@
 ;;   6
 ;;
 ;; The answer is assembled on the WAY BACK OUT. Each call's
-;; frame must survive while its recursive call runs — the call
+;; frame must survive while its recursive call runs, the call
 ;; stack grows to depth n, and each level is "waiting" for the
 ;; level below. That waiting is the (+ ... (sum ...)) wrapper.
 ;;
-;;   call stack grows down — every frame waits for the one below
+;;   call stack grows down; every frame waits for the one below
 ;;
 ;;   sum (1 2 3):  + 1 (…)         waiting for sum of (2 3)
 ;;   sum (2 3):    + 2 (…)         waiting for sum of (3)
 ;;   sum (3):      + 3 (…)         waiting for sum of ()
-;;   sum ():       0               base case — no waiting
+;;   sum ():       0               base case: no waiting
 ;;   --------------------------------------------------------
 ;;   then the additions unwind: 0 -> 3 -> 5 -> 6
 ;; ------------------------------------------------------------
@@ -49,12 +49,12 @@
 (sum (list 4 5 6))
 
 ;; ------------------------------------------------------------
-;; 2. ACCUMULATIVE STYLE — THREAD THE ANSWER THROUGH
+;; 2. ACCUMULATIVE STYLE: THREAD THE ANSWER THROUGH
 ;;
 ;; sum-acc carries "the total so far" as an extra parameter.
 ;; The recursive call is the LAST thing that happens: nothing
 ;; waits for its result, so no frame needs to survive. That is
-;; the definition of a TAIL call — the stack stays flat and the
+;; the definition of a TAIL call: the stack stays flat and the
 ;; recursion runs in constant space.
 ;;
 ;; Trace of (sum-acc (list 1 2 3) 0):
@@ -74,7 +74,7 @@
 ;;   sum-acc (2 3) 1        ->   sum-acc (3) 3
 ;;   sum-acc (3) 3          ->   sum-acc empty 6
 ;;   sum-acc empty 6        ->   6
-;;   each call REPLACES the previous one — stack depth stays 1
+;;   each call REPLACES the previous one; stack depth stays 1
 ;; ------------------------------------------------------------
 
 ;; sum-acc : List-of-numbers Number -> Number
@@ -91,7 +91,7 @@
 (sum-acc (list 1 2 3) 0)
 
 ;; ------------------------------------------------------------
-;; 3. THE WRAPPER PATTERN — HIDE THE INITIAL ACCUMULATOR
+;; 3. THE WRAPPER PATTERN: HIDE THE INITIAL ACCUMULATOR
 ;;
 ;; Callers should not need to know that sum-acc exists. The
 ;; public interface sum3 supplies the initial accumulator and
@@ -138,11 +138,11 @@
 (my-length (list "a" "b" "c" "d"))
 
 ;; ------------------------------------------------------------
-;; 5. AN ACCUMULATOR THAT BUILDS A LIST — COUNTDOWN
+;; 5. AN ACCUMULATOR THAT BUILDS A LIST: COUNTDOWN
 ;;
 ;; Sometimes the accumulator IS the output structure. cons adds
 ;; to the FRONT, so to produce (list n n-1 ... 1) the element n
-;; must be consed LAST. We therefore visit 1, 2, ..., n —
+;; must be consed LAST. We therefore visit 1, 2, ..., n,
 ;; counting UP while building DOWN. The recursive calls come
 ;; from the helper, which threads lo (what to cons next) and
 ;; acc (the list built so far).
@@ -181,12 +181,12 @@
 (countdown 5)
 
 ;; ------------------------------------------------------------
-;; 6. AN ACCUMULATOR THAT REVERSES — MY-REVERSE
+;; 6. AN ACCUMULATOR THAT REVERSES: MY-REVERSE
 ;;
 ;; Visit the elements left to right, cons each onto acc. The
 ;; accumulator ends up holding the elements in REVERSE order.
 ;; One pass, O(n). The naive structural reverse appends at the
-;; END each time, which costs O(n) per element — O(n^2) total.
+;; END each time, which costs O(n) per element, O(n^2) total.
 ;;
 ;; Trace of (my-reverse (list 1 2 3)):
 ;;
@@ -232,7 +232,7 @@
 ;; ------------------------------------------------------------
 ;; 7. TAIL-RECURSIVE FACTORIAL
 ;;
-;; Plain factorial: (* n (factorial (sub1 n))) — n pending
+;; Plain factorial: (* n (factorial (sub1 n))), n pending
 ;; multiplications. Accumulator version: multiply into acc on
 ;; the way in, return acc at the end. Same answer, flat stack.
 ;;
@@ -259,7 +259,7 @@
 
 ;; factorial : Nat -> Number
 ;; n! (wrapper; note the initial accumulator is 1, the
-;; multiplicative identity — just as 0 was the additive one)
+;; multiplicative identity, just as 0 was the additive one)
 (define (factorial n) (factorial-acc n 1))
 
 (check-expect (factorial 0) 1)
@@ -270,7 +270,7 @@
 (factorial 6)
 
 ;; ------------------------------------------------------------
-;; 8. NUANCE — ACCUMULATORS NEED NOT BE TAIL-RECURSIVE
+;; 8. NUANCE: ACCUMULATORS NEED NOT BE TAIL-RECURSIVE
 ;;
 ;; running-sums threads a running total forward, but it also
 ;; BUILDS an output list, and that list is assembled on the way

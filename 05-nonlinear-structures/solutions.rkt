@@ -101,7 +101,7 @@
 
 ;; ------------------------------------------------------------
 ;; Problem 2 (in-class).  tree-count-nodes (implemented above
-;; in the helpers -- here it is exercised on t4).
+;; in the helpers; here it is exercised on t4).
 ;; ------------------------------------------------------------
 
 (check-expect (tree-count-nodes empty) 0)
@@ -149,7 +149,7 @@
 ;; produces the largest value in t
 ;; ASSUME: t is not empty (an empty tree has no maximum)
 ;; GOTCHA: max needs at least one argument, so the naive
-;; template -- which would call (tree-max empty) -- crashes.
+;; template, which would call (tree-max empty), crashes.
 ;; Fix: check each child for emptiness before recursing.
 (check-expect (tree-max (make-node 42 empty empty)) 42)
 (check-expect (tree-max t1) 8)
@@ -475,7 +475,7 @@
 ;;                                             (make-node 5 empty empty))
 ;;                                 (make-node 7 empty empty)))
 ;;     (make-node 10 empty (make-node 14 empty empty)))
-;; In-order listing: (list 1 3 4 5 6 7 8 10 14) -- still sorted.
+;; In-order listing: (list 1 3 4 5 6 7 8 10 14), still sorted.
 
 ;; ------------------------------------------------------------
 ;; Problem 13 (homework).  bst-contains?
@@ -521,7 +521,7 @@
                (tree-balanced? (node-right t)))]))
 ;; Trace for (tree-balanced? t3): root 7 has left height 2, right 0.
 ;;   = (and (<= (abs (- 2 0)) 1) (tree-balanced? left) (tree-balanced? right))
-;;   = (and (<= 2 1) ...)         ; #false -- the and short-circuits
+;;   = (and (<= 2 1) ...)         ; #false; the and short-circuits
 ;;   = #false
 ;; The whole tree is unbalanced because the ROOT is unbalanced, even
 ;; though both subtrees are fine on their own.

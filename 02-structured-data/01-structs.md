@@ -1,4 +1,4 @@
-# 01 — Structs: `define-struct` and Friends
+# 01: Structs: `define-struct` and Friends
 
 **File:** `01-structs.rkt` (run it: `racket 01-structs.rkt`) · **Time:** ~1.5 h
 
@@ -18,14 +18,14 @@ By the end of this lesson you can:
 ## The Big Picture: Why Structs?
 
 So far every value you've met is a single thing: a number, a string, a boolean, a
-symbol. But real programs deal with *objects* — a book has a title AND an author
+symbol. But real programs deal with *objects*: a book has a title AND an author
 AND a page count. A location has an x AND a y. An employee has a name AND a
 salary AND a department.
 
 You could juggle three separate values:
 
 ```racket
-;; The WRONG way -- three loose values, nothing ties them together:
+;; The WRONG way: three loose values, nothing ties them together
 ;;   (define book-title-1 "Dune")
 ;;   (define book-author-1 "Frank Herbert")
 ;;   (define book-pages-1 412)
@@ -37,7 +37,7 @@ you from accidentally mixing `book-author-1` with `book-pages-2`. The fix: make
 
 > **Analogy.** A struct is a labelled drawer organizer: the struct type is the
 > organizer, each field is a drawer with a label, and a *specific struct value*
-> is the organizer filled with contents. You never reach in blindly — you read
+> is the organizer filled with contents. You never reach in blindly; you read
 > the drawer by its label.
 
 ## 1. `define-struct`: One Line, Four Functions
@@ -61,14 +61,14 @@ The entire trick of this unit fits on one line:
 This prints, in order: `(make-point 3 4)`, `3`, `4`, `#true`, `#false`, `#false`.
 
 `define-struct` is *purely mechanical*: it reads the name and the field list and
-writes four function definitions for you. Memorize the pattern — there is no
+writes four function definitions for you. Memorize the pattern, because there is no
 logic to it:
 
 ```racket
 ;; define-struct NAME (f1 f2 ...) auto-creates:
-;;   make-NAME   -- constructor  (builds a struct value)
-;;   NAME-f1 ... -- selectors    (pull a field back out)
-;;   NAME?       -- predicate    (ask "is this a NAME?")
+;;   make-NAME   : constructor  (builds a struct value)
+;;   NAME-f1 ... : selectors    (pull a field back out)
+;;   NAME?       : predicate    (ask "is this a NAME?")
 ```
 
 | `define-struct` | constructor | selectors | predicate |
@@ -86,14 +86,14 @@ Each of the four generated names is just the struct name with a prefix
 
 ### What each generated function does
 
-- **Constructor** `(make-point 3 4)` — *builds* a new struct value from the
+- **Constructor** `(make-point 3 4)` builds a new struct value from the
   field values, in field order. The result prints as `(make-point 3 4)`, which
   is nice: the printed form is exactly the expression you'd type to build it.
-- **Selectors** `(point-x p)` — *take apart*: given a point, give back the x
+- **Selectors** `(point-x p)` take apart: given a point, give back the x
   field. One selector per field, named `point-x`, `point-y`, etc.
-- **Predicate** `(point? v)` — *ask a question*: is `v` a point? Returns
-  `#true` or `#false`. On any other kind of value — numbers, strings, other
-  structs — it returns `#false`, it never errors.
+- **Predicate** `(point? v)` asks a question: is `v` a point? Returns
+  `#true` or `#false`. On any other kind of value (numbers, strings, other
+  structs) it returns `#false`, it never errors.
 
 ### The data definition comment (read this carefully)
 
@@ -111,7 +111,7 @@ is a **data definition**: it says "every value of this type is produced by
 ```
 
 is the **interpretation**: what the fields *mean* in the real world. Writing
-these comments is not busywork — the interpretation is how you (and the grader)
+these comments is not busywork; the interpretation is how you (and the grader)
 decide whether a function's behavior is right. A `(make-point 3 4)` is
 meaningless until someone says "3 is x, 4 is y." The comment is that someone.
 
@@ -133,13 +133,13 @@ A struct value is a value like any other, so `define` names it:
 **Output:** `3`, `2`, `#true`, `#true`.
 
 The last line is worth pausing on: `(equal? p1 (make-point 3 4))` is `#true`
-because struct equality is **structural** — two points with the same fields are
+because struct equality is **structural**: two points with the same fields are
 the same point. You don't compare `p1 == p2` by identity; you compare fields.
 
 ## 3. Functions on Structs: The Design Recipe in Miniature
 
 This is where the design recipe starts paying off. When a function consumes a
-struct, steps 1–3 of the recipe basically *write themselves*:
+struct, steps 1-3 of the recipe basically *write themselves*:
 
 1. **Data definition:** already written in the comment.
 2. **Signature:** the input type is the struct name; you decide the output.
@@ -154,7 +154,7 @@ struct, steps 1–3 of the recipe basically *write themselves*:
 from `(0, 0)`.
 
 **Recipe steps.**
-1. *Data:* `;; A Point is a (make-point Number Number)` — already have it.
+1. *Data:* `;; A Point is a (make-point Number Number)`; already have it.
 2. *Signature:* `distance-from-origin : Point -> Number`.
 3. *Purpose:* distance from `p` to the origin, via Pythagoras.
 4. *Examples:* `(make-point 3 4)` → `5` (the 3-4-5 triangle); `(make-point 0 0)` → `0`.
@@ -173,7 +173,7 @@ from `(0, 0)`.
 (distance-from-origin origin)
 ```
 
-**Substitution trace** for `(distance-from-origin p1)` — watch the selectors
+**Substitution trace** for `(distance-from-origin p1)`: watch the selectors
 fire first, then the arithmetic:
 
 | Step | Expression |
@@ -187,7 +187,7 @@ fire first, then the arithmetic:
 
 **Output:** `5` then `0`.
 
-Notice the shape of the body: it *cannot* touch `p` directly — every piece of
+Notice the shape of the body: it *cannot* touch `p` directly; every piece of
 data must come through a selector. If a field is never selected, either the
 struct has a useless field or the function is ignoring something it shouldn't.
 
@@ -196,7 +196,7 @@ struct has a useless field or the function is ignoring something it shouldn't.
 **Problem.** Given two points, return the point halfway between them.
 
 **Recipe steps.** Signature `midpoint : Point Point -> Point`. The output is a
-point, so the body **must end in a constructor call** — that's the rule for
+point, so the body **must end in a constructor call**; that's the rule for
 functions that produce structs. Template: selectors on the inputs; body: average
 the x's and average the y's, feed both to `make-point`.
 
@@ -245,7 +245,7 @@ selectors *scatter* the inputs. Structure flows in, structure flows out.
 
 **Output:** `(make-point 4 5)`.
 
-There is no way to *change* `p1` — structs are immutable. `translate` reads
+There is no way to *change* `p1`; structs are immutable. `translate` reads
 `p1`'s fields and builds a brand-new point. The original `p1` still sits at
 `(3, 4)`. This "read the old, build the new" pattern is the *entire* trick of
 working with immutable data, and you'll use it for the rest of the course.
@@ -271,7 +271,7 @@ generated functions without reading further:
 
 Note `(rect? p1)` → `#false`: struct predicates never mix types. A point is not
 a rect, and the predicate knows it. (Also note this is where *your* `x`/`y`
-names would collide if fields were variables — `rect-width` is a function, not a
+names would collide if fields were variables; `rect-width` is a function, not a
 field holding a number.)
 
 ### Worked Example 4: area and perimeter
@@ -312,7 +312,7 @@ them. Area = width × height. Perimeter = 2 × (width + height).
 
 ## 5. Structs with String Fields: `book`
 
-Structs aren't just for numbers — fields can be any type, including strings.
+Structs aren't just for numbers; fields can be any type, including strings.
 The book struct is a classic:
 
 ```racket
@@ -335,7 +335,7 @@ The book struct is a classic:
 **Problem.** Produce `"Dune by Frank Herbert (412 pages)"` from a `Book`.
 
 **Recipe steps.** Signature `book-summary : Book -> String`. The output is a
-string, so the body must end in a string-producing function — here
+string, so the body must end in a string-producing function, here
 `string-append`, with `number->string` to convert the page count (string
 functions can't eat numbers).
 
@@ -374,7 +374,7 @@ Now the real payoff. A field's type can be **another struct**:
 ;; interp. a straight line from start to end
 
 (define s1 (make-segment origin p1))
-;; Picture the nesting -- a box inside a box:
+;; Picture the nesting, a box inside a box:
 ;;   s1:  +------------------------------+
 ;;        | start:  +---------+           |
 ;;        |         | x: 0    |           |
@@ -396,14 +396,14 @@ Now the real payoff. A field's type can be **another struct**:
 
 `(segment-start s1)` opens the outer box and hands you the inner point. To get
 at the *numbers*, you open twice: `(point-x (segment-start s1))`. Selectors
-compose exactly like functions compose — because that's what they are.
+compose exactly like functions compose, because that's what they are.
 
 ### Worked Example 6: length of a segment
 
 **Problem.** A segment's length is the distance between its endpoints.
 
 **Recipe steps.** Signature `segment-length : Segment -> Number`. Template: to
-get the coordinates you must reach through *two* selectors on each side —
+get the coordinates you must reach through *two* selectors on each side:
 `(point-x (segment-start s))` and `(point-x (segment-end s))`, same for y.
 Body: Pythagoras on those four quantities.
 
@@ -433,17 +433,17 @@ Two more functions in the file lean on this one:
 
 - `segment-midpoint` **reuses** `midpoint`: `(segment-midpoint s1)` →
   `(make-point 1.5 2)`. A segment's midpoint *is* the midpoint of its
-  endpoints — no new geometry needed, just composition.
+  endpoints; no new geometry needed, just composition.
 - `segment-longer?` compares two segments: `(segment-longer? s1 …)` → `#true`.
 
 Composition is the point of this section: small functions on `Point` (written
-minutes ago) become building blocks for functions on `Segment`. That layering —
-simple data → compound data → functions on compound data — is how every
+minutes ago) become building blocks for functions on `Segment`. That layering,
+simple data → compound data → functions on compound data, is how every
 non-trivial program is built.
 
 ## 7. One-Field Structs: `circle`
 
-A struct can have a single field — useful when the *name* of the thing matters
+A struct can have a single field, useful when the *name* of the thing matters
 even though it carries one piece of data:
 
 ```racket
@@ -471,7 +471,7 @@ even though it carries one piece of data:
 Why not just pass the bare radius `2` around? Because `circle-area`'s signature
 can then say `Circle -> Number`, and nothing can silently mix a radius with,
 say, a width. The struct is a *contract* on the shape of the argument. (Also,
-next lesson, a circle becomes one case among several in a mixed type — and then
+next lesson, a circle becomes one case among several in a mixed type, and then
 the struct is what lets you tell the cases apart.)
 
 ## 8. Structs Are Immutable: `raise-salary`
@@ -496,7 +496,7 @@ Revisit the immutability idea with an employee:
 ### Worked Example 6 (sic): raise-salary
 
 **Problem.** Produce the employee you'd get by raising `e`'s salary by
-`percent` (10 means +10%). **Do not modify `e1`** — you can't, and that's the
+`percent` (10 means +10%). **Do not modify `e1`**: you can't, and that's the
 point.
 
 **Recipe steps.** Signature `raise-salary : Employee Number -> Employee`.
@@ -508,7 +508,7 @@ copied unchanged (name, department); the salary field is recomputed.
 ```racket
 ;; raise-salary : Employee Number -> Employee
 ;; e with its salary raised by percent (e.g. 10 means +10%).
-;; The original e1 is untouched -- we return a NEW employee.
+;; The original e1 is untouched; we return a NEW employee.
 (define (raise-salary e percent)
   (make-employee (employee-name e)
                  (* (employee-salary e) (+ 1 (/ percent 100)))
@@ -530,22 +530,22 @@ copied unchanged (name, department); the salary field is recomputed.
 **Output:** `(make-employee "Rao" 82500 "Engineering")` then `75000`.
 
 The last printed line is the proof: `e1` was never touched. Racket computed
-exactly (`75000 × 11/10 = 82500` — no rounding), built a fresh employee, and
+exactly (`75000 × 11/10 = 82500`, no rounding), built a fresh employee, and
 left the original alone. This "copy-and-replace-fields" idiom is *the* pattern
 for every "updated" value in functional programming.
 
-## Gotchas — Read Before You Code
+## Gotchas: Read Before You Code
 
 1. **Selectors are functions, not variables.** You can't write `x` after
    defining `point`; you must write `(point-x p)`. Field names only exist
-   inside the `define-struct` line — everything else goes through functions.
+   inside the `define-struct` line; everything else goes through functions.
 2. **Selectors are type-specific.** `(point-x r1)` on a rect is an error.
    Each struct's selectors work only on that struct's values.
 3. **Predicates never error, selectors do.** `(point? 42)` is fine (`#false`);
    `(point-x 42)` blows up. Predicates are for *asking*; selectors are for
-   *taking apart* — and you may only take apart what you've confirmed fits.
+   *taking apart*, and you may only take apart what you've confirmed fits.
 4. **Field order matters.** `(make-point 3 4)` is not `(make-point 4 3)`.
-   Structs are positional — the constructor's arguments land in the declared
+   Structs are positional: the constructor's arguments land in the declared
    field order, always.
 5. **Structs are immutable.** There is no `set-point-x!` in BSL. To "change"
    a struct, build a new one with the constructor. Write that reflex early and
@@ -554,7 +554,7 @@ for every "updated" value in functional programming.
    is `#true`. Compare values with `equal?`, not by identity.
 7. **You can't redefine a struct.** `define-struct point` twice in one file is
    an error. In DrRacket, re-running after editing a `define-struct` line
-   sometimes needs a full restart ("Run" with a clean definition area) — when
+   sometimes needs a full restart ("Run" with a clean definition area); when
    in doubt, restart the program.
 8. **Don't confuse a struct with a list.** `(make-point 3 4)` is *not*
    `(list 3 4)`. Different constructors, different selectors (`point-x` vs
@@ -572,12 +572,12 @@ Structs are the first step from "computing with numbers" to "computing with
 *things*." Every later unit builds on them: lists of structs (Unit 04), trees
 of structs (Unit 05), and structs as the data definitions behind every program
 you'll design. The habit of writing the data definition *before* the functions
-is the single most transferable skill in this course — professional engineers
+is the single most transferable skill in this course; professional engineers
 call it "modeling the domain," and it's the same activity.
 
 Also: mixed data (next lesson) is *impossible* without structs, because the
 predicates (`circle?`, `square?`, …) are what let a function tell its cases
-apart. Learn the four generated functions cold — everything else this unit is
+apart. Learn the four generated functions cold; everything else this unit is
 just applying them.
 
 ## Fun Hook
@@ -586,7 +586,7 @@ Why does BSL print `(make-point 3 4)` back at you? Because in Racket, data
 *is* code: the printed representation of a struct is an expression you could
 type to recreate it. So a program can literally print its own data and another
 program could read it back in. This "code is data, data is code" trick is
-half of why Lisp languages are still alive after 60 years — and you just met
+half of why Lisp languages are still alive after 60 years, and you just met
 it in your third week.
 
 ## Summary
@@ -596,12 +596,12 @@ it in your third week.
 | `define-struct NAME (f1 f2 ...)` | generates constructor + selectors + predicate |
 | constructor | `(make-NAME v1 v2 ...)` builds a value (fields in order) |
 | selectors | `(NAME-f1 v)` pulls one field out |
-| predicate | `(NAME? v)` asks "is this a NAME?" — never errors |
+| predicate | `(NAME? v)` asks "is this a NAME?", never errors |
 | data definition comment | `;; A Point is a (make-point Number Number)` + `interp.` meaning |
 | consuming a struct | extract fields with selectors, combine them |
 | producing a struct | end the body in a constructor call |
 | structs holding structs | compose selectors: `(point-x (segment-start s))` |
 | immutability | never modify; always build a new struct |
 
-**Next:** `02-mixed-data.md` — when a value can be *one of several* types, the
+**Next:** `02-mixed-data.md`, when a value can be *one of several* types, the
 data definition itself tells you how to write the function.

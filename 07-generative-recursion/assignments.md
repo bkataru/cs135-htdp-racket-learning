@@ -1,8 +1,8 @@
-# 07 — Generative Recursion: Assignments
+# 07 · Generative Recursion: Assignments
 
 Work these after reading the three concept files. **In-class** problems are meant to be done together with your tutor, talking through each design decision. **Homework** problems are on your own, with the design recipe written out for each. Solutions (with full termination arguments and traces) are in `answers.md` and runnable in `solutions.rkt`.
 
-Rules of the game for this unit: every generative function you write must come with a **termination argument in prose** — measure, strict decrease, base case. Write it in a comment above the function, or it doesn't count.
+Rules of the game for this unit: every generative function you write must come with a **termination argument in prose**: measure, strict decrease, base case. Write it in a comment above the function, or it doesn't count.
 
 ---
 
@@ -16,7 +16,7 @@ For **each** of the six functions below, answer three questions:
 2. If generative: what is the termination measure, and why does it strictly decrease?
 3. Is the cost linear, logarithmic, or exponential in the input size?
 
-The functions (all copied from this unit's verified files — run them yourself if you want to see them work):
+The functions (all copied from this unit's verified files; run them yourself if you want to see them work):
 
 ```racket
 ;; sum : List-of-numbers -> Number
@@ -147,7 +147,7 @@ The functions (all copied from this unit's verified files — run them yourself 
 (sqrt-approx 2)
 ```
 
-Hint: the last one is a trick question in a different way — it terminates, but *not* because any measure shrinks.
+Hint: the last one is a trick question in a different way: it terminates, but *not* because any measure shrinks.
 
 ### P2. Power of three
 
@@ -172,7 +172,7 @@ Write `gcd-mine` implementing the Euclidean algorithm, and test it on `(24, 18)`
 ```
 
 - Trace `(gcd-mine 24 18)` by substitution, showing the generated pair at every step.
-- Write the termination argument in **exactly one sentence**, naming the measure and why it shrinks. (One sentence forces you to find the cleanest statement — this is the skill CS135 exams test.)
+- Write the termination argument in **exactly one sentence**, naming the measure and why it shrinks. (One sentence forces you to find the cleanest statement; this is the skill CS135 exams test.)
 
 ### P4. Collatz steps
 
@@ -185,7 +185,7 @@ The Collatz sequence: start at `n`; while `n > 1`, replace `n` by `n/2` if it is
 
 Examples: `(collatz-steps 1)` → `0`; `(collatz-steps 2)` → `1`; `(collatz-steps 3)` → `7` (3 → 10 → 5 → 16 → 8 → 4 → 2 → 1); `(collatz-steps 27)` → `111`.
 
-Then the uncomfortable question: **write the termination argument.** If you can't, say exactly why you can't — in prose, as precisely as you can. (This is a real, famous, unsolved problem. Think about what a measure would have to be, and what happens to `3n+1`.)
+Then the uncomfortable question: **write the termination argument.** If you can't, say exactly why you can't, in prose, as precisely as you can. (This is a real, famous, unsolved problem. Think about what a measure would have to be, and what happens to `3n+1`.)
 
 ### P5. Accumulator rewrites
 
@@ -207,7 +207,7 @@ Write `count-up`, the *inverse* of `countdown` from file 02:
 
 Examples: `(count-up 3)` → `(list 1 2 3)`; `(count-up 5)` → `(list 1 2 3 4 5)`.
 
-Use an accumulator that builds the list. Before you code: `cons` adds to the front — so which element must be consed *first* to end up with `1` first in the output? Trace `(count-up 3)` and compare your trace with the `countdown` trace from the notes.
+Use an accumulator that builds the list. Before you code: `cons` adds to the front, so which element must be consed *first* to end up with `1` first in the output? Trace `(count-up 3)` and compare your trace with the `countdown` trace from the notes.
 
 ---
 
@@ -224,11 +224,11 @@ Write the general version:
 
 Examples: `(is-power-of? 1 5)` → `#true`; `(is-power-of? 81 3)` → `#true`; `(is-power-of? 64 4)` → `#true`; `(is-power-of? 128 4)` → `#false`; `(is-power-of? 12 3)` → `#false`; `(is-power-of? 0 2)` → `#false`.
 
-Your `power-of-three?` from P2 should now be a one-line wrapper: `(define (power-of-three? n) (is-power-of? n 3))` — verify it still passes P2's tests. Termination argument in prose, of course.
+Your `power-of-three?` from P2 should now be a one-line wrapper: `(define (power-of-three? n) (is-power-of? n 3))`; verify it still passes P2's tests. Termination argument in prose, of course.
 
 ### P8. Binary search from scratch
 
-Write `bsearch` yourself (no peeking at file 03) — you may write `take-n`/`drop-n` helpers or use a different approach. Include `check-expect`s for: empty list, target at each end, target in the middle, target missing between elements, target missing below/above the whole list, single-element list.
+Write `bsearch` yourself (no peeking at file 03); you may write `take-n`/`drop-n` helpers or use a different approach. Include `check-expect`s for: empty list, target at each end, target in the middle, target missing between elements, target missing below/above the whole list, single-element list.
 
 ```
 ;; bsearch : List-of-numbers Number -> Boolean
@@ -248,7 +248,7 @@ Write `all-subsets` (you may reuse `add-x-to-each` from file 03 or write your ow
 
 - Verify `(length (all-subsets lst))` = `2^n` for lists of size 0 through 6.
 - Termination argument in prose.
-- **Design question (prose):** the number of answers doubles with every element. Where exactly does that doubling happen in your code — which line is responsible?
+- **Design question (prose):** the number of answers doubles with every element. Where exactly does that doubling happen in your code: which line is responsible?
 
 ### P10. Fast exponentiation
 
@@ -265,11 +265,11 @@ Write `power-fast` and confirm it agrees with `expt` on `(2, 10)`, `(3, 5)`, `(2
 
 ### P11. The termination essay (prose)
 
-Write a short essay (5–8 sentences) answering all three parts:
+Write a short essay (5-8 sentences) answering all three parts:
 
 1. For `power-of-two?`, `gcd-mine`, and `bsearch-range`, name the measure and state why each recursion strictly decreases it.
 2. For `sqrt-approx`, explain why **no** measure on the input works, and what kind of argument it gets instead (convergence). What quantity shrinks there, if not the input?
-3. For `collatz-steps`, explain why no one can write a termination argument at all — and what the Collatz conjecture claims. Why is "it stops for every number I tried" not a termination argument?
+3. For `collatz-steps`, explain why no one can write a termination argument at all, and what the Collatz conjecture claims. Why is "it stops for every number I tried" not a termination argument?
 
 ### P12. Challenge: merge sort
 

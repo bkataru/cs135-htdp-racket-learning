@@ -1,9 +1,9 @@
-# 04 — Conditionals: Making Your Programs Decide
+# 04. Conditionals: Making Your Programs Decide
 
 **File:** `04-conditionals.md` · **Code:** `04-conditionals.rkt` (verified: `racket 04-conditionals.rkt`, EXIT:0)
 
 Booleans (lesson 02) let you *ask* questions. Conditionals let your program
-*answer* them — pick one computation out of two (`if`) or out of many
+*answer* them, picking one computation out of two (`if`) or out of many
 (`cond`). This is where programs stop being calculators and start being
 *decision-makers*: sign classifiers, grade calculators, BMI categories,
 traffic lights. And you'll meet the first data type that's a **tag** rather
@@ -15,23 +15,23 @@ than a measurement: symbols like `'positive` and `'red`.
 
 By the end of this lesson you will be able to:
 
-1. Write `if` — exactly one question, exactly two branches.
+1. Write `if`: exactly one question, exactly two branches.
 2. Write `cond` for 3+ cases, with `else` as the catch-all.
 3. Explain why **clause order** in `cond` is part of the logic, using
    `bmi-category` as the cautionary tale.
 4. Use symbols (`'positive`, `'red`) as data tags, compared with `symbol=?`.
 5. Trace `if` and `cond` by substitution, including "first `#true` wins".
-6. Choose `if` vs `cond` deliberately — and recognize the redundant-`if`
+6. Choose `if` vs `cond` deliberately, and recognize the redundant-`if`
    anti-pattern.
 
 ---
 
-## 1. `if` — exactly two branches
+## 1. `if`: exactly two branches
 
 The shape is fixed, and the word *exactly* is doing real work:
 
 > **`(if <question> <answer-if-true> <answer-if-false>)`**
-> — one question, two branches, no more, no less.
+> one question, two branches, no more, no less.
 
 ```racket
 (if (> 5 3) "yes" "no")             ; => "yes"
@@ -43,7 +43,7 @@ The shape is fixed, and the word *exactly* is doing real work:
 (if (= 2 2) "equal" "not equal")    ; => "equal"
 ```
 
-The question is evaluated first; then **exactly one** branch is evaluated —
+The question is evaluated first; then **exactly one** branch is evaluated,
 the matching one. The other branch is *never* evaluated. That last sentence
 is the whole difference between `if` and arithmetic: `if` is control flow.
 
@@ -90,7 +90,7 @@ branch. Watch the discarded branch vanish in the trace: `(- -5)` survives,
 
 ```racket
 ;; NOTE: if evaluates ONLY the chosen branch. The other branch is
-;; ignored — that's what makes if control flow, not arithmetic.
+;; ignored; that's what makes if control flow, not arithmetic.
 ```
 
 ---
@@ -99,7 +99,7 @@ branch. Watch the discarded branch vanish in the trace: `(- -5)` survives,
 
 Two patterns you'll use constantly.
 
-**Clamping** — force a value into a safe range:
+**Clamping:** force a value into a safe range:
 
 ```racket
 (define (clamp-to-zero x)
@@ -109,7 +109,7 @@ Two patterns you'll use constantly.
 (clamp-to-zero 0)          ; => 0
 ```
 
-**Guarding** — check a precondition before doing something dangerous (here,
+**Guarding:** check a precondition before doing something dangerous (here,
 dividing by zero, which is an error in Racket):
 
 ```racket
@@ -118,7 +118,7 @@ dividing by zero, which is an error in Racket):
       0
       (/ n d)))
 (safe-divide 10 2)         ; => 5
-(safe-divide 10 0)         ; => 0    no error — guard caught it
+(safe-divide 10 0)         ; => 0    no error; guard caught it
 ```
 
 ### The redundant-`if` anti-pattern
@@ -129,29 +129,29 @@ Watch for this in your own code and in code you review:
 ;; Redundant-if anti-pattern: don't write this
 (define (pass? score)
   (if (>= score 50) #true #false))
-;; (>= score 50) ALREADY produces #true/#false — the if adds nothing!
+;; (>= score 50) ALREADY produces #true/#false; the if adds nothing!
 (pass? 80)                 ; => #true
 (pass? 30)                 ; => #false
 ;; Correct version is just: (define (pass? score) (>= score 50))
 ```
 
-`(>= score 50)` *is* a Boolean — wrapping it in `if` to "produce" `#true` or
+`(>= score 50)` *is* a Boolean; wrapping it in `if` to "produce" `#true` or
 `#false` is like wrapping `(+ 1 2)` in `(+ ... 0)`. It works, it's noise, and
 on an assignment it costs you style marks. The instant you see
 `(if <something> #true #false)`, delete the `if`. Spotting redundant `if`s is
-a genuine code-review skill — it means the author didn't realize comparisons
+a genuine code-review skill; it means the author didn't realize comparisons
 already produce Booleans.
 
 ---
 
-## 3. `cond` — many branches
+## 3. `cond`: many branches
 
 Two branches is `if`'s entire world. The real world has more cases: a number
 is negative, zero, or positive; a score is an A, B, C, D, or F. For that,
 `cond`:
 
 > **`(cond [question answer] [question answer] ... [else answer])`**
-> — questions checked top to bottom; the **first `#true` question wins**.
+> questions checked top to bottom; the **first `#true` question wins**.
 
 ```racket
 (define (sign n)
@@ -170,14 +170,14 @@ is negative, zero, or positive; a score is an A, B, C, D, or F. For that,
 Three details to absorb:
 
 - Each `[question answer]` pair is a **clause**. Square brackets are the
-  convention (DrRacket auto-inserts them) — they group one question with its
+  convention (DrRacket auto-inserts them). They group one question with its
   answer so you never lose track of which answer goes with which question.
 - Evaluation order: check clause 1's question; if `#true`, the whole `cond`
   is that clause's answer. Otherwise check clause 2, and so on.
 - `else` is the **catch-all**: it always matches, so it must be the *last*
   clause. It's how you say "and in every other case...".
 
-**Trace** — watch the first-`#true`-wins rule in action:
+**Trace:** watch the first-`#true`-wins rule in action:
 
 ```racket
 ;;   (sign 0)
@@ -188,13 +188,13 @@ Three details to absorb:
 ```
 
 Notice that `(sign 0)` *skips* the `'negative` answer even though the first
-clause was checked — `#false` questions are just discarded, one by one, until
+clause was checked; `#false` questions are just discarded, one by one, until
 a `#true` appears. `else` is the guaranteed final `#true`.
 
-### `grade` — the classic ordered-threshold `cond`
+### `grade`: the classic ordered-threshold `cond`
 
 ```racket
-;; else is the catch-all — it ALWAYS matches, so it must be last:
+;; else is the catch-all; it ALWAYS matches, so it must be last:
 (define (grade score)
   (cond
     [(>= score 90) "A"]
@@ -213,7 +213,7 @@ a `#true` appears. `else` is the guaranteed final `#true`.
 ```
 
 ```racket
-;; Trace for grade — note how the first #true question wins:
+;; Trace for grade: note how the first #true question wins:
 ;;   (grade 82)
 ;; = (cond [(>= 82 90) "A"] [(>= 82 80) "B"] ...)
 ;; = (cond [#false "A"] [#true "B"] ...)
@@ -221,8 +221,8 @@ a `#true` appears. `else` is the guaranteed final `#true`.
 ```
 
 Here's the subtlety that makes this correct: `(grade 82)` fails the `>= 90`
-test, then *passes* the `>= 80` test. The clauses are **ordered thresholds** —
-each test implicitly means "80–89" because everything ≥ 90 already bailed
+test, then *passes* the `>= 80` test. The clauses are **ordered thresholds**;
+each test implicitly means "80 to 89" because everything ≥ 90 already bailed
 out above. That's not an accident; it's the design. Which brings us to...
 
 ---
@@ -264,7 +264,7 @@ Two design decisions here, both load-bearing:
 
 ```racket
 ;; What if we'd tested overweight before normal?
-;;   [(< bmi 30) "overweight"] would catch EVERYTHING under 30 —
+;;   [(< bmi 30) "overweight"] would catch EVERYTHING under 30,
 ;;   including normal and underweight people. Order is the logic.
 ```
 
@@ -272,7 +272,7 @@ With `[(< bmi 30) "overweight"]` first, a perfectly normal BMI of 22 would
 be called `"overweight"`. The first `#true` wins, so the first clause with a
 loose threshold *steals* all the cases below it. Ordered thresholds are a
 one-way door: you may go from narrow to wide (as above) or wide to narrow
-(as in `grade`), but you must be **consistent** — and the guard case always
+(as in `grade`), but you must be **consistent**, and the guard case always
 goes before the real cases.
 
 ---
@@ -280,7 +280,7 @@ goes before the real cases.
 ## 5. Symbols as tags
 
 So far your data has been measured (numbers) or answered (booleans). Symbols
-are different: they're **labels**. `'positive`, `'red`, `'winter` — a symbol
+are different: they're **labels** like `'positive`, `'red`, `'winter`. A symbol
 is a constant that stands for a *case*. You saw `sign` produce `'negative`,
 `'zero`, `'positive`; here's a whole function built on tags:
 
@@ -301,24 +301,24 @@ is a constant that stands for a *case*. You saw `sign` produce `'negative`,
 Symbol facts to lock in:
 
 - Written with a leading quote: `'red` (contrast: a string `"red"`).
-- Compared with `symbol=?` — never `=`, never `string=?` (those error or
+- Compared with `symbol=?`, never `=` or `string=?` (those error or
   lie).
-- They print with the quote: `'negative` — so the CLI output below shows
+- They print with the quote, `'negative`, so the CLI output below shows
   `'negative`, not `negative`.
 - A symbol is *not* a string: `'red` and `"red"` are different values with
   different types (`(string? 'red)` is `#false`).
 
-Note that `traffic-light-action` has **no `else`** — and that's correct here:
+Note that `traffic-light-action` has **no `else`**, and that's correct here:
 the data definition says the color is one of those three symbols, so every
 legitimate case has a clause.
 
 ```racket
 ;; Tag + no else is OK here: the data definition says color is one of
 ;; the three symbols, so every case is covered. (If a stray symbol
-;; arrives, cond errors — which is a FEATURE: it flags bad data.)
+;; arrives, cond errors, which is a FEATURE: it flags bad data.)
 ```
 
-When the input *can't* be guaranteed, `else` earns its keep — here with
+When the input *can't* be guaranteed, `else` earns its keep, here with
 ranges of month numbers:
 
 ```racket
@@ -340,8 +340,8 @@ ranges of month numbers:
 ```
 
 This shows the `or`-of-`=` pattern from lesson 02 working inside a `cond`
-question: each clause asks "is the month one of these three?" — and the
-`else` catches anything outside 1–12.
+question: each clause asks "is the month one of these three?", and the
+`else` catches anything outside 1 to 12.
 
 ---
 
@@ -372,7 +372,7 @@ thinking, you've got it.
 
 ---
 
-## 7. `if` vs `cond` — how to choose
+## 7. `if` vs `cond`: how to choose
 
 | Situation | Use | Why |
 |---|---|---|
@@ -382,13 +382,13 @@ thinking, you've got it.
 | Nested `if` starts forming a staircase | `cond` | The staircase is a bug factory |
 
 The HtDP recommendation, bluntly: **`cond` is the default; `if` is the
-special case.** When in doubt, use `cond` — it generalizes cleanly to the
+special case.** When in doubt, use `cond`; it generalizes cleanly to the
 templates you'll derive from structured data later.
 
-Here's the staircase `cond` eliminates — it *works*, and that's the trap:
+Here's the staircase `cond` eliminates; it *works*, and that's the trap:
 
 ```racket
-;; Nested-if horror show — works, but why?:
+;; Nested-if horror show: works, but why?
 (define (sign-with-nested-if n)
   (if (< n 0)
       'negative
@@ -405,7 +405,7 @@ Here's the staircase `cond` eliminates — it *works*, and that's the trap:
 ;; The nesting "staircase" is exactly the bug factory cond eliminates.
 ```
 
-The staircase is the same logic as the `cond` version of `sign` — but every
+The staircase is the same logic as the `cond` version of `sign`, but every
 additional `else`-nested `if` pushes the "rest" of the program one level
 deeper in parentheses. At three levels it's already hard to read; at six it's
 a debugging nightmare. `cond` flattens the staircase into one list of
@@ -416,11 +416,11 @@ clauses. This is the pattern: **as soon as an `else` branch contains another
 
 ## 8. Gotchas
 
-1. **`if` takes exactly three things.** `(if (> x 0) "pos")` — missing the
-   false branch — is an error. Two branches, always. If you find yourself
+1. **`if` takes exactly three things.** `(if (> x 0) "pos")`, missing the
+   false branch, is an error. Two branches, always. If you find yourself
    wanting a third, you want `cond`.
 2. **`else` must be last.** Any clause after `else` is unreachable dead
-   code — and Racket *rejects* a misplaced `else` with an error. If you get
+   code, and Racket *rejects* a misplaced `else` with an error. If you get
    "else: not allowed here", it's a clause-order problem.
 3. **Clause order is logic.** In `bmi-category`, `[(< bmi 30) "overweight"]`
    placed first would classify BMI 22 as overweight. The first `#true` wins;
@@ -428,15 +428,15 @@ clauses. This is the pattern: **as soon as an `else` branch contains another
 4. **`(if p #true #false)` is noise.** The comparison already produces a
    Boolean. Deleting the `if` is not an optimization, it's a correction.
 5. **`'positive` is not `"positive"`.** Symbols and strings are different
-   types. `(symbol=? 'a "a")` is an error — don't mix them in `cond`
+   types. `(symbol=? 'a "a")` is an error; don't mix them in `cond`
    questions.
 6. **Symbols print with the quote** in the CLI (`'negative`). If you see a
-   stray quote in output, you didn't write `"..."` — you wrote `'...`, and
+   stray quote in output, you didn't write `"..."`; you wrote `'...`, and
    that's a data-type decision, not a typo.
 7. **Missing `else` on untrusted input.** `traffic-light-action` can omit
    `else` because its input is *defined* to be one of three symbols. If your
    function receives arbitrary input (like `season`'s month numbers), the
-   missing `else` means an error on bad data — decide deliberately which
+   missing `else` means an error on bad data; decide deliberately which
    behavior you want.
 
 ---
@@ -444,10 +444,10 @@ clauses. This is the pattern: **as soon as an `else` branch contains another
 ## Why this matters
 
 Conditionals are the first place your programs do something other than
-compute — they *react*. Every user-facing feature you've ever used is a
+compute; they *react*. Every user-facing feature you've ever used is a
 staircase of decisions: form validation, pricing tiers, game rules,
-navigation logic. And the skills in this lesson — ordered thresholds, guard
-clauses, tags, flat `cond`s over nested `if`s — are exactly the ones that
+navigation logic. And the skills in this lesson, ordered thresholds, guard
+clauses, tags, flat `cond`s over nested `if`s, are exactly the ones that
 separate readable decision code from unmaintainable spaghetti. They'll also
 reappear verbatim next unit: the "one `cond` clause per case in the data
 definition" pattern is *the* template for structured and mixed data, and
@@ -456,26 +456,26 @@ symbols-as-tags are how mixed data distinguishes its cases.
 ## Fun hook
 
 Your `traffic-light-action` function is, essentially, the decision logic
-inside a real traffic controller — and the "first `#true` wins" rule is why
+inside a real traffic controller, and the "first `#true` wins" rule is why
 real controllers are built with cascades of priority checks rather than
 unordered condition lists. Meanwhile, `sign` producing `'positive`/`'zero`/
 `'negative` is a miniature version of how a compiler classifies
 numbers, symbols, and types before optimizing code. And `bmi-category`'s
 guard clause is the same pattern as the "check for null first" rule that
 prevents millions of real-world crashes: *handle the broken input before the
-real cases, always.* You're not learning toy examples; you're learning the
-skeleton of every decision system ever shipped.
+real cases, always.* This is the skeleton of every decision system ever
+shipped.
 
 ---
 
 ## Practice pointers
 
 - Re-run `04-conditionals.rkt` and match every printed value. Pay special
-  attention to `'negative` vs `"negative"` in the output — that quote is the
+  attention to `'negative` vs `"negative"` in the output; that quote is the
   symbol/string difference made visible.
 - Hand-trace `(grade 59)` and `(bmi-category 0)` by substitution. For
   `(grade 59)`, watch all five questions get checked; for `(bmi-category 0)`,
   watch the guard claim the case before the ranges even matter.
-- Do the exercises in `assignments.md` (problems 4.1–4.6): `sign`-family,
+- Do the exercises in `assignments.md` (problems 4.1 to 4.6): `sign`-family,
   `season`, `days-in-month`, `fizzbuzz`, rock-paper-scissors. Each one is a
   different flavor of the same `cond` discipline.

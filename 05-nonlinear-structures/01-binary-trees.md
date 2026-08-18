@@ -1,6 +1,6 @@
-# 05-01 — Binary Trees
+# 05-01 Binary Trees
 
-**Unit:** 05 — Non-Linear Structures
+**Unit:** 05 Non-Linear Structures
 **File:** `01-binary-trees.md` + `01-binary-trees.rkt`
 **Language level:** Beginning Student (BSL)
 **Verify:** `racket 01-binary-trees.rkt` → EXIT:0, prints the proof values at the end.
@@ -40,7 +40,7 @@ A binary tree is the same idea with **two** recursive positions:
 | Shape | a line | a branching structure |
 
 That's the *entire* conceptual delta. If you can write `sum` over a list,
-you can write `tree-sum` — the recipe is identical, you just do everything
+you can write `tree-sum`; the recipe is identical, you just do everything
 twice per node.
 
 Real things are shaped like trees: folder structures, org charts, family
@@ -70,12 +70,12 @@ Two tiny example trees to keep in your head:
 ;;   (make-node 5 (make-node 3 empty empty) empty) ; a stubby tree
 ```
 
-A **leaf** is a node whose two children are both `empty` — one value, no
+A **leaf** is a node whose two children are both `empty`: one value, no
 branches. A tree with no nodes at all is just `empty`.
 
 Read the definition out loud: *"A BT is either nothing, or a node holding a
 number and two BTs."* The phrase "and two BTs" is what makes the definition
-**recursive** — a node contains trees, which contain nodes, which contain
+**recursive**: a node contains trees, which contain nodes, which contain
 trees. There is no "the tree stops here" special marker beyond `empty`.
 
 ---
@@ -129,8 +129,8 @@ read the ASCII sideways: `/\` is the node's two children; a blank means
 ;; A tree does not have to be balanced or pretty to be a BT.
 ```
 
-`t3` is the important one: it is ugly, unbalanced, and 100% legal. Trees
-are data, not decorations — recursion handles any shape because it never
+`t3` is the one to watch: it is ugly, unbalanced, and 100% legal. Trees
+are data, not decorations. Recursion handles any shape because it never
 looks at the whole tree, only at "this node and its two children."
 
 ---
@@ -159,12 +159,12 @@ There is nothing else to decide:
 
 Structural recursion is the phrase to remember: each recursive call is fed
 a *strictly smaller piece of the input* (a child, not the whole tree), so
-the recursion physically cannot loop forever — it runs out of tree. No
+the recursion physically cannot loop forever. It runs out of tree. No
 termination argument needed; the data definition guarantees it.
 
 ---
 
-## 5. Worked example 1 — `tree-sum` (the "hello world" of trees)
+## 5. Worked example 1: `tree-sum` (the "hello world" of trees)
 
 **Problem.** Add up every value in a tree.
 
@@ -194,7 +194,7 @@ termination argument needed; the data definition guarantees it.
              (tree-sum (node-right t)))]))
 ```
 
-**Substitution trace** — watch the two branches fan out and collapse:
+**Substitution trace.** Watch the two branches fan out and collapse:
 
 ```racket
 ;; Substitution trace for (tree-sum t1), t1 = 5 over (3) and (8):
@@ -207,22 +207,22 @@ termination argument needed; the data definition guarantees it.
 ;;   = 16
 ```
 
-The recursion "unrolls" the whole tree into one big addition — the shape of
-the tree becomes the shape of the expression. That is not a coincidence:
+The recursion "unrolls" the whole tree into one big addition. The shape of
+the tree becomes the shape of the expression. That is not by accident:
 it is exactly why the template works.
 
 **Output** (from `racket 01-binary-trees.rkt`): `16` for `(tree-sum t1)`.
 
 ---
 
-## 6. Worked example 2 — `tree-height`
+## 6. Worked example 2: `tree-height`
 
 **Problem.** How many levels deep is a tree? An empty tree has 0 levels; a
 single node has 1.
 
-The interesting design question: when combining the two child heights, do
+The design question: when combining the two child heights, do
 we add them or take the maximum? The tree goes as deep as its **taller**
-child — the shorter child adds no extra levels. So the combiner is `max`.
+child. The shorter child adds no extra levels, so the combiner is `max`.
 
 ```racket
 ;; tree-height : BT -> Number
@@ -243,18 +243,18 @@ child — the shorter child adds no extra levels. So the combiner is `max`.
 ;; The node itself contributes one level; below it, the tree
 ;; extends as deep as its TALLER child.  Hence max, not +.
 ;; (Adding the two child heights would double-count shared
-;; levels -- a classic trap.)
+;; levels; a classic trap.)
 ```
 
 Check your mental model on `t3` (7, then 3, then 1 and 5): three levels
-deep, even though the right side of the root is `empty` — height 3, not 2.
+deep, even though the right side of the root is `empty`. Height 3, not 2.
 The `max` picked the tall left side and ignored the empty right side.
 
 ---
 
-## 7. Worked example 3 — counting nodes and leaves
+## 7. Worked example 3: counting nodes and leaves
 
-**Problem A.** `tree-count-nodes` — how many nodes are in the tree? This is
+**Problem A.** `tree-count-nodes`: how many nodes are in the tree? This is
 `+ 1` for the node itself, then count both children. It is `tree-sum` with
 `+ 1` instead of `(node-val t)`.
 
@@ -274,9 +274,9 @@ The `max` picked the tall left side and ignored the empty right side.
              (tree-count-nodes (node-right t)))]))
 ```
 
-**Problem B.** `tree-count-leaves` — how many *leaves* (nodes with two empty
+**Problem B.** `tree-count-leaves`: how many *leaves* (nodes with two empty
 children)? This one needs a third `cond` clause, because "leaf" is not a
-separate case of the *data* — it is a special kind of node, detected by
+separate case of the *data*; it is a special kind of node, detected by
 looking at the node's children:
 
 ```racket
@@ -299,7 +299,7 @@ looking at the node's children:
 
 ```racket
 ;; NOTE the extra clause!  The template has two clauses, but
-;; "leaf" is not a separate case of the DATA -- it is a node
+;; "leaf" is not a separate case of the DATA; it is a node
 ;; with two empty children.  We special-case it by inspecting
 ;; the node's children.  This is the standard trick for
 ;; "count the interesting nodes" functions.
@@ -311,12 +311,12 @@ values), you add a clause between the base case and the recursive case.
 
 ---
 
-## 8. Worked example 4 — `tree-product`
+## 8. Worked example 4: `tree-product`
 
 **Problem.** Multiply every value in the tree.
 
 The design question here is the base case: an empty tree's product is
-**1**, not 0 — multiplying by 0 would zero out every tree. Same lesson as
+**1**, not 0. Multiplying by 0 would zero out every tree. Same lesson as
 `product` over a list; the base value must be the *identity* for the
 combiner.
 
@@ -337,17 +337,17 @@ combiner.
 ```
 
 ```racket
-;; The base case is 1, not 0 -- multiplying by 0 would zero
+;; The base case is 1, not 0; multiplying by 0 would zero
 ;; out every tree.  Same lesson as product over a list.
 ```
 
 ---
 
-## 9. Worked example 5 — `tree-contains?`
+## 9. Worked example 5: `tree-contains?`
 
 **Problem.** Does a target value appear anywhere in the tree?
 
-The combiner is `or` — a value can live in exactly three places (this
+The combiner is `or`: a value can live in exactly three places (this
 node, the left subtree, the right subtree), and finding it in any one of
 them is enough. BSL's `or` short-circuits: once a branch returns `#true`,
 the remaining subtrees are never explored.
@@ -369,7 +369,7 @@ the remaining subtrees are never explored.
               (tree-contains? (node-right t) target))]))
 ```
 
-**Substitution trace** — the search wanders down the left side of `t3`
+**Substitution trace.** The search wanders down the left side of `t3`
 looking for 5:
 
 ```racket
@@ -394,18 +394,18 @@ looking for 5:
 ```
 
 This "check all three places" pattern is exactly what `bst-contains?`
-(assignments 13) will *not* do — that's the whole point of binary search
+(assignments 13) will *not* do. That is the whole point of binary search
 trees, coming up.
 
 ---
 
-## 10. Worked example 6 — `tree-map-double`
+## 10. Worked example 6: `tree-map-double`
 
 **Problem.** Produce a *new* tree, same shape as the input, with every
-value doubled. Do not mutate the input — build fresh nodes.
+value doubled. Do not mutate the input; build fresh nodes.
 
-The output type is a BT, so the base case is `empty` (not 0, not `#false`
-— the base value's type must match the *output* type). Each node rebuilds
+The output type is a BT, so the base case is `empty` (not 0, not `#false`;
+the base value's type must match the *output* type). Each node rebuilds
 itself with `make-node`, recursing into both children:
 
 ```racket
@@ -437,7 +437,7 @@ itself with `make-node`, recursing into both children:
 ;; same recipe.  Shape is preserved; only the values change.
 ```
 
-**Substitution trace** — the tree is rebuilt level by level:
+**Substitution trace.** The tree is rebuilt level by level:
 
 ```racket
 ;; Substitution trace for (tree-map-double t1):
@@ -454,7 +454,7 @@ itself with `make-node`, recursing into both children:
 ;;   = (make-node 10 (make-node 6 empty empty) (make-node 16 empty empty))
 ```
 
-Notice the input tree `t1` is untouched — `(tree-sum t1)` is still 16
+Notice the input tree `t1` is untouched. `(tree-sum t1)` is still 16
 afterwards. This is the functional style: *computing* a new structure
 instead of *editing* an old one. It is the same discipline as
 `double-all` from the lists block, and it is why `bst-insert` (assignment
@@ -462,10 +462,10 @@ instead of *editing* an old one. It is the same discipline as
 
 ---
 
-## 11. Worked example 7 — `tree->list`
+## 11. Worked example 7: `tree->list`
 
 **Problem.** Collect all the values into a list. Order matters: we use
-**in-order** — everything in the left subtree, then the node's own value,
+**in-order**, meaning everything in the left subtree, then the node's own value,
 then everything in the right subtree.
 
 The base case is `empty` again (output is a list). The node's value goes
@@ -492,7 +492,7 @@ between the two recursive results, so `append` glues the three pieces:
 ;; Read the else-clause as: "everything on the left, then my
 ;; value, then everything on the right."  append glues the
 ;; three pieces.  On t2 (a proper BST shape) this produces a
-;; sorted list -- that is not an accident, and we will use it
+;; sorted list.  That is not an accident, and we will use it
 ;; in the BST assignments.
 ```
 
@@ -548,7 +548,7 @@ and the in-order lists.
 **Two display gotchas worth knowing now:**
 
 - BSL prints `empty` as `'()`. So `(make-node 10 (make-node 6 '() '()) ...)`
-  *is* the tree we expected — the `'()` are empty children.
+  *is* the tree we expected; the `'()` are empty children.
 - The CLI prints lists as `cons` chains (`(cons 2 (cons 4 ...))`), while
   DrRacket's interactions window shows them as `(list 2 4 6 ...)`. Same
   value, two printers. Don't let either surprise you on a test.
@@ -558,7 +558,7 @@ and the in-order lists.
 ## 13. Gotchas (learn these before they bite)
 
 1. **Forgetting the `empty` base case.** The template's first clause is
-   not optional decoration — without it, recursion hits `empty`, calls
+   not optional decoration. Without it, recursion hits `empty`, calls
    `node-val` on nothing, and errors. BSL's error will name the function,
    which is a helpful debugging signal, not a punishment.
 2. **`max` needs at least one argument** (see assignment 5, `tree-max`).
@@ -570,22 +570,22 @@ and the in-order lists.
    beginner bug.
 4. **`tree-height` uses `max`, not `+`.** Adding child heights
    double-counts shared levels. (Fun fact: the *number of nodes* in a
-   complete tree is exponential in height — heights are logs, not sums.)
-5. **Wrong field in the recursive call** — e.g. `(tree-sum t)` instead of
+   complete tree is exponential in height. Heights are logs, not sums.)
+5. **Wrong field in the recursive call.** E.g. `(tree-sum t)` instead of
    `(tree-sum (node-left t))`. That is an infinite loop; DrRacket will
    eventually tell you the stack ran out.
 6. **The leaf case is a *special node*, not a separate data case.** If
    your `cond` has a clause for leaves, it must come *after* the `empty?`
-   clause — a leaf is a `make-node`, so `(empty? ...)` is `#false` for it.
+   clause. A leaf is a `make-node`, so `(empty? ...)` is `#false` for it.
 
 ---
 
 ## 14. Why this matters
 
-Binary trees are the first *data structure* — a shape whose meaning is
+Binary trees are the first *data structure*: a shape whose meaning is
 carried by its arrangement, not just its contents. Everything after this
 block builds on it: `forest-sum` (02) makes trees compose; binary search
-trees turn "search everywhere" into "search half" (assignments 12–13);
+trees turn "search everywhere" into "search half" (assignments 12-13);
 and in the abstraction block, the *same* template you just learned will
 be packaged once into a function you can reuse for every tree function
 you'll ever write. Get the template-to-function derivation fluent now,
@@ -595,15 +595,15 @@ while the trees are small enough to draw.
 
 ## 15. Fun hook
 
-Why "binary"? Because every node has exactly two children — no more, no
+Why "binary"? Because every node has exactly two children: no more, no
 less. Computer science would like to apologize for the naming: a "binary
 tree" where every node has only one child is still a binary tree (see
 `t3`). It's the *capacity*, not the occupancy, that makes it binary.
 Think of a tournament bracket: one winner per match, but a single player
-can't hold both semifinal spots — every match has a left side and a right
-side. Same shape as a `node`: `(make-node winner (match left) (match right))`.
+can't hold both semifinal spots. Every match has a left side and a right
+side, the same shape as a `node`: `(make-node winner (match left) (match right))`.
 
 And the next lesson answers the question you should be asking right now:
 *what happens when a tree contains a list of trees, or a list contains a
-mix of files and folders?* That's mutual recursion — and it's where this
+mix of files and folders?* That's mutual recursion, and it's where this
 template trick pays off twice over.

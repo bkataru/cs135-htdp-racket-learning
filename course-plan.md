@@ -1,4 +1,4 @@
-# CS135 Course Plan — Syllabus Mapping & Hour Budget
+# CS135 Course Plan: Syllabus Mapping & Hour Budget
 
 ## Source
 
@@ -22,10 +22,10 @@ Remaining ~9 sessions: assignment support, revision, mock problems, exam prep (b
 
 ## What a session looks like
 
-1. **Review** (5–10 min): last session's homework from `assignments.md`.
-2. **Teach** (20–25 min): one concept file, reading + running its `.rkt` together.
-3. **Type** (15 min): student retypes the examples in DrRacket — muscle memory.
-4. **Practice** (10–15 min): in-class problems from `assignments.md`, tutor-guided.
+1. **Review** (5-10 min): last session's homework from `assignments.md`.
+2. **Teach** (20-25 min): one concept file, reading + running its `.rkt` together.
+3. **Type** (15 min): the student retypes the examples in DrRacket, building muscle memory.
+4. **Practice** (10-15 min): in-class problems from `assignments.md`, tutor-guided.
 5. **Set homework**: remaining problems + preview of next topic.
 
 ## Verification protocol
@@ -43,5 +43,5 @@ Exit code 0 + correct stdout values = verified. `check-expect` lines stay in fil
 - **Instructive, not adversarial**: explain → show → practice. No "find the bug" scavenger hunts.
 - **Density over coverage**: fewer topics, deeper treatment, more reps.
 - **Muscle memory**: retype everything; handwritten substitution traces on paper.
-- **Design recipe every time**: signature, purpose, examples, template, body — even for trivial functions, until it's automatic.
+- **Design recipe every time**: signature, purpose, examples, template, body, even for trivial functions, until it's automatic.
 - **Fun and illuminating**: real analogies, "why this matters" everywhere, history connecting ideas.

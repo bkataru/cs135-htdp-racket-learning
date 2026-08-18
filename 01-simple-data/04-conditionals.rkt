@@ -1,12 +1,12 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname sd-conditionals) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; 04-conditionals.rkt — if, cond, and symbols as tags
+;; 04-conditionals.rkt: if, cond, and symbols as tags
 ;; Pair with 04-conditionals.md. Run:  racket 04-conditionals.rkt
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1 — if: exactly two branches
+;; Section 1: if, exactly two branches
 ;; ---------------------------------------------------------
 ;; Shape: (if <question> <answer-when-true> <answer-when-false>)
 ;; Exactly ONE question, exactly TWO branches. No more, no less.
@@ -41,10 +41,10 @@
 (bigger 7 7)               ; => 7
 
 ;; NOTE: if evaluates ONLY the chosen branch. The other branch is
-;; ignored — that's what makes if control flow, not arithmetic.
+;; ignored; that's what makes if control flow, not arithmetic.
 
 ;; ---------------------------------------------------------
-;; Section 2 — clamp and guard functions (if in the wild)
+;; Section 2: clamp and guard functions (if in the wild)
 ;; ---------------------------------------------------------
 
 (define (clamp-to-zero x)
@@ -58,20 +58,20 @@
       0
       (/ n d)))
 (safe-divide 10 2)         ; => 5
-(safe-divide 10 0)         ; => 0    no error — guard caught it
+(safe-divide 10 0)         ; => 0    no error; guard caught it
 
 ;; Redundant-if anti-pattern: don't write this
 (define (pass? score)
   (if (>= score 50) #true #false))
-;; (>= score 50) ALREADY produces #true/#false — the if adds nothing!
+;; (>= score 50) ALREADY produces #true/#false; the if adds nothing!
 (pass? 80)                 ; => #true
 (pass? 30)                 ; => #false
 ;; Correct version is just: (define (pass? score) (>= score 50))
-;; Spotting redundant ifs is a code-review skill — it means the
+;; Spotting redundant ifs is a code-review skill; it means the
 ;; author didn't realize comparisons already produce Booleans.
 
 ;; ---------------------------------------------------------
-;; Section 3 — cond: multi-way branching
+;; Section 3: multi-way branching with cond
 ;; ---------------------------------------------------------
 ;; Shape: (cond [question answer] [question answer] ... [else answer])
 ;; Questions are checked top to bottom; the FIRST #true wins.
@@ -93,7 +93,7 @@
 ;; = (cond [#false 'negative] [#true 'zero] [else 'positive])
 ;; = 'zero                  ; first #true question wins
 
-;; else is the catch-all — it ALWAYS matches, so it must be last:
+;; else is the catch-all; it ALWAYS matches, so it must be last:
 (define (grade score)
   (cond
     [(>= score 90) "A"]
@@ -108,14 +108,14 @@
 (grade 60)                 ; => "D"
 (grade 59)                 ; => "F"
 
-;; Trace for grade — note how the first #true question wins:
+;; Trace for grade: note how the first #true question wins:
 ;;   (grade 82)
 ;; = (cond [(>= 82 90) "A"] [(>= 82 80) "B"] ...)
 ;; = (cond [#false "A"] [#true "B"] ...)
 ;; = "B"
 
 ;; ---------------------------------------------------------
-;; Section 4 — clause order matters (bmi-category)
+;; Section 4: clause order matters (bmi-category)
 ;; ---------------------------------------------------------
 ;; Ranges must be tested smallest-first (or largest-first consistently).
 ;; Also: guard the invalid input BEFORE the real ranges.
@@ -136,13 +136,13 @@
 (bmi-category -5)          ; => "invalid"
 
 ;; What if we'd tested overweight before normal?
-;;   [(< bmi 30) "overweight"] would catch EVERYTHING under 30 —
+;;   [(< bmi 30) "overweight"] would catch EVERYTHING under 30,
 ;;   including normal and underweight people. Order is the logic.
 
 ;; ---------------------------------------------------------
-;; Section 5 — symbols as tags
+;; Section 5: symbols as tags
 ;; ---------------------------------------------------------
-;; A symbol ('red) is a lightweight, self-describing constant — an
+;; A symbol ('red) is a lightweight, self-describing constant, an
 ;; enum tag. Symbols print with a quote: 'red. Compare with symbol=?.
 
 (define (traffic-light-action color)
@@ -157,7 +157,7 @@
 
 ;; Tag + no else is OK here: the data definition says color is one of
 ;; the three symbols, so every case is covered. (If a stray symbol
-;; arrives, cond errors — which is a FEATURE: it flags bad data.)
+;; arrives, cond errors, which is a FEATURE: it flags bad data.)
 
 (define (season month)
   (cond
@@ -174,7 +174,7 @@
 (season 13)                ; => "invalid"
 
 ;; ---------------------------------------------------------
-;; Section 6 — ticket-price: if vs cond style
+;; Section 6: ticket-price (if vs cond style)
 ;; ---------------------------------------------------------
 ;; Same idea as bmi-category: ordered thresholds, else as the tail.
 
@@ -191,14 +191,14 @@
 (ticket-price 65)          ; => "senior"
 
 ;; ---------------------------------------------------------
-;; Section 7 — if vs cond: when to use which
+;; Section 7: when to use if vs cond
 ;; ---------------------------------------------------------
 ;; Use if when there are EXACTLY two cases (the answer is "yes/no or
-;; this/that"). Use cond when there are 3+ cases — or when the
+;; this/that"). Use cond when there are 3+ cases, or when the
 ;; two-branch version would need nested ifs (always use cond then).
 ;; General rule from HtDP: cond is the default; if is the special case.
 
-;; Nested-if horror show — works, but why?:
+;; Nested-if horror show: works, but why?
 (define (sign-with-nested-if n)
   (if (< n 0)
       'negative
@@ -212,7 +212,7 @@
 ;; The nesting "staircase" is exactly the bug factory cond eliminates.
 
 ;; ---------------------------------------------------------
-;; Section 8 — tests
+;; Section 8: tests
 ;; ---------------------------------------------------------
 (check-expect (abs-val -5) 5)
 (check-expect (abs-val 5) 5)
@@ -251,7 +251,7 @@
 (check-expect (sign-with-nested-if 0) 'zero)
 
 ;; ---------------------------------------------------------
-;; Section 9 — CLI proof
+;; Section 9: CLI proof
 ;; ---------------------------------------------------------
 (if (> 5 3) "yes" "no")             ; expect "yes"
 (abs-val -5)                        ; expect 5

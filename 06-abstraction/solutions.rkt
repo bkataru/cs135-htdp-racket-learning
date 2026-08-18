@@ -1,7 +1,7 @@
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname solutions) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =====================================================================
-;; solutions.rkt — all solutions to 06-abstraction/assignments.md
+;; solutions.rkt: all solutions to 06-abstraction/assignments.md
 ;; Language: ISL+ (needs both local AND lambda)
 ;; Each block ends with top-level expressions whose printed values
 ;; are the CLI proof.
@@ -78,7 +78,7 @@
 
 ;; ------------------------------------------------------------
 ;; 6. square-evens : List-of-Number -> List-of-Number
-;;    filter evens, then map sqr — both with lambdas.
+;;    filter evens, then map sqr, both with lambdas.
 ;; ------------------------------------------------------------
 (define (square-evens lst)
   (map (lambda (x) (sqr x)) (filter even? lst)))
@@ -218,10 +218,10 @@
 (check-expect (quadruple 5) 20)
 (check-expect (add-two 3) 5)
 
-;; Stretch: my-compose — (my-compose f g) does f first, then g.
+;; Stretch: my-compose does f first, then g (my-compose f g).
 ;; Notice apply-twice f is exactly (my-compose f f).
-;; (Fun fact: ISL+ ships a built-in `compose` — try (compose sqr add1)
-;; in the interactions window — so our version gets the my- prefix.)
+;; (Fun fact: ISL+ ships a built-in `compose`; try (compose sqr add1)
+;; in the interactions window, so our version gets the my- prefix.)
 (define (my-compose f g)
   (lambda (x) (g (f x))))
 
@@ -232,7 +232,7 @@
 (check-expect ((my-compose sqr add1) 3) 16)
 
 ;; =====================================================================
-;; CLI PROOF — every solution exercised with sample inputs
+;; CLI PROOF: every solution exercised with sample inputs
 ;; =====================================================================
 ;; In-class
 (hypotenuse 3 4)

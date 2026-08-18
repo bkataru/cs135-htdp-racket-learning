@@ -1,6 +1,6 @@
-# Unit 03, File 01 — Syntax & Semantics: Evaluation as Substitution
+# Unit 03, File 01: Syntax & Semantics: Evaluation as Substitution
 
-**Companion file:** `01-evaluation.rkt` — every snippet below is copied from
+**Companion file:** `01-evaluation.rkt`. Every snippet below is copied from
 that verified file. Run it yourself: `racket 01-evaluation.rkt`.
 **Language level:** Beginning Student (BSL).
 **Time:** ~45 min of the ~1.5h block.
@@ -14,8 +14,8 @@ After this file you can:
 1. Explain why BSL writes `(+ 2 3)` instead of `2 + 3`, and translate any
    infix arithmetic expression into prefix notation.
 2. State the single rule *everything* obeys: `(operator operand ...)`.
-3. Explain that evaluation is **substitution** — a function call becomes the
-   function body with parameters replaced by arguments — and trace any small
+3. Explain that evaluation is **substitution**, a function call becomes the
+   function body with parameters replaced by arguments, and trace any small
    expression to a value by hand, one step per line.
 4. Explain why BSL has no operator-precedence rules.
 5. Read and write deeply nested expressions without losing your place, using
@@ -41,7 +41,7 @@ it is the **input**. From the verified file:
 (- 10 3)               ; 10 - 3
 (/ 10 2)               ; 10 / 2
 (sqrt 16)              ; square root is a function like any other
-(sqrt 2)               ; inexact result — fine
+(sqrt 2)               ; inexact result, which is fine
 ```
 
 CLI output (this is the proof that the file ran):
@@ -55,7 +55,7 @@ CLI output (this is the proof that the file ran):
 #i1.4142135623730951
 ```
 
-There is no `2 + 3` — it is always `(+ 2 3)`. No exceptions, ever, for any
+There is no `2 + 3`. It is always `(+ 2 3)`. No exceptions, ever, for any
 operator, function, or keyword in the entire language. `sqrt` is not special
 syntax; it is a function with the same shape as `+`. If you can read one
 application, you can read every application.
@@ -68,7 +68,7 @@ application, you can read every application.
 | `10 - 3` | `(- 10 3)` | "subtract 3 from 10" |
 | `3 * 4` | `(* 3 4)` | "multiply 3 and 4" |
 | `10 / 2` | `(/ 10 2)` | "divide 10 by 2" |
-| `-5` | `(- 5)` | "negate 5" — one operand |
+| `-5` | `(- 5)` | "negate 5" (one operand) |
 
 Notice the last row: `-` with a single argument means *negate*. The operator
 *is* the meaning; the argument count is part of the contract.
@@ -101,7 +101,7 @@ Output:
 Two things worth pausing on:
 
 - `(/ 1 3)` is the exact rational `1/3`, not `0.3333333...`. BSL does exact
-  rational arithmetic natively — `1/2` and `1/3` are first-class numbers, not
+  rational arithmetic natively: `1/2` and `1/3` are first-class numbers, not
   two integers performing a division.
 - `(+ 1/2 1/3)` is `5/6`, computed exactly. This will surprise you once or
   twice coming from a float-only language, and it is a feature: no rounding
@@ -109,10 +109,10 @@ Two things worth pausing on:
 
 ---
 
-## 3. No operator precedence — the parentheses ARE the precedence
+## 3. No operator precedence: the parentheses ARE the precedence
 
 Ask yourself: what does `2 + 3 * 4` mean? If you grew up with PEMDAS you said
-`2 + 12 = 14` without thinking — but the *language* didn't tell you; a
+`2 + 12 = 14` without thinking, but the *language* didn't tell you; a
 separate convention outside the language did. Every infix language carries a
 rulebook of precedence and associativity that you must memorize.
 
@@ -124,7 +124,7 @@ ambiguity: you write the grouping you mean, explicitly.
 (* (+ 2 3) 4)          ; (2 + 3) * 4
 (- (* 5 5) (* 4 4))    ; 25 - 16
 (/ (+ 6 2) 2)          ; (6 + 2) / 2
-(expt 2 10)            ; 2^10 — same shape as everything else
+(expt 2 10)            ; 2^10, same shape as everything else
 ```
 
 Output:
@@ -148,7 +148,7 @@ These two expressions look superficially similar but mean different things:
 ```
 
 The shape of the parentheses *is* the meaning. This eliminates an entire
-category of bug — the `2 + 3 * 4` ambiguity literally cannot be expressed.
+category of bug: the `2 + 3 * 4` ambiguity literally cannot be expressed.
 
 ---
 
@@ -175,14 +175,14 @@ Output:
 "hello"
 ```
 
-This is the base case of the whole language. Every other expression — every
-function call, every conditional — *reduces to* one of these.
+This is the base case of the whole language. Every other expression, every
+function call and every conditional, *reduces to* one of these.
 
 ---
 
 ## 5. `define` names a value
 
-`define` is not an expression; it is a **definition** — it creates a name
+`define` is not an expression; it is a **definition**: it creates a name
 that later expressions can use. Definitions have no value of their own; they
 change what names exist.
 
@@ -202,7 +202,7 @@ Output:
 "CS135"
 ```
 
-Note: `pi` itself is already defined by BSL, so you cannot re-define it — a
+Note: `pi` itself is already defined by BSL, so you cannot re-define it: a
 small taste of how the teaching language guards you. Your own names live
 beside the built-ins.
 
@@ -210,7 +210,7 @@ beside the built-ins.
 
 ## 6. `define` names a function
 
-A function definition has the same outer shape with a twist — the name is
+A function definition has the same outer shape with a twist: the name is
 followed by the parameter list:
 
 ```racket
@@ -256,7 +256,7 @@ Output:
 
 ## 7. Evaluation is substitution
 
-This is the single most important idea in the entire unit — and arguably in
+This is the single most important idea in the entire unit, arguably in
 the whole course. **A BSL program does not "execute" in some magical runtime
 sense. Every expression reduces by substitution, step by step, exactly like
 algebra.**
@@ -297,7 +297,7 @@ Examples to verify against: `(f 3) = 10`, `(f 0) = 1`, `(f 2) = 5`.
 10
 ```
 
-The `=` signs mean "evaluates to" — same symbol as algebra, same meaning.
+The `=` signs mean "evaluates to", same symbol as algebra, same meaning.
 Each line is one substitution or one primitive computation.
 
 ### Worked example B: two parameters
@@ -326,7 +326,7 @@ Each line is one substitution or one primitive computation.
 ```
 
 Note the discipline: the *same* `x` appears twice in the body, and *both*
-occurrences become `5`. Substitution is simultaneous and complete — there is
+occurrences become `5`. Substitution is simultaneous and complete: there is
 no "first x, then x again" sequencing.
 
 ---
@@ -366,7 +366,7 @@ Evaluate `(sum-squares 3 4)`.
 25
 ```
 
-There is no "function call stack" mystery here — yet. It is just
+There is no "function call stack" mystery here, yet. It is just
 substitution, applied twice. When you meet recursion in later units,
 *this* is the model you will reuse: recursion is not a new evaluation
 mechanism, it is the same substitution rule applied repeatedly.
@@ -432,13 +432,13 @@ mechanism, it is the same substitution rule applied repeatedly.
 
 ## 9. `if`: exactly one condition, exactly two branches
 
-Conditionals are expressions: they produce values. The shape is fixed —
+Conditionals are expressions: they produce values. The shape is fixed:
 
 ```
 (if <condition> <if-true> <if-false>)
 ```
 
-— exactly one condition, exactly two branches, no more, no less.
+exactly one condition, exactly two branches, no more, no less.
 
 ```racket
 (if (> 5 3) "yes" "no")
@@ -482,7 +482,7 @@ Output:
 ### `if` is a special form: only one branch runs
 
 Here is the subtle part. In an ordinary function call, *every argument is
-evaluated before the call happens*. `if` is different — it is a **special
+evaluated before the call happens*. `if` is different: it is a **special
 form** that evaluates the condition, then evaluates *only the branch it
 chose*:
 
@@ -498,7 +498,7 @@ Output:
 
 If `if` were a normal function, the expression `(/ 1 0)` would be evaluated
 before `if` ever ran, and the program would crash. It does not crash. The
-un-chosen branch is *not* evaluated — it may even be nonsense, and the
+un-chosen branch is *not* evaluated. It may even be nonsense, and the
 program still works. This "laziness" of branches is why conditionals cannot
 be ordinary functions, and it will matter again when you meet recursion:
 the base case branch never runs the recursive branch's code.
@@ -529,7 +529,7 @@ Output:
 "positive"
 ```
 
-The square brackets are conventional (not required — but everyone uses them,
+The square brackets are conventional (not required, but everyone uses them,
 and DrRacket auto-inserts them). The questions are checked **top to bottom**;
 the first question that is `#true` wins, and its answer is the whole value of
 the `cond`. `else` is the always-true catch-all, and it belongs in the last
@@ -555,7 +555,7 @@ position.
 ```
 
 Each line reduces one question. Note how the earlier `#false` questions are
-skipped — their answers never run, exactly like the un-chosen branch of
+skipped; their answers never run, exactly like the un-chosen branch of
 `if`.
 
 `cond` with an `else` catch-all handles ranges cleanly:
@@ -583,7 +583,7 @@ Output:
 Why is the order of the questions important here? Because `cond` picks the
 *first* `#true`. If `[(>= score 80) "B"]` came before
 `[(>= score 90) "A"]`, a 95 would be graded "B". The order is part of the
-meaning — a fact you will exploit deliberately in later design recipes.
+meaning, a fact you will exploit deliberately in later design recipes.
 
 ---
 
@@ -619,7 +619,7 @@ Output:
 Two notes on verification. First: `check-expect` reports pass/fail **only in
 DrRacket's green/red feedback**; running `racket file.rkt` from the command
 line exits 0 either way. That is why every file in this course ends with
-top-level expressions that *print* their values — the printed values are the
+top-level expressions that *print* their values. The printed values are the
 real proof. Second: write the `check-expect`s *before* the body when you can;
 the design recipe will make this a habit.
 
@@ -632,7 +632,7 @@ The fix is a habit, not talent: **read from the innermost pair outward,
 never left-to-right.** DrRacket helps: when the cursor touches any
 parenthesis, the editor highlights its matching partner and shows the pair in
 the status bar. Teach yourself to trust that indicator instead of counting
-parens by eye — counting is error-prone; the editor never miscounts.
+parens by eye: counting is error-prone; the editor never miscounts.
 
 ### Worked example H: one big nested expression
 
@@ -687,12 +687,12 @@ multi-line body is still one expression:
 
 Practical tips for parentheses:
 
-- Type the opening paren *and* its closing paren together, then fill in —
+- Type the opening paren *and* its closing paren together, then fill in.
   DrRacket auto-closes for you; let it.
 - Keep one pair of parentheses per line in multi-line code, aligned by the
   operand (as in the `fancy` body above).
 - When DrRacket's paren-match highlight jumps somewhere unexpected, you have
-  an imbalance **before** the cursor — fix it there, don't keep typing.
+  an imbalance **before** the cursor. Fix it there, don't keep typing.
 - Never "fix" a red syntax error by adding random parens. Read the message;
   BSL's errors name the exact location.
 
@@ -718,13 +718,13 @@ Practical tips for parentheses:
 6. **`cond` order matters.** First `#true` wins; `else` must be last. A
    mis-ordered `cond` is a silent logic bug, not an error.
 7. **Exactness is the default.** `(/ 1 3)` is `1/3`, and decimal literals are
-   read as exact rationals in BSL — see the grammar file for the demo.
+   read as exact rationals in BSL. See the grammar file for the demo.
 
 ---
 
 ## Why this matters
 
-Every later unit — lists, trees, abstraction, generative recursion — runs on
+Every later unit (lists, trees, abstraction, generative recursion) runs on
 this substitution model. When you trace a recursive function and watch it
 "call itself", you are doing *exactly* the substitution you practiced here;
 there is no separate recursion mechanism to learn. Students who can trace by
@@ -737,11 +737,11 @@ course.
 ## Fun hook
 
 The phrase "operator precedence" comes from arithmetic's grammar: *P*lease
-*E*xcuse *M*y *D*ear *A*unt *S*ally — a mnemonic for a rulebook that every
+*E*xcuse *M*y *D*ear *A*unt *S*ally, a mnemonic for a rulebook that every
 infix language silently embeds. BSL's attitude is the programmer's joke made
 real: **"I'm not saying there's no order of operations. I'm saying there are
 no operations without order."** You never need to ask "what binds tighter,
-`*` or `+`?" — the parentheses *are* the binding, drawn on the page. It is
+`*` or `+`?` The parentheses *are* the binding, drawn on the page. It is
 the difference between reading a contract written in legalese and a contract
 written as a tree. The tree is slower to read at first and never ambiguous,
 which is the correct trade for a language designed to teach thinking, not to
@@ -749,5 +749,5 @@ save keystrokes.
 
 ---
 
-*Next: `02-grammar.md` — the formal BSL grammar, and the language-level ladder
+*Next: `02-grammar.md`, the formal BSL grammar, and the language-level ladder
 BSL → BSL+ → ISL → ISL+ → ASL.*

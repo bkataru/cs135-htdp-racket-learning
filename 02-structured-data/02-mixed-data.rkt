@@ -1,7 +1,7 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname mixeddata) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; ============================================================
-;; Unit 02, Concept 2: Mixed Data -- "one of" types
+;; Unit 02, Concept 2: Mixed Data ("one of" types)
 ;; ============================================================
 ;; Run this file with:  racket 02-mixed-data.rkt
 ;; Every top-level expression below prints its value.
@@ -11,8 +11,8 @@
 ;; ------------------------------------------------------------
 
 ;; A Shape is one of:
-;; - (make-circle Number)      -- a circle; field is the radius
-;; - (make-square Number)      -- a square; field is the side length
+;; - (make-circle Number): a circle; field is the radius
+;; - (make-square Number): a square; field is the side length
 
 (define-struct circle (radius))
 (define-struct square (side))
@@ -40,7 +40,7 @@
 ;;       [(square? s) ... (square-side s) ...]))
 ;;
 ;; Fill in the dots and the function is done. THE DATA DEFINITION
-;; DETERMINES THE CODE -- this is the skill being assessed.
+;; DETERMINES THE CODE; this is the skill being assessed.
 
 (define (shape-area s)
   (cond
@@ -69,9 +69,9 @@
 (define-struct rect (width height))
 (define-struct triangle (base height))
 ;; A Shape3 is one of:
-;; - (make-circle Number)          -- radius
-;; - (make-rect Number Number)     -- width, height
-;; - (make-triangle Number Number) -- base, height
+;; - (make-circle Number):         radius
+;; - (make-rect Number Number):    width, height
+;; - (make-triangle Number Number): base, height
 
 (define (area3 s)
   (cond
@@ -156,8 +156,8 @@
 ;; ------------------------------------------------------------
 
 ;; A SearchResult is one of:
-;; - Number     -- index where the value was found
-;; - #false     -- value not found
+;; - Number:    index where the value was found
+;; - #false:    value not found
 (define (describe-search sr)
   (cond
     [(number? sr) (string-append "found at index " (number->string sr))]
@@ -203,8 +203,8 @@
 
 (define-struct excused ())
 ;; A Grade is one of:
-;; - Number            -- a score out of 100
-;; - (make-excused)    -- student was excused
+;; - Number:           a score out of 100
+;; - (make-excused):   student was excused
 
 (define (grade->points g)
   (cond
@@ -239,8 +239,8 @@
 (define-struct check (amount))
 ;; A Tender is one of:
 ;; - 'cash
-;; - (make-card String)     -- credit card; field is the issuer
-;; - (make-check Number)    -- bank check; field is the amount in dollars
+;; - (make-card String):    credit card; field is the issuer
+;; - (make-check Number):   bank check; field is the amount in dollars
 ;;
 ;; The cash case is asked with (symbol? t), NOT (symbol=? t 'cash):
 ;; cond questions run in order, and symbol=? would ERROR on a card or
@@ -308,11 +308,11 @@
 (define-struct temperature (celsius location))
 (define-struct wind (speed direction))
 ;; A SensorReading is one of:
-;; - (make-temperature Number String)  -- degrees C, location
-;; - (make-wind Number String)         -- km/h, compass direction
-;; - #false                            -- sensor offline
+;; - (make-temperature Number String): degrees C, location
+;; - (make-wind Number String):        km/h, compass direction
+;; - #false:                           sensor offline
 ;;
-;; Skeleton -- always write this first:
+;; Skeleton, always write this first:
 ;;   (define (sensor->string r)
 ;;     (cond
 ;;       [(temperature? r) ... (temperature-celsius r) (temperature-location r) ...]

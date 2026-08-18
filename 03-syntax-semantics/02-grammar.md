@@ -1,6 +1,6 @@
-# Unit 03, File 02 — Syntax & Semantics: The BSL Grammar and the Language Levels
+# Unit 03, File 02: Syntax & Semantics: The BSL Grammar and the Language Levels
 
-**Companion file:** `02-grammar.rkt` — every snippet below is copied from
+**Companion file:** `02-grammar.rkt`. Every snippet below is copied from
 that verified file. Run it yourself: `racket 02-grammar.rkt`.
 **Language level:** Beginning Student with List Abbreviations (BSL+).
 **Time:** ~45 min of the ~1.5h block.
@@ -11,12 +11,12 @@ that verified file. Run it yourself: `racket 02-grammar.rkt`.
 
 After this file you can:
 
-1. Write down the entire BSL grammar from memory — a program is definitions
+1. Write down the entire BSL grammar from memory: a program is definitions
    followed by expressions; an expression is a primitive, a variable, or a
    function application.
 2. Classify any token you type (`42`, `x`, `(+ x 1)`, `(define x 5)`) into
    exactly one grammatical bucket.
-3. Explain what each language level unlocks — BSL → BSL+ → ISL → ISL+ → ASL —
+3. Explain what each language level unlocks (BSL → BSL+ → ISL → ISL+ → ASL)
    and why CS135 climbs that ladder instead of starting in full Racket.
 4. Explain why teaching languages are *deliberately crippled*, and why that
    is a kindness, not a limitation.
@@ -45,15 +45,15 @@ comment):
 Read the `::=` as "is made of" and `|` as "or". So:
 
 - A **program** is any number of definitions followed by any number of
-  expressions. (You can't put an expression before a definition — BSL will
+  expressions. (You can't put an expression before a definition: BSL will
   reject it. The order is part of the grammar.)
 - An **expression** is exactly one of three things: a primitive, a variable,
   or a function application.
 - A **primitive** is a value with no name: a number, a boolean, a string, or
   a symbol.
 
-That's it. The whole language. Everything else you will ever write — structs,
-conditionals, recursion — is sugar or composition over these three expression
+That's it. The whole language. Everything else you will ever write (structs,
+conditionals, recursion) is sugar or composition over these three expression
 forms. When something confuses you, ask: *which bucket is this in?*
 
 ### The parse tree of a program
@@ -87,7 +87,7 @@ grammar *is* the tree; the parentheses are the tree's drawing.
 ## 2. Expression form 1: primitives
 
 A primitive is a value that evaluates to itself. It is the base case of
-evaluation — substitution stops here. The verified file demos one of each:
+evaluation: substitution stops here. The verified file demos one of each:
 
 ```racket
 42                     ; a number
@@ -96,7 +96,7 @@ evaluation — substitution stops here. The verified file demos one of each:
 -7                     ; a negative number
 #true                  ; a boolean
 "racket"               ; a string
-'apple                 ; a symbol — note the quote mark
+'apple                 ; a symbol: note the quote mark
 'banana                ; another symbol
 'carrot
 ```
@@ -124,7 +124,7 @@ Output:
 
 The difference between `"apple"` (string) and `'apple` (symbol) is a classic
 first-semester confusion: a string is *text you show a person*; a symbol is a
-*label the program compares*. `'apple` is not a variable reference — the
+*label the program compares*. `'apple` is not a variable reference. The
 quote makes it a literal.
 
 ---
@@ -132,7 +132,7 @@ quote makes it a literal.
 ## 3. Expression form 2: variables
 
 A variable is a name whose value was established by a definition. Evaluating
-a variable means looking up its value — that lookup is one substitution step.
+a variable means looking up its value. That lookup is one substitution step.
 
 ```racket
 (define x 10)
@@ -165,7 +165,7 @@ Trace one line to see the substitution in action:
 ```
 
 Variables only mean something *because* a definition bound them. Typing an
-unbound name is an error — BSL says the name is "used before its
+unbound name is an error. BSL says the name is "used before its
 definition", which is the grammar's way of saying the name is not in any
 bucket yet.
 
@@ -203,8 +203,8 @@ Output:
 
 Notice what the grammar says about the first position: it is an *expression*,
 not a "function keyword". `+` is a variable bound to a function; `sqrt` is a
-variable bound to a function. There is no special "operator syntax" anywhere —
-the very first example in File 01 now has a precise explanation: `(+ 1 2)` is
+variable bound to a function. There is no special "operator syntax" anywhere.
+The very first example in File 01 now has a precise explanation: `(+ 1 2)` is
 the application form with `+` in the function position.
 
 ---
@@ -219,7 +219,7 @@ greeting
 (define (shout s) (string-append s "!")) ; function definition
 (shout greeting)
 ;; BSL gotcha: (define (f) ...) with ZERO parameters is not legal in
-;; BSL — the teaching level demands at least one parameter. A
+;; BSL: the teaching level demands at least one parameter. A
 ;; "constant function" therefore ignores its argument:
 (define (always-42 x) 42)                ; constant function
 (always-42 0)                            ; => 42
@@ -234,13 +234,13 @@ Output:
 ```
 
 - `(define name value)` binds a name to a value.
-- `(define (name param ...) body)` binds a name to a *function* — the body
+- `(define (name param ...) body)` binds a name to a *function*; the body
   is an expression that may use the parameters.
 - Definitions produce **no value** themselves; they only extend the set of
   names. That is why the grammar separates them from expressions.
 
 The zero-parameter gotcha is worth repeating: in many languages `() => 42`
-is fine, but BSL requires `(define (always-42 x) 42)` — the parameter is
+is fine, but BSL requires `(define (always-42 x) 42)`. The parameter is
 ignored. This is one of the small, deliberate strictnesses of the teaching
 language.
 
@@ -256,7 +256,7 @@ language.
 | `42` | primitive | a number, evaluates to itself |
 | `x` | variable | a name bound by a definition |
 | `(+ x 1)` | application | `(` + expression + expression + `)` |
-| `(define x 5)` | definition | binds a name — not an expression at all |
+| `(define x 5)` | definition | binds a name, not an expression at all |
 | `(sqrt 16)` | application | function `sqrt` applied to `16` |
 | `#true` | primitive | a boolean |
 
@@ -267,10 +267,10 @@ exactly as classified.
 
 ## 6. Conditionals are expressions too
 
-The grammar says an expression is a primitive, a variable, or an application —
-so where do `if` and `cond` fit? Answer: they are special forms, baked into
-the language rather than defined as functions. Crucially, **they produce
-values**, so they can appear anywhere an expression can — including inside an
+The grammar says an expression is a primitive, a variable, or an application.
+So where do `if` and `cond` fit? Answer: they are special forms, baked into
+the language rather than defined as functions. And **they produce
+values**, so they can appear anywhere an expression can, including inside an
 application's argument list.
 
 ```racket
@@ -298,7 +298,7 @@ Output:
 'weekday
 ```
 
-`(if #true 1 2)` is an expression whose value is `1` — it occupies the same
+`(if #true 1 2)` is an expression whose value is `1`. It occupies the same
 grammatical slot as `42` or `x`. That single fact is why you can write
 functions whose *bodies* are conditionals: the body is "one expression", and
 a conditional is an expression.
@@ -310,7 +310,7 @@ function.
 
 **Design-recipe sketch.** Functions evaluate all their arguments before the
 call. Suppose `if` were a function `my-if(cond, then, else)`; then evaluating
-`(my-if #false (/ 1 0) 42)` would evaluate `(/ 1 0)` *before* the call — and
+`(my-if #false (/ 1 0) 42)` would evaluate `(/ 1 0)` *before* the call, and
 crash. The verified file demos that the real `if` does not:
 
 ```racket
@@ -360,14 +360,14 @@ print `"314159/25000 cm^2"` instead of `"12.56636 cm^2"`?
 **Design-recipe sketch.** `number->string` converts a number to its string
 form. But *which* number? In BSL, a decimal literal is read as an **exact
 rational**: `3.14159` *is* `314159/100000`. So `(area-of-circle 2)` is the
-exact `314159/25000` — printed as `12.56636` by the display printer, but
+exact `314159/25000`, printed as `12.56636` by the display printer, but
 converted by `number->string` to its rational form. The verified file pins
 this down:
 
 ```racket
-(exact? 3.14)              ; => #true — a rational, not a float
-(exact? 2.0)               ; => #true — even "2.0" is exact
-(exact? (sqrt 2))          ; => #false — computed roots are inexact
+(exact? 3.14)              ; => #true (a rational, not a float)
+(exact? 2.0)               ; => #true, even "2.0" is exact
+(exact? (sqrt 2))          ; => #false, computed roots are inexact
 (number->string 12.56636)  ; the rational form: "314159/25000"
 ```
 
@@ -382,7 +382,7 @@ this down:
 
 **Conclusion.** Exactness is the default in BSL; only computed operations
 like `sqrt` produce inexact values. This is why `check-within` exists (floats
-carry rounding error) and why `number->string` can surprise you — it reports
+carry rounding error) and why `number->string` can surprise you: it reports
 the *exact* value, which is not always the pretty decimal you typed.
 
 ---
@@ -397,7 +397,7 @@ you may write `'(1 2 3)` and the reader expands it for you.
 ```racket
 '(1 2 3)
 '(a b c)
-'((1 2) (3 4))         ; lists of lists — nested data, no nesting cost
+'((1 2) (3 4))         ; lists of lists: nested data, no nesting cost
 (empty? '())
 (first '(7 8 9))
 (rest '(7 8 9))
@@ -446,7 +446,7 @@ program even runs:
 ```
 
 The output `(list 1 2 3)` (rather than `'(1 2 3)`) is the display printer
-showing you the expanded form — the abbreviation is gone by the time values
+showing you the expanded form. The abbreviation is gone by the time values
 print. Notice `'(a b c)` prints as `(list 'a 'b 'c)`: the quote marks stay on
 the symbols (they are part of the symbol literals) but the outer list
 abbreviation is expanded.
@@ -456,17 +456,17 @@ abbreviation is expanded.
 ## 9. The language-level ladder: BSL → BSL+ → ISL → ISL+ → ASL
 
 DrRacket's "Choose Language" menu offers a ladder of teaching languages.
-Each rung adds exactly a few constructs — and forbids everything from higher
+Each rung adds exactly a few constructs and forbids everything from higher
 rungs. From the verified file's comment tour:
 
 ```racket
 ;; BSL  : numbers, booleans, strings, symbols, define, if/cond,
-;;        structs, cons — the whole course until lists get easy
+;;        structs, cons: the whole course until lists get easy
 ;; BSL+ : adds quote abbreviations '(1 2 3)      <- you are here
 ;; ISL  : adds local, map, filter, foldr, and first-class functions
 ;;        in more places
 ;; ISL+ : adds lambda (anonymous functions)
-;; ASL  : adds mutation (set!) — almost never reached in CS135
+;; ASL  : adds mutation (set!), almost never reached in CS135
 ```
 
 | Level | Full name | Unlocks | Syllabus block that lives here |
@@ -487,7 +487,7 @@ syntax.**
 
 **Problem.** You want to write `'(1 2 3)`. What is the minimum level?
 
-**Solution.** BSL+ — plain BSL rejects the quote abbreviation with a syntax
+**Solution.** BSL+. Plain BSL rejects the quote abbreviation with a syntax
 error; BSL+ accepts it, as the whole of section 8 demonstrates. Similarly,
 `lambda` demands ISL+, `local` demands ISL, and `set!` demands ASL. You can
 always tell from the error message *which rung you are standing on*.
@@ -501,18 +501,18 @@ Aaron in full Racket?** The answer is that the cage *is* the teaching.
 
 1. **Errors point at your actual mistake.** In full Racket, `(first 42)`
    might muddle through or produce a stack of confusing machinery. In BSL,
-   the error names the exact type mismatch — because the language has fewer
+   the error names the exact type mismatch, because the language has fewer
    features, the error has fewer places to hide. Every red message is a
    precise diagnosis.
 2. **No un-learnable shortcuts.** If `lambda` existed in week 1, a student
    would copy-paste it without understanding, and the design recipe's
    training wheels would be gone. BSL *refuses* the shortcut, so the
-   recursive templates must be written by hand until they are boring — and
-   *then* the level unlocks the abstraction that replaces them.
+   recursive templates must be written by hand until they are boring. *Then*
+   the level unlocks the abstraction that replaces them.
 3. **The levels scaffold the mental model.** Evaluation-as-substitution
    (File 01) stays true at every level; each level only adds new *values* and
    new *ways to compose*. A student who masters BSL substitution has a
-   correct model of ISL+, because the model never changes — the language
+   correct model of ISL+, because the model never changes. The language
    merely grows.
 4. **Strictness is a feature, not a bug.** BSL is stricter about type errors
    than full Racket (the study guide notes this explicitly: a missing base
@@ -523,7 +523,7 @@ The verified file's closing comment says it plainly:
 
 ```racket
 ;; Trying (lambda (x) x) or (local ...) in THIS file is a syntax
-;; error — deliberately. The teaching levels reject what you have not
+;; error, deliberately. The teaching levels reject what you have not
 ;; learned yet, so an error points at your actual mistake instead of
 ;; a feature you do not know. That is the point of crippled teaching
 ;; languages: the cage is the teaching.
@@ -578,7 +578,7 @@ Output:
 ```
 
 Every step is either the quote expansion, a body substitution, or a
-primitive reduction — the *same* three rules from File 01. Nothing new was
+primitive reduction, the *same* three rules from File 01. Nothing new was
 needed to understand this program; that is the payoff of a small grammar.
 
 And the checks, also verified:
@@ -602,10 +602,10 @@ And the checks, also verified:
 2. **`'(1 2 3)` is a BSL+ feature.** In plain BSL it is a syntax error. If
    you get that error, check which level DrRacket is set to.
 3. **Quote is not "make a list of symbols".** `'(1 2 3)` gives numbers and
-   `'(a b c)` gives symbols — quote makes a literal of whatever follows.
+   `'(a b c)` gives symbols. Quote makes a literal of whatever follows.
    `'((1 2) (3 4))` is a literal nested list.
 4. **`number->string` reveals exactness.** A decimal you typed may convert
-   to a rational form like `"314159/25000"` — that is not a bug, it is the
+   to a rational form like `"314159/25000"`. That is not a bug, it is the
    exact value.
 5. **Definitions produce no value.** `(define x 5)` is not an expression and
    has no value; only the *names it creates* do. Programs are
@@ -614,7 +614,7 @@ And the checks, also verified:
    bound to functions, used in the application form. There is no "operator"
    bucket.
 7. **The first element of an application must be a function.** `(5 3)` is a
-   syntax error — `5` is a primitive, not callable. The grammar enforces
+   syntax error: `5` is a primitive, not callable. The grammar enforces
    this at evaluation time.
 
 ---
@@ -626,7 +626,7 @@ ever see. "Unexpected `)`" → you violated the application form. "Used before
 definition" → you referenced a variable that was never bound. "Expected a
 function" → you put a primitive in the function position. When Aaron meets
 `lambda` in the abstraction unit, the one-sentence explanation will be: "it
-is an expression whose value is a function — the application form finally
+is an expression whose value is a function. The application form finally
 lets the first slot be a *computed* value." The grammar you learn today makes
 that sentence obvious instead of mysterious. And the level ladder explains
 the *why* of the entire curriculum: every week you climb one rung, and each
@@ -641,13 +641,13 @@ The teaching-language ladder is the only place in programming where
 everything at once; BSL hands you a small, perfect machine and says *master
 this, then I'll give you the next part*. It is the difference between
 learning to drive in a go-kart on a closed track and being handed the keys to
-a Formula 1 car on a highway. The go-kart cannot go fast — but it can teach
-you *everything about steering* — and when the kart finally becomes a
+a Formula 1 car on a highway. The go-kart cannot go fast, but it can teach
+you *everything about steering*, and when the kart finally becomes a
 racecar, you discover you already know how to drive it. CS135's entire
 philosophy is: build the go-kart until it bores you, then unlock the engine.
 
 ---
 
-*Back: `01-evaluation.md` (evaluation as substitution). Next: `assignments.md`
-— hand-traces, spot-the-error, vocabulary, and small programs, with full
+*Back: `01-evaluation.md` (evaluation as substitution). Next: `assignments.md`,
+hand-traces, spot-the-error, vocabulary, and small programs, with full
 solutions in `answers.md`.*

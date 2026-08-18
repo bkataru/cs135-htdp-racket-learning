@@ -1,11 +1,11 @@
-# 05 — Answers: Non-Linear Structures
+# 05 Answers: Non-Linear Structures
 
-**Unit:** 05 — Non-Linear Structures
+**Unit:** 05 Non-Linear Structures
 **How to use this file:** attempt every problem in `assignments.md` first,
 with the design recipe. The complete solutions are below, every code
 block copied verbatim from the verified `solutions.rkt` (run
 `racket solutions.rkt` → EXIT:0, 28 printed proof values). Read the
-prose *and* the traces — the traces are where the understanding lives.
+prose *and* the traces; the traces are where the understanding lives.
 
 **Setup you need for every problem** (also in `solutions.rkt`):
 
@@ -92,7 +92,7 @@ And the two sample trees reused below (same values as 01):
 
 ---
 
-## Problem 1 — Build `t4`, predict, verify
+## Problem 1. Build `t4`, predict, verify
 
 Read the diagram top-down: 50 is the root; its left child is 25 (with
 children 10 and 30); its right child is 75 (with an empty left child and
@@ -122,13 +122,13 @@ a right child 90).
 Why 280? 50+25+10+30+75+90 = 280. Why 3 leaves? 10, 30, 90 have no
 children; 25 and 75 do. Why height 3? The longest root-to-leaf path is
 50 → 25 → (10 or 30), three nodes. Your hand predictions should have
-matched exactly — if they didn't, the bug is in your diagram-reading,
+matched exactly. If they didn't, the bug is in your diagram-reading,
 not in the functions.
 
-## Problem 2 — `tree-count-nodes`
+## Problem 2. `tree-count-nodes`
 
 `tree-count-nodes` was already defined in the setup above. The tell: it
-is `tree-sum` with `+ 1` in place of `(node-val t)` — counting nodes is
+is `tree-sum` with `+ 1` in place of `(node-val t)`. Counting nodes is
 "adding 1 per node," summing values is "adding the value per node."
 
 ```racket
@@ -136,7 +136,7 @@ is `tree-sum` with `+ 1` in place of `(node-val t)` — counting nodes is
 (check-expect (tree-count-nodes (make-node 1 empty empty)) 1)
 ```
 
-## Problem 3 — `tree-sum-of-evens`
+## Problem 3. `tree-sum-of-evens`
 
 The `if` decides whether *this* node's value joins the sum; the two
 recursive calls are exactly the template's:
@@ -156,10 +156,10 @@ recursive calls are exactly the template's:
              (tree-sum-of-evens (node-right t)))]))
 ```
 
-On `t4`: 50 + 10 + 30 + 90 = 180 — the odd values (25, 75) contribute
+On `t4`: 50 + 10 + 30 + 90 = 180. The odd values (25, 75) contribute
 their `if`-selected 0.
 
-## Problem 4 — `tree-product`
+## Problem 4. `tree-product`
 
 ```racket
 ;; tree-product : BT -> Number
@@ -180,11 +180,11 @@ The base case is 1, not 0, because 1 is the *identity* for
 multiplication: `(* x 1) = x`, so an empty subtree must not wipe out the
 product. A 0 base would make every tree's product 0.
 
-## Problem 5 — `tree-max`
+## Problem 5. `tree-max`
 
 The naive template breaks because `max` needs at least one argument: on
 a leaf, `(tree-max empty)` has no value to offer. The fix is to check
-each child for emptiness before recursing — four cases: leaf (both
+each child for emptiness before recursing. That gives four cases: leaf (both
 children empty), only right child, only left child, both children:
 
 ```racket
@@ -192,7 +192,7 @@ children empty), only right child, only left child, both children:
 ;; produces the largest value in t
 ;; ASSUME: t is not empty (an empty tree has no maximum)
 ;; GOTCHA: max needs at least one argument, so the naive
-;; template -- which would call (tree-max empty) -- crashes.
+;; template, which would call (tree-max empty), crashes.
 ;; Fix: check each child for emptiness before recursing.
 (check-expect (tree-max (make-node 42 empty empty)) 42)
 (check-expect (tree-max t1) 8)
@@ -214,8 +214,8 @@ children empty), only right child, only left child, both children:
           (tree-max (node-right t)))]))
 ```
 
-We documented the precondition and chose to `error` when it is violated
-— a clear message beats a confusing one. Trace on `t4`:
+We documented the precondition and chose to `error` when it is violated.
+A clear message beats a confusing one. Trace on `t4`:
 
 ```racket
 ;; Trace for (tree-max t4): the 90 lives deep in the right side.
@@ -227,7 +227,7 @@ We documented the precondition and chose to `error` when it is violated
 ;;   = 90
 ```
 
-## Problem 6 — `tree-depth-of-value`
+## Problem 6. `tree-depth-of-value`
 
 The clean approach carries the current depth down as an extra argument.
 `tree-depth-of-value` is a thin wrapper; `tree-depth-acc` does the work.
@@ -276,9 +276,9 @@ Trace: the value 6 sits two levels below the root of `bst` (8 → 3 → 6):
 ;; The -1 "not found" answers lose to the real depth 2 via max.
 ```
 
-## Problem 7 — `mirror-tree`
+## Problem 7. `mirror-tree`
 
-Swap the children at every node — which is one recursive call each way:
+Swap the children at every node. That is one recursive call each way:
 the mirrored left child is `(mirror-tree (node-right t))`, and vice
 versa:
 
@@ -302,11 +302,11 @@ reverse of in-order of the original. `(tree->list t1)` is `(3 5 8)`;
 `(tree->list (mirror-tree t1))` is `(8 5 3)`. If your output isn't the
 reverse, you swapped something other than the children.
 
-## Problem 8 — `tree-all-even?`
+## Problem 8. `tree-all-even?`
 
 `and` combines three facts: this node is even, the left subtree is all
-even, the right subtree is all even. The empty tree is `#true` —
-vacuously, there is no odd value to contradict the claim:
+even, the right subtree is all even. The empty tree is `#true`,
+vacuously: there is no odd value to contradict the claim:
 
 ```racket
 ;; tree-all-even? : BT -> Boolean
@@ -323,7 +323,7 @@ vacuously, there is no odd value to contradict the claim:
                (tree-all-even? (node-right t)))]))
 ```
 
-## Problem 9 — `forest-sum` and `forest-count-nodes`
+## Problem 9. `forest-sum` and `forest-count-nodes`
 
 `forest2` first (read each tree off the diagram independently):
 
@@ -370,10 +370,10 @@ structure and delegates each element to `tree-sum` (defined in setup):
 ```
 
 Checks: sum = 2+1+3 + 9+8 + 4+5 = 32. Nodes = 3 + 2 + 2 = 7. The
-template pair is the same for both — only the tree helper and the
+template pair is the same for both. Only the tree helper and the
 combiner change.
 
-## Problem 10 — file-system size and count
+## Problem 10. file-system size and count
 
 Translate the diagram (folders hold a `List-of-FSItem`):
 
@@ -399,7 +399,7 @@ Translate the diagram (folders hold a `List-of-FSItem`):
           (make-file "todo.txt" 42))))
 ```
 
-**Size pair** — a file contributes its size; a folder contributes the
+**Size pair.** A file contributes its size; a folder contributes the
 total of its contents:
 
 ```racket
@@ -424,10 +424,10 @@ total of its contents:
 ```
 
 100 + 2048 + 512 + 42 = 2702. Folders have no size of their own; only
-files do. (That is a modelling decision — a "folder size" that included
+files do. (That is a modelling decision. A "folder size" that included
 the folder itself would add a `+ 1` in `folder-size`.)
 
-**Count pair** — here the folder *does* count itself, so its clause is
+**Count pair.** Here the folder *does* count itself, so its clause is
 `+ 1` plus the count of contents:
 
 ```racket
@@ -452,11 +452,11 @@ the folder itself would add a `+ 1` in `folder-size`.)
 ```
 
 `fs2` contains: home, notes.txt, docs, report.pdf, pics, holiday.jpg,
-todo.txt — 7 items. If you hand-traced `(fsitem-size fs2)` (the ping-pong
+todo.txt, which is 7 items. If you hand-traced `(fsitem-size fs2)` (the ping-pong
 home → docs → pics → back out), you saw the two functions alternate
 exactly the way the two data definitions alternate.
 
-## Problem 11 — the org chart
+## Problem 11. the org chart
 
 ```racket
 ;; An Employee is one of:
@@ -478,7 +478,7 @@ exactly the way the two data definitions alternate.
             (list (make-worker "Dan" 52000))))))
 ```
 
-**`count-employees`** — a worker is 1; a manager is 1 (themselves) plus
+**`count-employees`.** A worker is 1; a manager is 1 (themselves) plus
 their reports' count:
 
 ```racket
@@ -504,7 +504,7 @@ their reports' count:
 
 VP + EngLead + Ann + Bo + Cy + OpsLead + Dan = 7.
 
-**`count-workers`** — the manager clause adds **no** `+ 1`: managers are
+**`count-workers`.** The manager clause adds **no** `+ 1`: managers are
 people, but they are not workers. That is the whole difference from
 `count-employees`:
 
@@ -529,7 +529,7 @@ people, but they are not workers. That is the whole difference from
              (count-workers-in-list (rest lst)))]))
 ```
 
-**Bonus `total-salary`** — workers produce their salary; managers
+**Bonus `total-salary`.** Workers produce their salary; managers
 produce the total of their reports (managers carry no salary field in
 this data definition):
 
@@ -557,10 +557,10 @@ this data definition):
 50000 + 55000 + 60000 + 52000 = 217000. Three questions, three function
 pairs, one skeleton.
 
-## Problem 12 — `bst-insert`
+## Problem 12. `bst-insert`
 
 The BST ordering property means every node has exactly one "correct
-child" for the new value — the left one if the new value is smaller, the
+child" for the new value: the left one if the new value is smaller, the
 right one otherwise. So `bst-insert` recurses once per node, rebuilding
 each visited node on the way back out:
 
@@ -607,7 +607,7 @@ each visited node on the way back out:
                 (bst-insert (node-right t) n))]))
 ```
 
-Inserting 5 into `bst` — the descent and the rebuilds:
+Inserting 5 into `bst`. The descent and the rebuilds:
 
 ```racket
 ;; Trace for (bst-insert bst 5): a single descent, then rebuilds.
@@ -626,16 +626,16 @@ Inserting 5 into `bst` — the descent and the rebuilds:
 ;;                                             (make-node 5 empty empty))
 ;;                                 (make-node 7 empty empty)))
 ;;     (make-node 10 empty (make-node 14 empty empty)))
-;; In-order listing: (list 1 3 4 5 6 7 8 10 14) -- still sorted.
+;; In-order listing: (list 1 3 4 5 6 7 8 10 14), still sorted.
 ```
 
-Two things worth noticing. First, the input `bst` is *untouched* — we
+Two things worth noticing. First, the input `bst` is *untouched*: we
 built a new tree along the path; every other subtree is shared by
 reference (the `(node-right t)` passed straight through in the
 left-branch rebuild). Second, the in-order listing stays sorted, which
 is your free correctness check for every BST operation.
 
-## Problem 13 — `bst-contains?`
+## Problem 13. `bst-contains?`
 
 Exactly one subtree per call, decided by comparison:
 
@@ -658,20 +658,20 @@ Exactly one subtree per call, decided by comparison:
 
 Why correct only on a real BST? Because the comparison assumes that
 "everything relevant is on one side": if `target < (node-val t)`, the
-answer can only be in the left subtree — but that is only true if every
+answer can only be in the left subtree. But that is only true if every
 value in the right subtree is *larger* than the node, which is exactly
 the BST property. Violate the property (say, a 3 hiding in the right
 subtree of a 2) and `bst-contains?` will look in the wrong place and
 answer `#false` for a value that is really there. `tree-contains?` never
-makes that assumption — it pays for it by checking both subtrees.
+makes that assumption; it pays for it by checking both subtrees.
 
-Count the calls for `(bst-contains? bst 14)`: 8 (no), 10 (no), 14 (yes)
-— **3 calls**. `tree-contains?` on the same tree would visit nodes 8, 3,
-1, 6, 4, 7, 10, 14 — **8 calls**, and it checks both sides at every
+Count the calls for `(bst-contains? bst 14)`: 8 (no), 10 (no), 14 (yes),
+so **3 calls**. `tree-contains?` on the same tree would visit nodes 8, 3,
+1, 6, 4, 7, 10, 14, which is **8 calls**, and it checks both sides at every
 step. On a tree of 1 million nodes, that's ~20 calls vs ~1,000,000.
 That factor is the entire point of sorted data.
 
-## Problem 14 — Challenge: `tree-balanced?`
+## Problem 14. Challenge: `tree-balanced?`
 
 Reuse `tree-height` (setup); `and` must hold at *this* node and at both
 children:
@@ -703,16 +703,16 @@ Trace on `t3` (7 with a 3-level left side and no right side):
 ```racket
 ;; Trace for (tree-balanced? t3): root 7 has left height 2, right 0.
 ;;   = (and (<= (abs (- 2 0)) 1) (tree-balanced? left) (tree-balanced? right))
-;;   = (and (<= 2 1) ...)         ; #false -- the and short-circuits
+;;   = (and (<= 2 1) ...)         ; #false; the and short-circuits
 ;;   = #false
 ;; The whole tree is unbalanced because the ROOT is unbalanced, even
 ;; though both subtrees are fine on their own.
 ```
 
-Extra credit: the smallest unbalanced tree has 4 nodes — a chain like
+Extra credit: the smallest unbalanced tree has 4 nodes. A chain like
 `(make-node 5 (make-node 4 (make-node 3 empty empty) empty) empty)` has
 left height 2 and right height 0 at the root, and 3 nodes can only ever
-be balanced (a 2-node chain has heights 1 and 0 at the root — difference
+be balanced (a 2-node chain has heights 1 and 0 at the root, difference
 1; a 3-node full tree is trivially fine). So 4 is the minimum.
 
 ---
@@ -754,6 +754,6 @@ be balanced (a 2-node chain has heights 1 and 0 at the root — difference
 
 Exit code 0. Spot-check the hard ones: `(tree-depth-of-value bst 6)` → 2,
 `(tree->list (bst-insert bst 5))` → `(1 3 4 5 6 7 8 10 14)` (still
-sorted — 5 landed between 4 and 6), `(bst-contains? bst 5)` → `#false`
+sorted: 5 landed between 4 and 6), `(bst-contains? bst 5)` → `#false`
 (5 was never in the original), `(tree-balanced? bst)` → `#true` while
 `(tree-balanced? t3)` → `#false`.

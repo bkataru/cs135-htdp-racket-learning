@@ -1,7 +1,7 @@
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname 02-lambda) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =====================================================================
-;; 02-lambda.rkt — lambda: functions without names
+;; 02-lambda.rkt: lambda (functions without names)
 ;; Language: ISL+ (htdp-intermediate-lambda-reader.ss)
 ;;
 ;; WHY ISL+?  lambda is the ONE thing ISL does not have. BSL rejects it,
@@ -12,12 +12,12 @@
 ;; ------------------------------------------------------------
 ;; 1. The syntax: (lambda (params...) body)
 ;; ------------------------------------------------------------
-;; A lambda IS a function — same kind of value as one made with define.
+;; A lambda IS a function, the same kind of value as one made with define.
 ;; The only difference: it has no name attached.
 ;;
 ;;   (lambda (x) (* x x))      ; one parameter, body squares it
 ;;   (lambda (x y) (+ x y))    ; two parameters
-;; A lambda must have AT LEAST one parameter — (lambda () 42) is
+;; A lambda must have AT LEAST one parameter: (lambda () 42) is
 ;; rejected by ISL+ ("expected ... but found no variables").
 
 ;; ------------------------------------------------------------
@@ -33,7 +33,7 @@
                    [(< x 0) "negative"]
                    [else "zero"])) 0)
 
-;; The body can be ANY expression — a cond, a local, another call:
+;; The body can be ANY expression: a cond, a local, or another call.
 
 ((lambda (s) (even? (string-length s))) "abcd")
 
@@ -41,10 +41,15 @@
 ;; 3. define via lambda: giving the anonymous function a name
 ;; ------------------------------------------------------------
 ;; These two forms are EXACTLY equivalent:
-;;   (define (square x) (* x x))
-;;   (define square (lambda (x) (* x x)))
-;; The second one says: "evaluate the lambda, get a function value,
-;; and store it in square." That is what define always does.
+(define (cube x) (* x x x))                ; sugar form
+(define cube-lambda (lambda (x) (* x x x))) ; lambda form
+(check-expect (cube 3) 27)
+(check-expect (cube-lambda 3) 27)
+(cube 3)                 ; => 27, sugar form
+(cube-lambda 3)          ; => 27, lambda form
+;; The lambda form says: "evaluate (lambda (x) (* x x x)), get a
+;; function value, and store it in cube-lambda." That is what define
+;; always does; the sugar form just hides the mechanics.
 
 (define square (lambda (x) (* x x)))
 
@@ -118,7 +123,7 @@
 ;; ------------------------------------------------------------
 ;; 8. A lambda can produce a lambda (preview of the next file)
 ;; ------------------------------------------------------------
-;; The inner lambda remembers n — that is the whole topic of 03:
+;; The inner lambda remembers n. That is the whole topic of 03:
 
 (( (lambda (n) (lambda (x) (+ x n))) 5) 10)
 

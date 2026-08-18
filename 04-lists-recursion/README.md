@@ -1,4 +1,4 @@
-# Unit 04 — Lists and Structural Recursion (≈6 hours)
+# Unit 04: Lists and Structural Recursion (≈6 hours)
 
 **The conceptual core of the course.** Everything before this unit was vocabulary; everything after it is this unit's idea applied to stranger data. The thesis, stated once and repeated everywhere: **the structure of the data dictates the structure of the code.**
 
@@ -14,7 +14,7 @@
 
 ## Prerequisites
 
-- Units 01–03: numbers and exact arithmetic, booleans and comparisons, `define`, `cond`, substitution traces, strings, structs, mixed data. If you can hand-trace `(cond [(> 5 3) 1] [else 0])` and read a data definition comment, you're ready.
+- Units 01-03: numbers and exact arithmetic, booleans and comparisons, `define`, `cond`, substitution traces, strings, structs, mixed data. If you can hand-trace `(cond [(> 5 3) 1] [else 0])` and read a data definition comment, you're ready.
 
 ## File map
 
@@ -31,8 +31,8 @@
 
 ## Language-level unlocks
 
-- **BSL** for files 01 and 03: full cons/empty structure, no abbreviations. This is deliberate — you must *see* the cons chains before you're allowed to hide them.
-- **BSL+** starting at file 02: adds `'(1 2 3)` abbreviation, so later examples are readable. All three spellings of a list — nested `cons`, `(list ...)`, `'(...)` — are verified equal in `02-structural-recursion.rkt`.
+- **BSL** for files 01 and 03: full cons/empty structure, no abbreviations. This is deliberate: you must *see* the cons chains before you're allowed to hide them.
+- **BSL+** starting at file 02: adds `'(1 2 3)` abbreviation, so later examples are readable. All three spellings of a list (nested `cons`, `(list ...)`, `'(...)`) are verified equal in `02-structural-recursion.rkt`.
 
 ## How to verify your work (mandatory protocol)
 
@@ -45,22 +45,22 @@ racket 03-natural-numbers.rkt
 racket solutions.rkt
 ```
 
-Expect `EXIT:0` and a stream of printed values (listed per file below). `check-expect` passes are silent on the CLI — they exist for DrRacket's teaching value — so the printed top-level expressions are your real proof. If a file prints the documented values and exits 0, the code is verified; if you edit a file, re-run it.
+Expect `EXIT:0` and a stream of printed values (listed per file below). `check-expect` passes are silent on the CLI; they exist for DrRacket's teaching value, so the printed top-level expressions are your real proof. If a file prints the documented values and exits 0, the code is verified; if you edit a file, re-run it.
 
 ### Expected printed output (proof values)
 
-- `01-building-lists.rkt`: 51 lines — starts `'()`, `#true`, `#false`, then the cons chains `(cons 1 (cons 2 (cons 3 '())))`, element access `1`, `42`, `2`, `3`, predicate answers, `length` counts, `append`/`reverse` chains, `member?`/`list-ref` lookups, the three-way squares build, and the two last-element idioms ending in `30`, `30`.
-- `02-structural-recursion.rkt`: 29 lines — template strings, the three equal list spellings + `#true`, then `0 6 12` (sum), `0 4` (length), `#true #true #false` (all-positive?), `'()` `(list 2 4 6)` (double-all), `1 24` (product), `0 14` (sum-of-squares), `0 3 0` (count-evens), `#true #false` (contains?), and the side-by-side `6 #true (list 2 4 6)`.
-- `03-natural-numbers.rkt`: 25 lines — the `add1` chain `1 2 3 4`, predicates, cancel pairs `5 5`, template strings, `1 120` (factorial), `0 10` (sum-to), `1 32` (pow2), `'()` + countdown chains, `'()` + count-up chain, `"" "****" "*******"` (star-string), `"LIFTOFF!"` + the full rocket line, `0 10 27` (digit-sum).
-- `solutions.rkt`: 30 lines — the exact recap block printed at the bottom of `answers.md`.
+- `01-building-lists.rkt`: 51 lines: `'()`, `#true`, `#false`, then the cons chains `(cons 1 (cons 2 (cons 3 '())))`, element access `1`, `42`, `2`, `3`, predicate answers, `length` counts, `append`/`reverse` chains, `member?`/`list-ref` lookups, the three-way squares build, and the two last-element idioms ending in `30`, `30`.
+- `02-structural-recursion.rkt`: 29 lines: template strings, the three equal list spellings + `#true`, then `0 6 12` (sum), `0 4` (length), `#true #true #false` (all-positive?), `'()` `(list 2 4 6)` (double-all), `1 24` (product), `0 14` (sum-of-squares), `0 3 0` (count-evens), `#true #false` (contains?), and the side-by-side `6 #true (list 2 4 6)`.
+- `03-natural-numbers.rkt`: 25 lines: the `add1` chain `1 2 3 4`, predicates, cancel pairs `5 5`, template strings, `1 120` (factorial), `0 10` (sum-to), `1 32` (pow2), `'()` + countdown chains, `'()` + count-up chain, `"" "****" "*******"` (star-string), `"LIFTOFF!"` + the full rocket line, `0 10 27` (digit-sum).
+- `solutions.rkt`: 30 lines: the exact recap block printed at the bottom of `answers.md`.
 
 ## Session plan (suggested, 1h sessions)
 
-1. **Session 1** — `01-building-lists.md` sections 1–14; do the exercises; build something silly (a list of your last five meals).
-2. **Session 2** — `02-structural-recursion.md` sections 1–5. Hand-trace `sum` and `my-length` until they're boring. Then sections 6–9.
-3. **Session 3** — `02` sections 10–12; in-class problems 1–5.
-4. **Session 4** — `03-natural-numbers.md`; hand-trace `factorial` and `countdown`; homework problems 6–9.
-5. **Session 5** — homework problems 10–14 (the challenge set); compare with `answers.md` + `solutions.rkt`.
+1. **Session 1:** `01-building-lists.md` sections 1-14; do the exercises; build something silly (a list of your last five meals).
+2. **Session 2:** `02-structural-recursion.md` sections 1-5. Hand-trace `sum` and `my-length` until they're boring. Then sections 6-9.
+3. **Session 3:** `02` sections 10-12; in-class problems 1-5.
+4. **Session 4:** `03-natural-numbers.md`; hand-trace `factorial` and `countdown`; homework problems 6-9.
+5. **Session 5:** homework problems 10-14 (the challenge set); compare with `answers.md` + `solutions.rkt`.
 
 ## Source material mined
 

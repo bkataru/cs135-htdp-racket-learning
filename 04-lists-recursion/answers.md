@@ -1,4 +1,4 @@
-# Unit 04 — Answers and Explanations
+# Unit 04: Answers and Explanations
 
 Every function below is the verified code from `solutions.rkt` (run `racket solutions.rkt` to see it execute). Each solution shows the reasoning you should be able to reproduce: data definition → template → fill → test. Traces are by hand.
 
@@ -18,7 +18,7 @@ All three spellings produce the same five-box chain. `(list ...)` and `'(...)` a
 (check-expect squares-cons squares-quote)
 ```
 
-**Why it works:** `(list 1 4 9 16 25)` expands, at read time, to exactly `(cons 1 (cons 4 (cons 9 (cons 16 (cons 25 empty)))))` — same value, same boxes, just fewer keystrokes.
+**Why it works:** `(list 1 4 9 16 25)` expands, at read time, to exactly `(cons 1 (cons 4 (cons 9 (cons 16 (cons 25 empty)))))`: same value, same boxes, just fewer keystrokes.
 
 ### 2. Last element, two ways
 
@@ -32,7 +32,7 @@ All three spellings produce the same five-box chain. `(list ...)` and `'(...)` a
   (list-ref lst (- (length lst) 1)))
 ```
 
-**2b.** Walk the chain by hand with nested `first`/`rest` — this is exactly what `list-ref` does internally:
+**2b.** Walk the chain by hand with nested `first`/`rest`; this is exactly what `list-ref` does internally:
 
 ```racket
 (define lst4 '(7 14 21 28))
@@ -51,7 +51,7 @@ All three spellings produce the same five-box chain. `(list ...)` and `'(...)` a
 
 ### 3. `my-length`
 
-Template filled: base case `0` (the empty list has zero elements), recursive case `(+ 1 (my-length (rest lst)))` — each element contributes a constant `1`.
+Template filled: base case `0` (the empty list has zero elements), recursive case `(+ 1 (my-length (rest lst)))`, where each element contributes a constant `1`.
 
 ```racket
 ;; my-length : List-of-numbers -> Number
@@ -90,11 +90,11 @@ The base case is the **identity for multiplication**: `1`. (For addition it was 
     [else (* (first lst) (product (rest lst)))]))
 ```
 
-**Trace:** `(product '(2 3 4))` = `(* 2 (* 3 (* 4 1)))` = `24`. If you wrote base case `0`, the trace collapses: `(* 2 (* 3 (* 4 0)))` = `0` — the classic identity bug.
+**Trace:** `(product '(2 3 4))` = `(* 2 (* 3 (* 4 1)))` = `24`. If you wrote base case `0`, the trace collapses: `(* 2 (* 3 (* 4 0)))` = `0`, the classic identity bug.
 
 ### 5. `all-positive?`
 
-Base case `#true`: the empty list is vacuously "all positive" — nothing in it is non-positive, so the claim holds. Recursive case: `and` requires the first element to be positive *and* the rest to be all positive.
+Base case `#true`: the empty list is vacuously "all positive"; nothing in it is non-positive, so the claim holds. Recursive case: `and` requires the first element to be positive *and* the rest to be all positive.
 
 ```racket
 ;; all-positive? : List-of-numbers -> Boolean
@@ -106,7 +106,7 @@ Base case `#true`: the empty list is vacuously "all positive" — nothing in it 
     [else (and (positive? (first lst)) (all-positive? (rest lst)))]))
 ```
 
-**Trace of the failing case:** `(all-positive? '(1 -2 3))` → `(and #true (and #false ...))` → `#false`. The `and` short-circuits at the first `#false` — the recursion never examines the `3`.
+**Trace of the failing case:** `(all-positive? '(1 -2 3))` → `(and #true (and #false ...))` → `#false`. The `and` short-circuits at the first `#false`; the recursion never examines the `3`.
 
 ---
 
@@ -146,7 +146,7 @@ Output is a `Number`, so base case is `0`. The recursive case forks on whether t
 
 ### 7. `my-max`
 
-The base case is a **one-element** list — `(empty? (rest lst))` — whose max is that single element. The recursive case compares the first element against the max of the rest. The precondition (nonempty input) is documented in the purpose; on `empty` the behavior is unspecified, which is fine because the contract forbids calling it that way.
+The base case is a **one-element** list, `(empty? (rest lst))`, whose max is that single element. The recursive case compares the first element against the max of the rest. The precondition (nonempty input) is documented in the purpose; on `empty` the behavior is unspecified, which is fine because the contract forbids calling it that way.
 
 ```racket
 ;; my-max : List-of-numbers -> Number
@@ -170,7 +170,7 @@ The base case is a **one-element** list — `(empty? (rest lst))` — whose max 
 = 4
 ```
 
-**Why not base case on `empty`?** The empty list has no first element to return — there is no sensible "max of nothing." One-element base is the smallest input that has an answer. (If you wanted `empty` → some sentinel, you'd be inventing a value the signature doesn't allow.)
+**Why not base case on `empty`?** The empty list has no first element to return; there is no sensible "max of nothing." One-element base is the smallest input that has an answer. (If you wanted `empty` → some sentinel, you'd be inventing a value the signature doesn't allow.)
 
 ### 8. `contains?`
 
@@ -198,7 +198,7 @@ The `or` mirror of `all-positive?`'s `and`: the number is in the list if it *is*
 = #true                       ; short-circuit: (or #true ...) stops
 ```
 
-The bonus question's answer: the `or` short-circuits the moment a `#true` appears, so the search stops digging — but a failed search must examine every element before the base case answers `#false`.
+The bonus question's answer: the `or` short-circuits the moment a `#true` appears, so the search stops digging, but a failed search must examine every element before the base case answers `#false`.
 
 ### 9. `all-caps`
 
@@ -227,7 +227,7 @@ The bonus question's answer: the `or` short-circuits the moment a `#true` appear
 
 ### 10. `my-append`
 
-The hard part (per the hint): recurse on the **first** list. The base case is the interesting one — when the first list is empty, the answer is the *second* list, unchanged. That's why the base case returns `lst2` and not `empty`: the output type is a list, and the correct list for `(my-append empty lst2)` is `lst2`.
+The hard part (per the hint): recurse on the **first** list. The base case is the interesting one: when the first list is empty, the answer is the *second* list, unchanged. That's why the base case returns `lst2` and not `empty`: the output type is a list, and the correct list for `(my-append empty lst2)` is `lst2`.
 
 ```racket
 ;; my-append : List-of-numbers List-of-numbers -> List-of-numbers
@@ -241,7 +241,7 @@ The hard part (per the hint): recurse on the **first** list. The base case is th
     [else (cons (first lst1) (my-append (rest lst1) lst2))]))
 ```
 
-**Trace of `(my-append '(1 2) '(3 4))` — by hand:**
+**Trace of `(my-append '(1 2) '(3 4))` by hand:**
 
 ```text
 (my-append '(1 2) '(3 4))
@@ -255,7 +255,7 @@ The hard part (per the hint): recurse on the **first** list. The base case is th
 
 ### 11. `my-reverse`
 
-`cons` only adds to the front, so to move `(first lst)` to the *end* we append a one-element list: `(append (my-reverse (rest lst)) (list (first lst)))`. The trace shows the tower of appends building the answer right-to-left — same shape as `count-up` from file 03.
+`cons` only adds to the front, so to move `(first lst)` to the *end* we append a one-element list: `(append (my-reverse (rest lst)) (list (first lst)))`. The trace shows the tower of appends building the answer right-to-left, same shape as `count-up` from file 03.
 
 ```racket
 ;; my-reverse : List-of-numbers -> List-of-numbers
@@ -268,7 +268,7 @@ The hard part (per the hint): recurse on the **first** list. The base case is th
     [else (append (my-reverse (rest lst)) (list (first lst)))]))
 ```
 
-**Trace of `(my-reverse '(1 2 3))` — by hand:**
+**Trace of `(my-reverse '(1 2 3))` by hand:**
 
 ```text
 (my-reverse '(1 2 3))
@@ -281,11 +281,11 @@ The hard part (per the hint): recurse on the **first** list. The base case is th
 = '(3 2 1)
 ```
 
-**Cost note:** every recursive case calls `append`, and `append` copies its first argument — so `my-reverse` is quadratic. The built-in `reverse` is linear, using an accumulator internally (a unit-07 technique). Correctness first; optimize when you've measured.
+**Cost note:** every recursive case calls `append`, and `append` copies its first argument, so `my-reverse` is quadratic. The built-in `reverse` is linear, using an accumulator internally (a unit-07 technique). Correctness first; optimize when you've measured.
 
 ### 12. `zip-sum` (two-list template)
 
-A new template shape: recurse on *both* lists. Because the precondition says equal lengths, checking `(empty? lst1)` is enough — both lists run out together. The recursive case combines the two firsts and recurses on both rests.
+A new template shape: recurse on *both* lists. Because the precondition says equal lengths, checking `(empty? lst1)` is enough; both lists run out together. The recursive case combines the two firsts and recurses on both rests.
 
 ```racket
 ;; zip-sum : List-of-numbers List-of-numbers -> List-of-numbers
@@ -299,7 +299,7 @@ A new template shape: recurse on *both* lists. Because the precondition says equ
                 (zip-sum (rest lst1) (rest lst2)))]))
 ```
 
-**Trace of `(zip-sum '(1 2 3) '(10 20 30))` — by hand:**
+**Trace of `(zip-sum '(1 2 3) '(10 20 30))` by hand:**
 
 ```text
 (zip-sum '(1 2 3) '(10 20 30))
@@ -310,11 +310,11 @@ A new template shape: recurse on *both* lists. Because the precondition says equ
 = '(11 22 33)
 ```
 
-Both lists shrink together, so termination is guaranteed by either one (they're synchronized by the precondition). If the lists had unequal lengths, this function would silently stop at the shorter one — another reason the precondition matters.
+Both lists shrink together, so termination is guaranteed by either one (they're synchronized by the precondition). If the lists had unequal lengths, this function would silently stop at the shorter one, another reason the precondition matters.
 
 ### 13. `running-sum` (challenge)
 
-The problem needs "total so far" — information that isn't in the list — so we thread it through a helper's second argument. The helper is still structural on its first argument: `empty` → `empty` (output is a list), else cons `(+ total (first lst))` onto the recursion with the total updated. The wrapper starts the total at `0`.
+The problem needs "total so far", information that isn't in the list, so we thread it through a helper's second argument. The helper is still structural on its first argument: `empty` → `empty` (output is a list), else cons `(+ total (first lst))` onto the recursion with the total updated. The wrapper starts the total at `0`.
 
 ```racket
 ;; running-sum : List-of-numbers -> List-of-numbers
@@ -332,7 +332,7 @@ The problem needs "total so far" — information that isn't in the list — so w
   (running-sum-acc lst 0))
 ```
 
-**Trace of `(running-sum '(1 2 3))` — by hand:**
+**Trace of `(running-sum '(1 2 3))` by hand:**
 
 ```text
 (running-sum '(1 2 3))
@@ -347,11 +347,11 @@ The problem needs "total so far" — information that isn't in the list — so w
 = '(1 3 6)
 ```
 
-Watch the two roles `total` plays: it's read to produce the current output element, and it's *updated* (`(+ total (first lst))`) for the next call. This "read-then-update" is the accumulator pattern; you'll see it formalized in the generative-recursion unit. Notice also this version is linear — each element costs one `cons`, unlike `my-reverse`'s appends.
+Watch the two roles `total` plays: it's read to produce the current output element, and it's *updated* (`(+ total (first lst))`) for the next call. This "read-then-update" is the accumulator pattern; you'll see it formalized in the generative-recursion unit. Notice also this version is linear: each element costs one `cons`, unlike `my-reverse`'s appends.
 
 ### 14. `longest-string` (challenge)
 
-`my-max` re-typed for strings: base case is the one-element list (return that string); the recursive case compares `string-length`s. Both cond branches return *strings* — the output type, consistently. The recursive call `(longest-string (rest lst))` appears twice (once to compare, once to return) — a small inefficiency that's fine at this scale, and a nice thing to notice.
+`my-max` re-typed for strings: base case is the one-element list (return that string); the recursive case compares `string-length`s. Both cond branches return *strings*, the output type, consistently. The recursive call `(longest-string (rest lst))` appears twice (once to compare, once to return), a small inefficiency that's fine at this scale, and a nice thing to notice.
 
 ```racket
 ;; longest-string : List-of-strings -> String
@@ -384,7 +384,7 @@ Watch the two roles `total` plays: it's read to produce the current output eleme
 = "hippopotamus"     ; 12 > 3, and the base case of the inner call is "dog"
 ```
 
-**Tie-breaking:** `>` (strict) keeps the earlier string on ties — `"cat"` and `"dog"` are both length 3, but the first one encountered wins because the comparison is not `>=`. If you wanted the later tie to win, `>=` would do it; either is a legitimate, documentable contract.
+**Tie-breaking:** `>` (strict) keeps the earlier string on ties; `"cat"` and `"dog"` are both length 3, but the first one encountered wins because the comparison is not `>=`. If you wanted the later tie to win, `>=` would do it; either is a legitimate, documentable contract.
 
 ---
 

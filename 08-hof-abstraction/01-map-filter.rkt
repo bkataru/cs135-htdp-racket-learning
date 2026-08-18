@@ -1,7 +1,7 @@
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname hof01) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; 01-map-filter.rkt — map and filter (ISL+)
+;; 01-map-filter.rkt: map and filter (ISL+)
 ;; Pair with 01-map-filter.md.  Run:  racket 01-map-filter.rkt
 ;; Every top-level expression below prints its value when the
 ;; file runs; those printed values are the CLI proof.  The
@@ -9,7 +9,7 @@
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1 — Review: hand-written recursion (unit 05)
+;; Section 1: Review: hand-written recursion (unit 05)
 ;; ---------------------------------------------------------
 
 ;; double-all : List-of-Number -> List-of-Number
@@ -54,7 +54,7 @@
 (check-expect (keep-positives (list -1 2 -3 4)) (list 2 4))
 
 ;; ---------------------------------------------------------
-;; Section 2 — The derivation: parameterize what changes
+;; Section 2: The derivation: parameterize what changes
 ;; ---------------------------------------------------------
 ;; Question: what if we want to SQUARE every element instead of
 ;; doubling it?  Copy double-all, change ONE line:
@@ -90,7 +90,7 @@
 (check-expect (list-transform string-upcase (list "hi" "yo")) (list "HI" "YO"))
 
 ;; ---------------------------------------------------------
-;; Section 3 — map: the built-in version of list-transform
+;; Section 3: map: the built-in version of list-transform
 ;; ---------------------------------------------------------
 ;; map is the exact same computation, shipped with the language.
 ;; From now on, "transform every element" means map, not recursion.
@@ -100,7 +100,7 @@
 (map (lambda (x) (+ 10 x)) (list 1 2 3))     ; => (list 11 12 13)
 
 ;; The lambda is the anonymous per-element operation.  No define,
-;; no recursion — one expression per computation.
+;; no recursion; one expression per computation.
 
 ;; map works on ANY data type; the elements just have to match the
 ;; function's input type:
@@ -123,7 +123,7 @@
 (length (map sqr (list 1 2 3 4 5)))          ; => 5   same size as input
 
 ;; ---------------------------------------------------------
-;; Section 4 — filter: keep the elements that pass a test
+;; Section 4: filter: keep the elements that pass a test
 ;; ---------------------------------------------------------
 ;; map transforms EVERY element.  What if we want to KEEP only some?
 ;; Same story as map: hand-written versions differ only in the TEST.
@@ -189,7 +189,7 @@
 (check-expect (count-long-strings (list "a" "abcd" "ab" "abcde")) 2)
 
 ;; ---------------------------------------------------------
-;; Section 5 — chaining: filter then map (and the other order)
+;; Section 5: chaining: filter then map (and the other order)
 ;; ---------------------------------------------------------
 ;; The output of one HOF is a list, so it is the input of the next.
 ;; The pipeline reads left to right: filter narrows, map transforms.
@@ -208,7 +208,7 @@
 (filter negative? (map abs (list -3 -1 2 4)))   ; => empty
 
 ;; ---------------------------------------------------------
-;; Section 6 — gotchas in the wild (these DO error — comments only)
+;; Section 6: gotchas in the wild (these DO error; comments only)
 ;; ---------------------------------------------------------
 ;; (1) map/filter take the FUNCTION first, the list second:
 ;;       (map sqr (list 1 2 3))    correct
@@ -234,7 +234,7 @@
 (check-error (map (lambda (x y) (+ x y)) (list 1 2)))
 
 ;; ---------------------------------------------------------
-;; Section 7 — CLI proof: these values print when the file runs
+;; Section 7: CLI proof: these values print when the file runs
 ;; ---------------------------------------------------------
 (double-all (list 1 2 3))                ; expect (list 2 4 6)
 (square-all (list 1 2 3))                ; expect (list 1 4 9)

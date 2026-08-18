@@ -1,7 +1,7 @@
-# 01 — Simple Data: Answers
+# 01. Simple Data: Answers
 
-**Solutions to every problem in `assignments.md`** (A1–A7, B1–B7, plus the B7
-stretch). The full verified code lives in `solutions.rkt` — every block below
+**Solutions to every problem in `assignments.md`** (A1 to A7, B1 to B7, plus the B7
+stretch). The full verified code lives in `solutions.rkt`; every block below
 is copied from that file, which runs clean with `racket solutions.rkt`
 (EXIT:0, all printed values as shown). Read each solution *after* attempting
 the problem, and for the marked problems, hand-trace the substitution before
@@ -9,11 +9,11 @@ reading the trace here.
 
 ---
 
-## Part A — In-class
+## Part A: In-class
 
 ### A1. Bare expressions
 
-Four one-shot expressions — no `define`, just arithmetic composed the way
+Four one-shot expressions, no `define`, just arithmetic composed the way
 lesson 01 taught:
 
 ```racket
@@ -38,7 +38,7 @@ lesson 01 taught:
   `19`, not `19.0`.
 - (d) peels digits with the lesson-01 technique: `(remainder 1234 100)` is
   `34` (the last two digits); `(quotient 34 10)` is `3` (the tens digit).
-  Chain them and you've extracted one digit — the same machinery you'll use
+  Chain them and you've extracted one digit, the same machinery you'll use
   on lists of digits later.
 
 ### A2. `circle-circumference`
@@ -56,7 +56,7 @@ lesson 01 taught:
 
 **Why `check-within`, not `check-expect`?** The purpose comment says "2 · π · r"
 and we're using `3.14159` as π. In BSL this is all exact rational arithmetic,
-so the values happen to come out exactly — but the *habit* matters: any
+so the values happen to come out exactly, but the *habit* matters: any
 computation that could involve a genuinely inexact value (like `(sqrt 2)`,
 or any port of this code outside BSL) needs a tolerance. The `0.001` says
 "within a thousandth of a unit is close enough." Inexact results →
@@ -84,7 +84,7 @@ or any port of this code outside BSL) needs a tolerance. The `0.001` says
 `<=` (inclusive) on both ends; `strictly-between?` uses `<` on both ends.
 The difference is exactly visible in the tests: `x = 10` with `lo = 10` is
 `#false` here (it was `#true` there). When a spec says "strictly between,"
-read it as "both comparisons exclusive" — one flipped operator changes the
+read it as "both comparisons exclusive"; one flipped operator changes the
 function's entire meaning. Trace: `(strictly-between? 15 10 20)` →
 `(and (< 10 15) (< 15 20))` → `(and #true #true)` → `#true`.
 
@@ -112,8 +112,8 @@ function's entire meaning. Trace: `(strictly-between? 15 10 20)` →
 
 **How to think about it:** enumerate the *cases that should answer
 `#true`*, then write one clause per case and join with `or`. The cases:
-"all three true" (one clause), and "exactly one true" — which splits into
-*three* sub-cases: only `p`, only `q`, only `r` — each written as an `and`
+"all three true" (one clause), and "exactly one true", which splits into
+*three* sub-cases: only `p`, only `q`, only `r`, each written as an `and`
 that asserts the one true input and *negates the other two*. The `not`s are
 what enforce "exactly": without `(not q)`, the clause `(and p ...)` would
 also fire when both `p` and `q` are true.
@@ -128,12 +128,12 @@ clause 1: `(and #true #true #false)` → `#false`; clause 2: `(and #true
 ### A5. `cube` (full recipe)
 
 ```racket
-;; STEP 1 — Data Definition: the input is a Number, the output is a Number.
-;; STEP 2 — Signature:       cube : Number -> Number
-;; STEP 3 — Purpose:         produces the cube of x: x * x^2
-;; STEP 4 — Examples:        (cube 2) => 8, (cube 3) => 27, (cube -2) => -8
-;; STEP 5 — Template:        (define (cube x) ...)
-;; STEP 6 — Body + tests:    composition: cube calls sqr
+;; STEP 1: Data Definition: the input is a Number, the output is a Number.
+;; STEP 2: Signature:       cube : Number -> Number
+;; STEP 3: Purpose:         produces the cube of x: x * x^2
+;; STEP 4: Examples:        (cube 2) => 8, (cube 3) => 27, (cube -2) => -8
+;; STEP 5: Template:        (define (cube x) ...)
+;; STEP 6: Body + tests:    composition: cube calls sqr
 (define (cube x)
   (* x (sqr x)))
 (check-expect (cube 2) 8)
@@ -143,7 +143,7 @@ clause 1: `(and #true #true #false)` → `#false`; clause 2: `(and #true
 
 **Recipe notes:**
 
-- Step 4 is written *before* the body — the three examples pin down the
+- Step 4 is written *before* the body; the three examples pin down the
   behavior (including the negative case, which catches sign errors).
 - The body uses **composition**: `cube` doesn't know what "square" is; it
   calls `sqr`. Trace: `(cube 3)` → `(* 3 (sqr 3))` → `(* 3 9)` → `27`.
@@ -170,11 +170,11 @@ clause 1: `(and #true #true #false)` → `#false`; clause 2: `(and #true
 
 **The design decisions:**
 
-- The output type is **Symbol** — `'negative` is a tag, not text. This is
+- The output type is **Symbol**; `'negative` is a tag, not text. This is
   exactly the "symbols as tags" pattern from lesson 04, and it's why the
   expected values in the tests carry the quote: `'negative`.
 - `else` is used for the last clause. Since the first two clauses rule out
-  `< 0` and `= 0`, everything that remains is `> 0` — `else` is the honest
+  `< 0` and `= 0`, everything that remains is `> 0`; `else` is the honest
   spelling of "positive."
 - Clause order here is safe because the cases are mutually exclusive
   (a number can't be both negative and zero). Contrast `bmi-category`,
@@ -213,7 +213,7 @@ clause 1: `(and #true #true #false)` → `#false`; clause 2: `(and #true
 
 ---
 
-## Part B — Homework
+## Part B: Homework
 
 ### B1. `distance-2d`
 
@@ -233,19 +233,19 @@ clause 1: `(and #true #true #false)` → `#false`; clause 2: `(and #true
 (check-expect (distance-2d 0 0 3 4) 5)
 (check-expect (distance-2d 1 1 1 1) 0)
 (check-expect (distance-2d 0 0 5 12) 13)
-;; (distance-2d 1 1 2 2) would be (sqrt 2) — irrational, so a check-within
+;; (distance-2d 1 1 2 2) would be (sqrt 2), irrational, so a check-within
 ;; case would be the right test for that input:
 (check-within (distance-2d 1 1 2 2) 1.41421 0.001)
 ```
 
-**The structure:** this is lesson 01's `hypotenuse` generalized — the
+**The structure:** this is lesson 01's `hypotenuse` generalized; the
 distance formula is just the Pythagorean theorem on the *differences* of the
 coordinates. `(- x1 x2)` and `(- y1 y2)` are the two legs; square them, add,
 take the root.
 
 **The testing subtlety:** `(distance-2d 0 0 3 4)` → 5 is *exact*, so
 `check-expect` is right. But `(distance-2d 1 1 2 2)` → `(sqrt 2)`, an
-irrational number — BSL can only approximate it, so the correct test is
+irrational number; BSL can only approximate it, so the correct test is
 `check-within`. This is the exact-vs-inexact rule from lesson 01 applied to
 test choice: exact result → `check-expect`; irrational/inexact →
 `check-within`.
@@ -268,7 +268,7 @@ test choice: exact result → `check-expect`; irrational/inexact →
 
 **Why the tests are the point:** the word *inclusive* is the entire
 specification. Testing exactly at the boundaries (13 and 19) plus just
-outside them (12 and 20) proves both `>=` and `<=` are doing their job — if
+outside them (12 and 20) proves both `>=` and `<=` are doing their job; if
 you'd written `>` or `<` by mistake, the boundary tests fail. This is the
 lesson-02 `in-range?` pattern with a different name: one `and`, two
 comparisons, "at least lo AND at most hi."
@@ -291,12 +291,12 @@ comparisons, "at least lo AND at most hi."
 (check-within (donut-area 3 0) 28.27431 0.001)
 ```
 
-**The composition lesson:** the temptation is to inline the formula —
+**The composition lesson:** the temptation is to inline the formula,
 `(- (* 3.14159 (sqr R)) (* 3.14159 (sqr r)))`. Don't. `donut-area` *is* the
 difference of two circle areas, so it calls `circle-area` twice. Benefits:
 the formula lives in exactly one place; if π's precision changes, one edit
 fixes everything; and the function reads as its own purpose comment. The
-edge case `(donut-area 3 0)` — a donut with a zero hole is a circle — falls
+The edge case `(donut-area 3 0)`, a donut with a zero hole is a circle, falls
 out for free, because `(circle-area 0)` is `0`. Compute:
 `(donut-area 2 1)` → `(- 12.56636 3.14159)` → `9.42477`. The values are
 exact in BSL, but `check-within` is the safe habit (see A2).
@@ -325,10 +325,10 @@ exact in BSL, but `check-within` is the safe habit (see A2).
 
 **The structure:** months with 31 days form one `or`-of-`=` clause; 30-day
 months another; February its own clause; `else` catches invalid inputs
-(purpose comment says so explicitly — a deliberate spec decision). The
+(purpose comment says so explicitly, a deliberate spec decision). The
 `or`-of-`=` pattern is lesson 04's `season` structure: one question per
 *group* of cases, not one per month. This is how you avoid a 12-clause
-`cond` — group first, then ask.
+`cond`; group first, then ask.
 
 ### B5. `fizzbuzz-word` (the clause-order test)
 
@@ -341,7 +341,7 @@ months another; February its own clause; `else` catches invalid inputs
 ;;              (fizzbuzz-word 10) => "buzz", (fizzbuzz-word 7) => "7"
 ;; Template:    cond; the combined case MUST come first (else 15 would
 ;;              match "fizz" and never reach "fizzbuzz")
-;; Trace — why the combined clause must come FIRST:
+;; Trace: why the combined clause must come FIRST:
 ;;   (fizzbuzz-word 15)
 ;; = (cond [(and (= 0 (remainder 15 3)) (= 0 (remainder 15 5))) "fizzbuzz"] ...)
 ;; = (cond [(and #true #true) "fizzbuzz"] ...)
@@ -361,11 +361,11 @@ months another; February its own clause; `else` catches invalid inputs
 
 **Why the order is the answer.** `cond` takes the first `#true` question. If
 the "divisible by 3" clause came first, then `(fizzbuzz-word 15)` would
-match it (15 is divisible by 3) and return `"fizz"` — wrong. The combined
-clause must win the race for numbers divisible by *both* — the trace above
+match it (15 is divisible by 3) and return `"fizz"`, wrong. The combined
+clause must win the race for numbers divisible by *both*; the trace above
 shows 15's first question evaluating to `#true` and claiming the result.
 
-The `else` branch uses `number->string` because the output type is String —
+The `else` branch uses `number->string` because the output type is String;
 the number must be *converted*, not returned as a number. This problem
 touches everything from the unit: `remainder` (01), `and` (02), `cond`
 order (04), `number->string` (05).
@@ -378,7 +378,7 @@ order (04), `number->string` (05).
 ;;              uppercase letters are out of scope
 ;; Examples:    (vowel? #\a) => #true, (vowel? #\b) => #false,
 ;;              (vowel? #\A) => #false
-;; Template:    one big or of char=? comparisons — no cond needed
+;; Template:    one big or of char=? comparisons, no cond needed
 (define (vowel? ch)
   (or (char=? ch #\a)
       (char=? ch #\e)
@@ -393,13 +393,13 @@ order (04), `number->string` (05).
 
 **Why no `cond`?** The function is a single yes/no question: "is the input
 one of these five characters?" That's exactly what `or` of equality
-comparisons expresses — the same shape as `days-in-month`'s 31-day clause,
+comparisons expresses, the same shape as `days-in-month`'s 31-day clause,
 just for characters. A `cond` version would be five clauses, each answering
-`#true` or falling through — more typing, same semantics. The purpose
+`#true` or falling through, more typing, same semantics. The purpose
 comment scopes the contract: uppercase letters are deliberately *out of
 scope*, and the `(vowel? #\A)` test documents that this is a decision, not
-an oversight. (Making it case-insensitive would be a design change — e.g.
-`char-downcase` first — not a bug fix.)
+an oversight. (Making it case-insensitive would be a design change, e.g.
+`char-downcase` first, not a bug fix.)
 
 ### B7. `username` (challenge)
 
@@ -417,15 +417,15 @@ an oversight. (Making it case-insensitive would be a design change — e.g.
 ```
 
 **How it composes:** three string operations in one expression.
-`(substring first 0 1)` → `"A"`; `(string-downcase "A")` → `"a"` — that's
-the first piece. `(string-downcase "Turner")` → `"turner"` — the second.
+`(substring first 0 1)` → `"A"`; `(string-downcase "A")` → `"a"`; that's
+the first piece. `(string-downcase "Turner")` → `"turner"`, the second.
 `string-append` joins them: `"a" + "turner"` = `"aturner"`. Each function
 does one job; the expression reads left-to-right like a pipeline: *take the
 first character, lowercase it, then lowercase the whole last name, then
-glue.* This is the lesson-05 "compose three primitives" pattern — the same
+glue.* This is the lesson-05 "compose three primitives" pattern, the same
 shape as `initials`, one level deeper.
 
-**Stretch — `initials3`:** trivial generalization of `initials` to three
+**Stretch: `initials3`:** trivial generalization of `initials` to three
 names:
 
 ```racket
@@ -440,7 +440,7 @@ names:
 ```
 
 `(initials3 "Alan" "Mathison" "Turing")` → `(string-append "A" "M" "T")` →
-`"AMT"`. The pattern scales: two names, three names — same idea, one more
+`"AMT"`. The pattern scales: two names, three names, same idea, one more
 `substring` + argument.
 
 ---
@@ -450,7 +450,7 @@ names:
 For every problem, in order of importance:
 
 1. **Recipe discipline:** data definition, signature, purpose, examples
-   before body — all present, in comments.
+   before body, all present, in comments.
 2. **Type correctness:** `Symbol` vs `String` vs `Number` outputs used
    consistently (A6's `'negative` vs `"negative"` is the classic slip).
 3. **Test choice:** `check-expect` for exact, `check-within` for inexact
@@ -462,6 +462,6 @@ For every problem, in order of importance:
 6. **Boundary honesty:** `is-teen?`'s tests at 13 and 19 (B2);
    `strictly-between?`'s tests at the bounds (A3).
 
-All of these are *habits*, not knowledge — the assignments are how they
+All of these are *habits*, not knowledge; the assignments are how they
 become habits. `solutions.rkt` runs clean end to end (EXIT:0) as the final
 proof.

@@ -1,9 +1,9 @@
-# 02 — Booleans: True, False, and Everything In Between
+# 02. Booleans: True, False, and Everything In Between
 
 **File:** `02-booleans.md` · **Code:** `02-booleans.rkt` (verified: `racket 02-booleans.rkt`, EXIT:0)
 
 Numbers alone can't make decisions. This lesson introduces the second data
-type of the course — the **Boolean** — and with it the ability to *ask
+type of the course, the **Boolean**, and with it the ability to *ask
 questions* about your data: is this number positive? is it within range? is it
 a leap year? Booleans are the fuel for every `if` and `cond` in the next
 lessons, so we build the foundation here: the two values, the comparison
@@ -18,7 +18,7 @@ By the end of this lesson you will be able to:
 
 1. Name the two Boolean values and their shorthand forms.
 2. Compare numbers with `< > <= >= =`, including chained comparisons.
-3. Explain precisely when to use `=` vs `equal?` — and why `(= "cat" "cat")`
+3. Explain precisely when to use `=` vs `equal?`, and why `(= "cat" "cat")`
    is an *error*, not `#false`.
 4. Combine Booleans with `and`, `or`, `not` and hand-evaluate them by
    substitution.
@@ -31,7 +31,7 @@ By the end of this lesson you will be able to:
 
 ## 1. The two Boolean values
 
-A **Boolean** is a value that is either `#true` or `#false` — nothing else.
+A **Boolean** is a value that is either `#true` or `#false`, nothing else.
 That's the whole type: two values.
 
 ```racket
@@ -43,7 +43,7 @@ That's the whole type: two values.
 
 Two things worth noting immediately:
 
-- The hash signs are part of the syntax — `#true` is not a variable named
+- The hash signs are part of the syntax; `#true` is not a variable named
   "true", it's a literal, just like `3` is a literal.
 - `#t` and `#true` are literally the *same value*. They print as `#true`.
   Same for `#f`/`#false`. Pick one spelling and be consistent; this course
@@ -74,7 +74,7 @@ The table of comparison operators:
 
 ### Chained comparisons
 
-Like `+` and `*`, the comparisons accept **more than two arguments** — and
+Like `+` and `*`, the comparisons accept **more than two arguments**, and
 the meaning is the intuitive one: every adjacent pair must satisfy the
 relation.
 
@@ -86,11 +86,11 @@ relation.
 
 `(< 1 2 3)` reads as "1 is less than 2 AND 2 is less than 3". This is exactly
 the kind of multi-way check you'd otherwise write with two comparisons joined
-by `and` — and indeed that's what it compiles to in your head.
+by `and`, and indeed that's what it compiles to in your head.
 
 ---
 
-## 2. `=` vs `equal?` — the gotcha that bites everyone
+## 2. `=` vs `equal?`: the gotcha that bites everyone
 
 Here is the single most common Boolean mistake in week one:
 
@@ -110,11 +110,11 @@ And the classic mistake:
 ;; (= "cat" "cat")   ; ERROR: = expects numbers!
 ```
 
-The error message matters. Racket does **not** quietly answer `#false` when
-you feed `=` the wrong types — it refuses to run the program. That's the BSL
+The error message matters. Racket does **not** silently answer `#false` when
+you feed `=` the wrong types; it refuses to run the program. That's the BSL
 philosophy: catch mistakes *before* they become silent wrong answers. (Why
 does `(equal? 3 3.0)` return `#true`? Because in BSL, `3.0` is read as the
-exact value `3` — they are literally the same number. And in general, `=` and
+exact value `3`; they are literally the same number. And in general, `=` and
 `equal?` agree on numbers, since for numbers "equal" means "the same
 value".)
 
@@ -127,14 +127,14 @@ For this unit the rule is simple:
 
 ---
 
-## 3. `and`, `or`, `not` — combining Booleans
+## 3. `and`, `or`, `not`: combining Booleans
 
 Real questions are rarely a single comparison. "Is this a valid date?" is
-"month is 1–12 AND day is 1–31". Racket gives you three combinators:
+"month is 1 to 12 AND day is 1 to 31". Racket gives you three combinators:
 
-- **`(and a b ...)`** — `#true` only if *every* input is `#true`.
-- **`(or a b ...)`** — `#true` if *any* input is `#true`.
-- **`(not a)`** — flips the value.
+- **`(and a b ...)`**: `#true` only if *every* input is `#true`.
+- **`(or a b ...)`**: `#true` if *any* input is `#true`.
+- **`(not a)`**: flips the value.
 
 ```racket
 (and #true #true)     ; => #true
@@ -182,15 +182,15 @@ The two-row summary worth memorizing:
 The nesting is the same inside-out pattern as `(+ 2 (* 3 4))` from lesson 01:
 evaluate the innermost expressions first, then work outward. `and` and `or`
 are the first place you'll see expressions *inside* expressions that aren't
-pure arithmetic — the substitution habit pays off immediately.
+pure arithmetic; the substitution habit pays off immediately.
 
 ---
 
-## 4. Predicates — questions as functions
+## 4. Predicates: questions as functions
 
 A **predicate** is any function that produces a Boolean. Racket's built-in
 predicates form a family, and the naming convention is the giveaway: they all
-end in `?`. The `?` is not decoration — it tells you "this is a yes/no
+end in `?`. The `?` is not decoration; it tells you "this is a yes/no
 question".
 
 ### Numeric predicates
@@ -240,7 +240,7 @@ fail loudly instead of silently misbehaving.
 
 ## 5. Worked examples (full mini-recipe)
 
-### Example 1 — `in-range?`
+### Example 1: `in-range?`
 
 **Problem:** Given a number `x` and bounds `lo`, `hi`, answer: is `x` between
 `lo` and `hi` **inclusive**?
@@ -271,7 +271,7 @@ Why two comparisons and not one? "Between lo and hi" is *two* facts: "at
 least lo" AND "at most hi". Each fact is one comparison; `and` joins them.
 This is the template for a huge class of "is it in this range?" functions.
 
-### Example 2 — `leap-year?`
+### Example 2: `leap-year?`
 
 **Problem:** Given a year, answer: is it a leap year? The full rule is
 three-tiered: divisible by 4, **except** centuries (divisible by 100),
@@ -291,8 +291,8 @@ three-tiered: divisible by 4, **except** centuries (divisible by 100),
            (= 0 (remainder y 400)))))
 ```
 
-**How to read it:** "divisible by 4" is the outer `and`. Then the exception —
-"not a century, OR (a century that is divisible by 400)" — is the inner `or`.
+**How to read it:** "divisible by 4" is the outer `and`. Then the exception,
+"not a century, OR (a century that is divisible by 400)", is the inner `or`.
 Translation: *y is leap iff it's divisible by 4 AND (it's not a century OR
 it's a /400 century).* The `remainder` trick `(= 0 (remainder y 4))` is the
 standard "is divisible by" idiom, worth memorizing.
@@ -300,7 +300,7 @@ standard "is divisible by" idiom, worth memorizing.
 **Output:** `(leap-year? 2024)` → `#true`, `(leap-year? 1900)` → `#false`,
 `(leap-year? 2000)` → `#true`.
 
-### Example 3 — `right-triangle?`
+### Example 3: `right-triangle?`
 
 **Problem:** Given three side lengths `a b c` with `c` the longest, answer:
 does `a² + b² = c²` hold (the Pythagorean theorem)?
@@ -322,7 +322,7 @@ computes the sum of squares; the right side squares the hypotenuse; the `=`
 asks whether they match. This "compute both sides, then compare" pattern is
 how most Boolean functions on numbers are built.
 
-### Example 4 — `all-same-sign?`
+### Example 4: `all-same-sign?`
 
 **Problem:** Given three numbers, answer: are they all positive or all
 negative?
@@ -341,13 +341,13 @@ negative?
 
 **How to read it:** "all positive" is one `and`; "all negative" is another
 `and`; the `or` says *either* case is acceptable. This is a clean example of
-`or` of `and`s — a pattern you'll see constantly (it's how "X is one of these
-several bundled conditions" gets written).
+`or` of `and`s, a pattern you'll see constantly; it's how "X is one of these
+several bundled conditions" gets written.
 
 **Output:** `(all-same-sign? -1 -2 -3)` → `#true`, `(all-same-sign? 1 -2 3)`
 → `#false`.
 
-### Example 5 — `is-close?`
+### Example 5: `is-close?`
 
 **Problem:** Given two numbers and a tolerance, answer: are they within the
 tolerance of each other?
@@ -364,14 +364,14 @@ tolerance of each other?
 **Output:** `(is-close? 3.14 3.14159 0.01)` → `#true` (they differ by about
 0.0016, which is under 0.01), `(is-close? 3.14 3.14159 0.0001)` → `#false`.
 
-This function is a *generalization* of `=` for floating-point work — and it's
+This function is a *generalization* of `=` for floating-point work, and it's
 exactly the comparison `check-within` uses internally. Every time you write
 `(check-within f x 0.001)`, you're asking this question.
 
-### Example 6 — `xor` (exclusive or)
+### Example 6: `xor` (exclusive or)
 
 **Problem:** Given two Booleans, answer: is **exactly one** of them `#true`?
-(BSL has no built-in `xor` — build it from `and`, `or`, `not`.)
+(BSL has no built-in `xor`; build it from `and`, `or`, `not`.)
 
 ```racket
 ;; xor : Boolean Boolean -> Boolean
@@ -379,14 +379,14 @@ exactly the comparison `check-within` uses internally. Every time you write
 ;; Examples:    (xor #true #false) => #true
 ;;              (xor #true #true) => #false
 ;;              (xor #false #false) => #false
-;; (BSL has no built-in xor — build it from and/or/not)
+;; (BSL has no built-in xor; build it from and/or/not)
 (define (xor p q)
   (or (and p (not q))
       (and (not p) q)))
 ```
 
 **How to read it:** "p is true and q is not" OR "q is true and p is not".
-Exactly one true. Note how the two `and`s each *exclude* the other input —
+Exactly one true. Note how the two `and`s each *exclude* the other input;
 that's what makes it exclusive.
 
 **Trace:**
@@ -421,20 +421,20 @@ in Section 3. Two minutes of this now saves an hour of debugging later.
 
 1. **`(= "cat" "cat")` is an error, not `#false`.** `=` is numbers-only.
    For strings use `equal?` (or `string=?` from lesson 05).
-2. **`#t` and `#true` are the same value** — don't treat them as different
+2. **`#t` and `#true` are the same value**; don't treat them as different
    "kinds" of true. Pick one spelling and stick to it.
 3. **`(and ...)` vs `(or ...)` direction.** `and` needs *all*; `or` needs
    *any*. One flipped letter (writing `or` where you meant `and`) is a
-   classic silent bug — check your logic words, not just your parens.
+   classic silent bug; check your logic words, not just your parens.
 4. **Inclusive vs exclusive bounds.** `(in-range? 10 10 20)` is `#true`
    because `<=` is inclusive. If a spec says "strictly between", you need
-   `<` — read specs for "between" vs "strictly between".
-5. **`even?`/`odd?` on inexact numbers** — `(even? 4.0)` is `#true`, but
+   `<`; read specs for "between" vs "strictly between".
+5. **`even?`/`odd?` on inexact numbers:** `(even? 4.0)` is `#true`, but
    `(even? 4.5)` errors. Evenness is an integer concept.
 6. **Zero is neither positive nor negative.** `(positive? 0)` and
    `(negative? 0)` are both `#false`. If a spec must include zero, handle it
    explicitly (you'll see this bite in the `sign` function next lesson).
-7. **`(not (= 0 (remainder y 100)))` reads awkwardly — that's normal.** The
+7. **`(not (= 0 (remainder y 100)))` reads awkwardly: that's normal.** The
    "is not divisible by" idiom always looks like that. Write it once, then
    reuse.
 
@@ -442,23 +442,23 @@ in Section 3. Two minutes of this now saves an hour of debugging later.
 
 ## Why this matters
 
-Every decision a program makes — routing a packet, approving a loan,
-validating a form, moving a game piece — is ultimately a Boolean computation
+Every decision a program makes (routing a packet, approving a loan,
+validating a form, moving a game piece) is ultimately a Boolean computation
 composed from comparisons and `and`/`or`/`not`. The predicates and combinators
 in this lesson are the raw material of *all* control flow: next lesson's
 `if`/`cond` literally *are* "do this when the Boolean is `#true`, that when
 it's `#false`". And the `leap-year?` rule is your first taste of turning a
 messy real-world spec ("except centuries, unless...") into precise, testable
-logic — which is what a programmer does all day.
+logic, which is what a programmer does all day.
 
 ## Fun hook
 
 The `xor` you just built from scratch is the same logic gate that lives
-inside your CPU by the billion — every adder circuit in every processor is
-built from `and`/`or`/`not` gates combined exactly the way you combined them.
-You didn't just write a toy function; you reimplemented a piece of a
-microprocessor. Also: the leap-year rule exists because the Earth's orbit is
-365.2422 days — the Gregorian calendar's three-tier correction accumulates
+inside your CPU by the billion. Every adder circuit in every processor is
+built from `and`/`or`/`not` gates combined exactly the way you combined them,
+so you reimplemented a piece of a microprocessor. Also: the leap-year rule
+exists because the Earth's orbit is
+365.2422 days; the Gregorian calendar's three-tier correction accumulates
 to a drift of about one day per 3,300 years. Your `(leap-year? 2100)` will
 return `#false`, and it will be *right*.
 

@@ -1,14 +1,14 @@
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname hof03) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; =========================================================
-;; 03-generic-functions.rkt — generic functions & abstract trees
+;; 03-generic-functions.rkt: generic functions & abstract trees
 ;; Pair with 03-generic-functions.md.  Run:  racket 03-generic-functions.rkt
 ;; Every top-level expression prints its value when the file
 ;; runs; those printed values are the CLI proof.
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1 — the list template, recalled
+;; Section 1: the list template, recalled
 ;; ---------------------------------------------------------
 ;; Every List-of-X function starts from the same structural template:
 ;;
@@ -22,7 +22,7 @@
 ;; the changing part as a function parameter.
 
 ;; ---------------------------------------------------------
-;; Section 2 — my-map, from the template
+;; Section 2: my-map, from the template
 ;; ---------------------------------------------------------
 
 ;; my-map : (X -> Y) List-of-X -> List-of-Y
@@ -47,7 +47,7 @@
 ;; = (list 1 4 9)
 
 ;; ---------------------------------------------------------
-;; Section 3 — my-filter, from the template
+;; Section 3: my-filter, from the template
 ;; ---------------------------------------------------------
 
 ;; my-filter : (X -> Boolean) List-of-X -> List-of-X
@@ -72,7 +72,7 @@
 ;; = (list 2)
 
 ;; ---------------------------------------------------------
-;; Section 4 — my-foldr, from the template
+;; Section 4: my-foldr, from the template
 ;; ---------------------------------------------------------
 
 ;; my-foldr : (X Y -> Y) Y List-of-X -> Y
@@ -100,7 +100,7 @@
 ;; = 6
 
 ;; ---------------------------------------------------------
-;; Section 5 — our versions agree with the built-ins
+;; Section 5: our versions agree with the built-ins
 ;; ---------------------------------------------------------
 (define lst1 (list 3 1 4 1 5 9 2 6))
 
@@ -112,7 +112,7 @@
                       (filter (lambda (n) (> n 4)) lst1)) #true)
 
 ;; ---------------------------------------------------------
-;; Section 6 — parametric data definitions (type variables)
+;; Section 6: parametric data definitions (type variables)
 ;; ---------------------------------------------------------
 ;; A List-of-X is one of:
 ;;   - empty
@@ -127,7 +127,7 @@
 ;;
 ;; The signature (X -> Y) in my-map says: "any function that maps one
 ;; type X to one type Y".  The SAME my-map works for every instantiation
-;; — that is what makes it a GENERIC function.
+;; That is what makes it a GENERIC function.
 (define-struct point (x y))
 (define pts2 (list (make-point 3 4) (make-point -1 7)))
 
@@ -137,7 +137,7 @@
 ;;                                    inexact numbers with a #i prefix)
 
 ;; ---------------------------------------------------------
-;; Section 7 — the same move on trees: abstract-tree
+;; Section 7: the same move on trees: abstract-tree
 ;; ---------------------------------------------------------
 ;; A BT-of-X (binary tree of X's) is one of:
 ;;   - empty
@@ -198,7 +198,7 @@
 (check-expect (tree-all-positive? t1) #true)
 
 ;; ---------------------------------------------------------
-;; Section 8 — abstract-tree also BUILDS trees: tree-map
+;; Section 8: abstract-tree also BUILDS trees: tree-map
 ;; ---------------------------------------------------------
 ;; The combine case is not limited to numbers: let it rebuild a node
 ;; around a transformed value, and abstract-tree becomes tree-map.
@@ -232,12 +232,12 @@
 (check-expect (tree-sum-v2 (tree-map sqr t2)) 283)
 
 ;; ---------------------------------------------------------
-;; Section 9 — gotchas in the wild
+;; Section 9: gotchas in the wild
 ;; ---------------------------------------------------------
 ;; (1) a type variable must be CONSISTENT within one signature:
 ;;     in my-map, the X of "List-of-X" and the X of "(X -> Y)" are
 ;;     the SAME type.  Feed my-map a (Number -> String) function and
-;;     it works on List-of-Number and produces List-of-String —
+;;     it works on List-of-Number and produces List-of-String,
 ;;     never a mix.
 ;;
 ;; (2) in my-foldr, the base's type, the combiner's SECOND argument
@@ -248,14 +248,14 @@
 ;;     be defined at base too.  Number base + a combine that adds
 ;;     lists?  Type clash at runtime.
 ;;
-;; (4) the recursion never disappears — my-map, my-filter, my-foldr
+;; (4) the recursion never disappears: my-map, my-filter, my-foldr
 ;;     and abstract-tree still recurse internally.  The abstraction
 ;;     means YOU stop writing that recursion, not that recursion is
 ;;     gone.  The template is still the source of truth for when to
 ;;     use which HOF.
 
 ;; ---------------------------------------------------------
-;; Section 10 — CLI proof: these values print when the file runs
+;; Section 10: CLI proof: these values print when the file runs
 ;; ---------------------------------------------------------
 (my-map sqr (list 1 2 3))                  ; expect (list 1 4 9)
 (my-map (lambda (x) (* 2 x)) (list 1 2 3)) ; expect (list 2 4 6)

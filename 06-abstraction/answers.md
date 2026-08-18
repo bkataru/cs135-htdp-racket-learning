@@ -1,10 +1,10 @@
-# 06-Abstraction — Answers
+# 06-Abstraction: Answers
 
 Full solutions for every problem in `assignments.md`, with explanations
 and traces for the hard ones. Every code block here is copied verbatim
 from the verified `solutions.rkt` (run `racket solutions.rkt` to see the
-printed proofs). The whole file runs under **ISL+** —
-`htdp-intermediate-lambda-reader.ss` — because the problems need both
+printed proofs). The whole file runs under **ISL+**
+(`htdp-intermediate-lambda-reader.ss`) because the problems need both
 `local` and `lambda`.
 
 ---
@@ -116,7 +116,7 @@ Total via `foldr`, count via `length`, both named, then divide:
 
 ### 5. Cube it, both ways
 
-Part (a): build and call the lambda in one breath — the function value
+Part (a): build and call the lambda in one breath; the function value
 never gets a name:
 
 ```racket
@@ -124,15 +124,15 @@ never gets a name:
 ;; ((lambda (x) (* x x x)) 3)
 ```
 
-Part (b): `define` stores the lambda under a name — exactly the
+Part (b): `define` stores the lambda under a name, exactly the
 equivalence `(define cube (lambda (x) ...))` ≡ `(define (cube x) ...)`:
 
 ```racket
 (define cube (lambda (x) (* x x x)))
 ```
 
-Outputs: `27` and `125`. The key insight: in part (b) `cube` *is* the
-lambda — calling `cube` is calling the anonymous function by its stored
+Outputs: `27` and `125`. The insight: in part (b) `cube` *is* the
+lambda; calling `cube` is calling the anonymous function by its stored
 name.
 
 ### 6. `square-evens : List-of-Number -> List-of-Number`
@@ -143,7 +143,7 @@ recursion, no intermediate names needed:
 ```racket
 ;; ------------------------------------------------------------
 ;; 6. square-evens : List-of-Number -> List-of-Number
-;;    filter evens, then map sqr — both with lambdas.
+;;    filter evens, then map sqr, both with lambdas.
 ;; ------------------------------------------------------------
 (define (square-evens lst)
   (map (lambda (x) (sqr x)) (filter even? lst)))
@@ -229,7 +229,7 @@ Struct plus `local`, exactly like `distance` in `01-local.md`:
 ⇒ 5
 ```
 
-Both test cases give `5` — the second is the 3-4-5 triangle again,
+Both test cases give `5`; the second is the 3-4-5 triangle again,
 shifted to start at `(1 2)`.
 
 ### 10. `describe-triangle : Number Number Number -> String`
@@ -286,7 +286,7 @@ function, `local` keeps it private, `map` applies it:
 ⇒ (list 6 7 8)
 ```
 
-`(offset-list 0 (list 1 2 3))` → `(list 1 2 3)` — adding zero is the
+`(offset-list 0 (list 1 2 3))` → `(list 1 2 3)`: adding zero is the
 identity.
 
 ### 12. `average-of-extremes : List-of-Number -> Number`
@@ -308,7 +308,7 @@ identity.
 `(average-of-extremes (list 4 9 1 7))`: min is 1, max is 9, average
 `(1+9)/2` → `5`. `(average-of-extremes (list 42))`: min = max = 42, so
 `42`. **Why seed with `(first lst)`?** The list is nonempty, so its
-first element is a valid starting candidate — no arbitrary "big number"
+first element is a valid starting candidate; no arbitrary "big number"
 hacks needed.
 
 ### 13. `make-power : Number -> (Number -> Number)`
@@ -340,7 +340,7 @@ captured at factory time, exactly like the adder's offset.
 
 `(quarter-off 80)` → `80 - 20` → `60`; `((make-discounter 0.5) 40)` →
 `40 - 20` → `20`. Because Racket's decimals are exact rationals,
-`(* 80 0.25)` is exactly `20` — no floating-point surprises.
+`(* 80 0.25)` is exactly `20`, no floating-point surprises.
 
 ### 15. `curried-subtract : Number -> (Number -> Number)`
 
@@ -367,10 +367,10 @@ Currying-flavored: `x` comes first (frozen), `y` comes later (live):
 
 `(minus3 3)` → `7`. **Watch the argument order:** `minus3` subtracts
 its argument from 10, so `(minus3 3)` is `(- 10 3)`, not `(- 3 10)`.
-Mixing up `(- x y)` vs `(- y x)` is the classic sign-order trap — read
+Mixing up `(- x y)` vs `(- y x)` is the classic sign-order trap; read
 the contract before you assume.
 
-### 16. `apply-twice : (X -> X) -> (X -> X)` — challenge
+### 16. `apply-twice : (X -> X) -> (X -> X)` (challenge)
 
 The factory takes a function and returns a function that composes it
 with itself:
@@ -387,7 +387,7 @@ with itself:
 (define add-two (apply-twice (lambda (x) (+ x 1))))
 ```
 
-**Trace** of `(quadruple 5)` — note that `f` is applied twice, *inside
+**Trace** of `(quadruple 5)`: note that `f` is applied twice, *inside
 out*:
 
 ```
@@ -405,10 +405,10 @@ composition of `f` with itself. Since ISL+ already ships a built-in
 hand-rolled version gets the `my-` prefix:
 
 ```racket
-;; Stretch: my-compose — (my-compose f g) does f first, then g.
+;; Stretch: my-compose does f first, then g (my-compose f g).
 ;; Notice apply-twice f is exactly (my-compose f f).
-;; (Fun fact: ISL+ ships a built-in `compose` — try (compose sqr add1)
-;; in the interactions window — so our version gets the my- prefix.)
+;; (Fun fact: ISL+ ships a built-in `compose`; try (compose sqr add1)
+;; in the interactions window, so our version gets the my- prefix.)
 (define (my-compose f g)
   (lambda (x) (g (f x))))
 ```
@@ -422,6 +422,6 @@ hand-rolled version gets the `my-` prefix:
 ## Closing note
 
 Every solution above ends with top-level expressions in `solutions.rkt`
-that print the expected values — that's the CLI proof. When you write
+that print the expected values; that's the CLI proof. When you write
 your own solutions, adopt the same habit: `check-expect` for DrRacket,
 top-level prints for `racket file.rkt`.

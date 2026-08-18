@@ -1,4 +1,4 @@
-# 06-Abstraction, Part 3 — functions that produce functions
+# 06-Abstraction, Part 3: functions that produce functions
 
 > **Language level: ISL+** (`htdp-intermediate-lambda-reader.ss`)
 >
@@ -6,7 +6,7 @@
 > produces a function has to *construct* the new function, and
 > constructing an unnamed function is exactly what `lambda` is for.
 > (Other books call the result of this pattern a *closure*; CS135
-> doesn't use that word — we say the returned function **remembers its
+> doesn't use that word; we say the returned function **remembers its
 > environment**. Same idea, friendlier vocabulary. Explained in §3.)
 >
 > The verified executable companion is `03-closures.rkt`.
@@ -15,13 +15,13 @@
 
 By the end of this file you can:
 
-1. Write a function that returns a lambda — a *factory* for functions.
+1. Write a function that returns a lambda, a *factory* for functions.
 2. Explain what "the returned function remembers its environment" means,
    and trace it step by step.
 3. Recognize the factory pattern in the wild: `make-adder`,
    `make-multiplier`, `make-power`, `make-validator`, `make-discounter`.
 4. Use factories to produce predicates, then hand those to `map` /
-   `filter` — the factory + HOF combo.
+   `filter`, the factory + HOF combo.
 5. Understand the *currying-flavored* style: a multi-argument function
    written as nested single-argument functions.
 
@@ -41,7 +41,7 @@ version:
 ```
 
 Read the body out loud: *"return a function that, given `x`, adds `n`
-to it."* The `n` is not a parameter of the returned function — it is a
+to it."* The `n` is not a parameter of the returned function; it is a
 parameter of `make-adder`, captured at factory time.
 
 ```racket
@@ -60,12 +60,12 @@ factory, different products.
 
 ---
 
-## 2. Worked example — trace the factory
+## 2. Worked example: trace the factory
 
 **Problem.** Evaluate `(add5 10)` where `add5` came from
 `(define add5 (make-adder 5))`.
 
-**Step 1 — the factory call.** `(make-adder 5)` substitutes `5` for `n`
+**Step 1: the factory call.** `(make-adder 5)` substitutes `5` for `n`
 in the body:
 
 ```
@@ -81,7 +81,7 @@ add5  =  (lambda (x) (+ x 5))
 add100 = (lambda (x) (+ x 100))
 ```
 
-**Step 2 — the call.** Now calling `add5` is just calling a lambda:
+**Step 2: the call.** Now calling `add5` is just calling a lambda:
 
 ```
 (add5 10)
@@ -92,9 +92,9 @@ add100 = (lambda (x) (+ x 100))
 
 **Output:** `15`.
 
-Notice the crucial asymmetry: `5` (the *captured* value) was fixed when
+Notice the asymmetry: `5` (the *captured* value) was fixed when
 the factory ran; `10` (the *argument*) is supplied at call time. The
-returned lambda kept the `5` around — it **remembers** `n` even though
+returned lambda kept the `5` around; it **remembers** `n` even though
 `make-adder` finished long ago.
 
 Each call to the factory makes a fresh function with its own `n`:
@@ -108,22 +108,22 @@ Each call to the factory makes a fresh function with its own `n`:
 ;; behave differently, because each one captured a different n.
 ```
 
-`add5` and `add100` are different values that behave differently —
+`add5` and `add100` are different values that behave differently,
 because each captured a different `n`. If you build two adders with the
 same `n`, they behave identically but are still two separate function
 values.
 
 ---
 
-## 3. "Remembers its environment" — the concept, in CS135 words
+## 3. "Remembers its environment": the concept, in CS135 words
 
 When `make-adder` returns `(lambda (x) (+ x n))`, the lambda doesn't just
-carry its parameter list and body — it also carries a snapshot of the
+carry its parameter list and body; it also carries a snapshot of the
 environment it was created in: *"at creation time, `n` had value 5."*
 Call it a **function that remembers its environment**.
 
 (Footnote for your wider reading: PL textbooks call this package of code
-+ remembered environment a **closure**, from *closed expression* — an
++ remembered environment a **closure**, from *closed expression*: an
 expression with no free variables left, because the environment fills
 them in. CS135 deliberately doesn't use the word; if you meet it in other
 books, this is what it means.)
@@ -139,14 +139,14 @@ Three mental rules that make every factory example predictable:
 
 ---
 
-## 4. Worked example — `make-multiplier`
+## 4. Worked example: `make-multiplier`
 
 **Problem.** Write `make-multiplier : Number -> (Number -> Number)` so
 that `(make-multiplier 3)` returns a function that triples its input.
 
 **Design steps.** (1) Return a lambda. (2) The lambda multiplies its
 argument by the captured `factor`. Signature first:
-`make-multiplier : Number -> (Number -> Number)` — read that as *"a
+`make-multiplier : Number -> (Number -> Number)`, read that as *"a
 function from Number to (a function from Number to Number)"*.
 
 ```racket
@@ -169,13 +169,13 @@ function from Number to (a function from Number to Number)"*.
 ```
 
 **Outputs:** `(double 21)` → `42`, `(double 5)` → `10`,
-`(triple 10)` → `30`. The shape is identical to `make-adder` — only the
+`(triple 10)` → `30`. The shape is identical to `make-adder`; only the
 operation changed. That's the pattern: *a factory captures data, returns
 a function that uses it.*
 
 ---
 
-## 5. Worked example — `make-power`
+## 5. Worked example: `make-power`
 
 **Problem.** Write `make-power : Number -> (Number -> Number)` where
 `(make-power 2)` returns a function that squares, `(make-power 3)` cubes,
@@ -204,14 +204,14 @@ and so on. (Hint: `expt`.)
 `(cube 2)` → `8`, `(cube 3)` → `27`.
 
 Now you can generate an entire family of power functions from one
-factory — no need to hand-write `square`, `cube`, `fourth`, `fifth`, ...
+factory, no need to hand-write `square`, `cube`, `fourth`, `fifth`, ...
 
 ---
 
 ## 6. Factories for predicates: `make-validator`
 
 Factories need not return arithmetic functions. They can return
-**predicates** — functions that answer yes/no. A validator is a
+**predicates**, functions that answer yes/no. A validator is a
 predicate with built-in bounds:
 
 ```racket
@@ -240,20 +240,20 @@ predicate with built-in bounds:
 `(valid-percentage? -1)` → `#false`; `(in-teens? 15)` → `#true`,
 `(in-teens? 21)` → `#false`.
 
-Two captured values (`min-val` and `max-val`) — a factory can freeze any
+Two captured values (`min-val` and `max-val`): a factory can freeze any
 number of parameters this way.
 
 ---
 
-## 7. Worked example — `make-discounter`
+## 7. Worked example: `make-discounter`
 
-**Problem.** Write `make-discounter : Number -> (Number -> Number)` —
+**Problem.** Write `make-discounter : Number -> (Number -> Number)`:
 `(make-discounter 0.2)` returns a function that reduces a price by 20%.
 This is the business-logic flavor of the pattern: one factory, many
 policies, zero duplicated code.
 
 ```racket
-;; One factory, many discount policies — no duplicated code:
+;; One factory, many discount policies, no duplicated code:
 
 (define (make-discounter pct)
   (lambda (price) (- price (* price pct))))
@@ -275,7 +275,7 @@ policies, zero duplicated code.
 **Outputs:** `(twenty-off 50)` → `40`, `(twenty-off 100)` → `80`,
 `(half-off 80)` → `40`, `(half-off 40)` → `20`.
 
-If the store later adds a 15% sale, you don't write a new function — you
+If the store later adds a 15% sale, you don't write a new function; you
 call the factory: `(define fifteen-off (make-discounter 0.15))`. The
 policy lives in the data, not in five near-identical function bodies.
 
@@ -298,7 +298,7 @@ takes `y`.
 (define add3 (curried-add 3))
 ```
 
-**Trace** of `((curried-add 3) 4)` — read it *"call `curried-add` on 3,
+**Trace** of `((curried-add 3) 4)`: read it *"call `curried-add` on 3,
 then call the result on 4"*:
 
 ```
@@ -312,17 +312,17 @@ then call the result on 4"*:
 `(add3 1)` → `4`.
 
 The curried version's superpower: you can **partially apply** it. `add3`
-is `curried-add` with the first argument already filled in — a reusable
+is `curried-add` with the first argument already filled in, a reusable
 specialized function. That's why `add3` works so well with `map`:
 
 ```racket
 (map add3 (list 1 2 3))
 ```
 
-**Output:** `(list 4 5 6)` — the partially-applied function rides along
+**Output:** `(list 4 5 6)`, the partially-applied function rides along
 the list.
 
-The nesting can go deeper — a factory that returns a factory:
+The nesting can go deeper: a factory that returns a factory:
 
 ```racket
 ;; Nesting goes deeper: a factory that returns a factory:
@@ -354,7 +354,7 @@ A factory produces a function; `map` and `filter` consume functions.
 Together they're unstoppable:
 
 ```racket
-;; This is the real payoff — make-greater-than is a tiny predicate
+;; This is the real payoff: make-greater-than is a tiny predicate
 ;; factory, and filter consumes the result:
 
 (define (make-greater-than n)
@@ -374,7 +374,7 @@ Together they're unstoppable:
 ```
 
 **Output:** `(list 5 8)`. Compare with hand-writing
-`(lambda (x) (> x 3))` inline every time — the factory version reads
+`(lambda (x) (> x 3))` inline every time; the factory version reads
 "*filter by greater-than-3*", and the threshold is data, not syntax.
 
 Same idea with `map`:
@@ -389,7 +389,7 @@ Same idea with `map`:
 
 ## 10. Two more from the exercise bank
 
-`make-counter-from : Number -> (Number -> Number)` — a counter factory:
+`make-counter-from : Number -> (Number -> Number)`, a counter factory:
 
 ```racket
 (define (make-counter-from start)
@@ -398,7 +398,7 @@ Same idea with `map`:
 
 `((make-counter-from 10) 3)` → `13`, `((make-counter-from 0) 5)` → `5`.
 
-And `make-range-checker` — `make-validator` rebuilt from scratch, to
+And `make-range-checker`, `make-validator` rebuilt from scratch, to
 prove you can produce the same idea independently:
 
 ```racket
@@ -419,24 +419,24 @@ recipe: *capture the bounds, return the test.*
 1. **A factory call is not the final call.** `(make-adder 5)` is a
    function value, not a number. Applying it needs a second pair of
    parentheses: `((make-adder 5) 10)`. Printing `(make-adder 5)` alone
-   shows `#<procedure>` — the interpreter telling you it's a function.
+   shows `#<procedure>`, the interpreter telling you it's a function.
 2. **Captured values are frozen at creation.** If you *could* change a
    global `n` later (in languages that allow mutation), the lambda still
    sees its creation-time `n`. In ISL nothing mutates, so this is
-   automatic — but keep the mental model: capture happens at factory
+   automatic, but keep the mental model: capture happens at factory
    time.
 3. **The factory's parameters are not the lambda's parameters.** In
    `make-adder`, `n` belongs to the factory; `x` belongs to the returned
    lambda. Mixing them up produces wrong arity or wrong behavior.
 4. **Each call, fresh function.** `(eq? (make-adder 1) (make-adder 1))`
-   is not guaranteed — don't compare functions for identity; compare
+   is not guaranteed; don't compare functions for identity; compare
    what they do.
 5. **One-level-at-a-time discipline.** Currying is readable only up to a
    point. Two levels is a great teaching example; ten levels is
    punishment. If a factory chain gets deep, a plain multi-parameter
    function is the better design.
 6. **`lambda` is still required.** This whole file runs only under
-   ISL+ — the reader header is `htdp-intermediate-lambda-reader.ss`.
+   ISL+; the reader header is `htdp-intermediate-lambda-reader.ss`.
 
 ## Why this matters
 
@@ -455,15 +455,15 @@ higher-order function abstractions.
 A function factory is like a vending machine with a dial: set the dial to
 5 and out pops a machine that adds 5 to whatever you feed it; set it to
 100 and out pops a different machine. The dial setting is frozen into the
-machine it dispenses — you can't reach back in and change it, and each
+machine it dispenses; you can't reach back in and change it, and each
 machine lives its own life. CS135's version of the old riddle: *how many
 function factories does it take to add five?* One to make the adder, and
-the adder itself — two, if you count the joke.
+the adder itself: two, if you count the joke.
 
 ## Practice pointers
 
 Run `racket 06-abstraction/03-closures.rkt` and match the printed
 values. Hand-trace `(add5 10)`, `(twenty-off 50)`, and
 `(((add-three-of 1) 2) 3)` before looking at the file's comments. Then
-do In-class problems 7–8 and the Homework set in `assignments.md` —
+do In-class problems 7 to 8 and the Homework set in `assignments.md`;
 several of them are factories built from this exact pattern.

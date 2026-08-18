@@ -1,7 +1,7 @@
 #reader(lib "htdp-beginner-reader.ss" "lang")((modname solutions) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 
 ;; ============================================================
-;; Unit 02, Structured Data -- Solutions to all assignments
+;; Unit 02, Structured Data (Solutions to all assignments)
 ;; ============================================================
 ;; Run:  racket solutions.rkt
 ;; Each problem: data definition, solution, then top-level
@@ -101,16 +101,16 @@
 (check-expect (reading->fahrenheit-string (make-temperature-reading 0 "Regina")) "32 F at Regina")
 
 ;; ------------------------------------------------------------
-;; Problem 5 (in-class): mixed data -- Shape area, three cases
+;; Problem 5 (in-class): mixed data, Shape area, three cases
 ;; ------------------------------------------------------------
 
 (define-struct circle (radius))
 (define-struct rect (width height))
 (define-struct triangle (base height))
 ;; A Shape is one of:
-;; - (make-circle Number)          -- radius
-;; - (make-rect Number Number)     -- width, height
-;; - (make-triangle Number Number) -- base, height
+;; - (make-circle Number):         radius
+;; - (make-rect Number Number):    width, height
+;; - (make-triangle Number Number): base, height
 ;;
 ;; skeleton (derived from the data definition):
 ;;   (define (area s)
@@ -169,7 +169,7 @@
 (check-expect (card-name (make-playing-card 7 'clubs)) "7 of clubs")
 
 ;; ------------------------------------------------------------
-;; Problem 7 (homework): nested structs -- address inside person
+;; Problem 7 (homework): nested structs, address inside person
 ;; ------------------------------------------------------------
 
 (define-struct address (street city))
@@ -234,13 +234,13 @@
 (check-expect (time-between (make-time 9 0) (make-time 11 15)) (make-time 2 15))
 
 ;; ------------------------------------------------------------
-;; Problem 9 (homework): mixed data -- Grade
+;; Problem 9 (homework): mixed data, Grade
 ;; ------------------------------------------------------------
 
 (define-struct excused ())
 ;; A Grade is one of:
-;; - Number          -- a score out of 100
-;; - (make-excused)  -- the student was excused
+;; - Number:         a score out of 100
+;; - (make-excused): the student was excused
 
 ;; grade->points : Grade -> Number
 ;; The numeric value of a grade (excused counts as 100).
@@ -269,7 +269,7 @@
 (check-expect (grade-status (make-excused)) "excused")
 
 ;; ------------------------------------------------------------
-;; Problem 10 (homework): mixed data -- TrafficSignal
+;; Problem 10 (homework): mixed data, TrafficSignal
 ;; ------------------------------------------------------------
 
 ;; A TrafficSignal is one of:
@@ -304,15 +304,15 @@
 (check-expect (describe-signal 'green) "go")
 
 ;; ------------------------------------------------------------
-;; Problem 11 (homework): mixed data -- Tender
+;; Problem 11 (homework): mixed data, Tender
 ;; ------------------------------------------------------------
 
 (define-struct card (issuer))
 (define-struct check (amount))
 ;; A Tender is one of:
 ;; - 'cash
-;; - (make-card String)    -- credit card; field is the issuer
-;; - (make-check Number)   -- bank check; field is the amount
+;; - (make-card String):   credit card; field is the issuer
+;; - (make-check Number):  bank check; field is the amount
 ;;
 ;; The cash case must be asked with (symbol? t): symbol=? would
 ;; error on a card or check value (it demands two symbols).
@@ -339,9 +339,9 @@
 (define-struct truck (make year plate axles))
 (define-struct bike (make))
 ;; A Vehicle is one of:
-;; - (make-sedan String Natural String)           -- make, year, plate
-;; - (make-truck String Natural String Natural)   -- make, year, plate, axles
-;; - (make-bike String)                           -- make
+;; - (make-sedan String Natural String):          make, year, plate
+;; - (make-truck String Natural String Natural):  make, year, plate, axles
+;; - (make-bike String):                          make
 ;;
 ;; skeleton (derived from the data definition):
 ;;   (define (toll-fee v)

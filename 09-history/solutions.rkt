@@ -2,22 +2,22 @@
 
 ;; ============================================================
 ;; 09-history/solutions.rkt
-;; Unit 09 (History of Computer Science) — verified demo + the
+;; Unit 09 (History of Computer Science): verified demo + the
 ;; code portions of the assignment answers.
 ;; Language: ISL+ (intermediate student with lambda)
 ;;
 ;; Two small "history machines" built entirely from the tools
 ;; Aaron already owns from Units 01-08 (structs, cond, lambda,
 ;; and structural recursion):
-;;   Part 1: Church numerals        -- the lambda calculus, live
-;;   Part 2: a 2-state busy beaver  -- a Turing machine, live
+;;   Part 1: Church numerals and the lambda calculus, live
+;;   Part 2: a 2-state busy beaver, a Turing machine, live
 ;;
 ;; CLI proof: the printed values at the end ARE the expected
 ;; outputs. The check-expects are kept for DrRacket only.
 ;; ============================================================
 
 ;; ------------------------------------------------------------
-;; PART 1 — Church numerals: numbers as functions
+;; PART 1: Church numerals, numbers as functions
 ;; ------------------------------------------------------------
 ;; In Alonzo Church's lambda calculus (1936) there are no
 ;; numbers, no booleans, no structs, no lists. The ONLY things
@@ -77,7 +77,7 @@
 (church-to-nat (church-mult church-two church-three))  ; expect 6
 (church-to-nat (church-mult church-zero church-four))  ; expect 0
 
-;; exponentiation: m^n = (n m). That's it -- numbers ARE
+;; exponentiation: m^n = (n m). That's it: numbers ARE
 ;; functions, so "raising to a power" is literally "applying
 ;; m to itself n times". No special machinery needed.
 (define (church-pow m n)
@@ -94,7 +94,7 @@
 (check-expect (church-to-nat (church-pow church-two church-three)) 8)
 
 ;; ------------------------------------------------------------
-;; PART 2 — A tiny Turing machine (the 2-state busy beaver)
+;; PART 2: A tiny Turing machine (the 2-state busy beaver)
 ;; ------------------------------------------------------------
 ;; A Turing machine (Alan Turing, 1936) has:
 ;;    - a tape of cells, each holding a symbol
@@ -105,7 +105,7 @@
 ;;
 ;; In CS135 terms: the transition table is a cond, and running
 ;; the machine is structural recursion. "Does it halt?" is the
-;; halting problem -- and the termination arguments you write in
+;; halting problem, and the termination arguments you write in
 ;; the design recipe are exactly how you answer it for a
 ;; specific program.
 
@@ -157,7 +157,7 @@
 ;; transition: Symbol Number -> Move
 ;; The transition table of the champion 2-state, 2-symbol busy
 ;; beaver (Tibor Rado, 1962). Started on a blank tape in state
-;; A it writes four 1s and halts -- the most work ANY 2-state
+;; A it writes four 1s and halts, the most work ANY 2-state
 ;; machine can do before halting. The blank cell is 0.
 (define (transition state cell)
   (cond
@@ -209,7 +209,7 @@ bb-trace  ; the full run: each step's state and tape picture
 (check-expect (count-ones (first (rest (first (reverse bb-trace))))) 4)
 
 ;; ------------------------------------------------------------
-;; PART 3 — Assignment solutions (H10, H11)
+;; PART 3: Assignment solutions (H10, H11)
 ;; ------------------------------------------------------------
 
 ;; H10 signatures (assignment spec, verbatim)
@@ -230,7 +230,7 @@ bb-trace  ; the full run: each step's state and tape picture
 
 ;; H10 stretch: 0^0 under Church's encoding. (church-zero church-zero)
 ;; is the identity function, so feeding it add1 and 0 gives (add1 0) = 1.
-;; Meanwhile 0^n (n > 0) is 0 and m^0 (m > 0) is 1 -- the combinatorial
+;; Meanwhile 0^n (n > 0) is 0 and m^0 (m > 0) is 1, the combinatorial
 ;; convention, for free.
 (church-to-nat (church-pow church-zero church-zero))  ; expect 1
 (church-to-nat (church-pow church-zero church-two))   ; expect 0
@@ -266,7 +266,7 @@ my-trace  ; (list (list 'P '()) (list 'Q (list 1)) (list 'R (list 1 1)) (list 'P
 (check-expect (count-ones (first (rest (first (reverse my-trace))))) 3)
 
 ;; ------------------------------------------------------------
-;; PART 4 — Course-connection demos quoted in the .md files
+;; PART 4: Course-connection demos quoted in the .md files
 ;; ------------------------------------------------------------
 
 ;; The 1890 census card as a struct (from 01-early-computing.md):
@@ -291,7 +291,7 @@ my-trace  ; (list (list 'P '()) (list 'Q (list 1)) (list 'R (list 1 1)) (list 'P
 
 ;; A mutual-recursion "state machine" (from answers.md H8): state-a
 ;; and state-b pass the tape back and forth, consuming one cell per
-;; step, until the tape is empty -- a Turing machine's state table
+;; step, until the tape is empty, a Turing machine's state table
 ;; written as two functions.
 (define (state-a tape)
   (cond

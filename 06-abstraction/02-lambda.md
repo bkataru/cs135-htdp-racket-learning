@@ -1,4 +1,4 @@
-# 06-Abstraction, Part 2 — `lambda`: functions without names
+# 06-Abstraction, Part 2: `lambda`, functions without names
 
 > **Language level: ISL+** (`htdp-intermediate-lambda-reader.ss`)
 >
@@ -15,7 +15,7 @@
 >
 > Why does a whole language level exist for one keyword? Because once
 > functions are *values* you can write inline, the door opens to
-> higher-order functions and to factories that return functions — the
+> higher-order functions and to factories that return functions, the
 > next two files. CS135 paces it this way on purpose: one new idea per
 > level.
 >
@@ -25,14 +25,14 @@
 
 By the end of this file you can:
 
-1. Write a lambda: `(lambda (params...) body)` — a function value with
+1. Write a lambda: `(lambda (params...) body)`, a function value with
    no name.
 2. Invoke a lambda immediately: `((lambda (x) (* x x)) 5)`.
 3. Convert between the two equivalent define forms:
    `(define (f x) ...)` and `(define f (lambda (x) ...))`.
 4. Use lambdas with multiple parameters, and as arguments to `map`,
    `filter`, and `foldr`.
-5. Decide **when** a lambda is the right tool — and when a named
+5. Decide **when** a lambda is the right tool, and when a named
    function is better.
 
 ---
@@ -45,14 +45,14 @@ A function made with `define` has two parts: a *name* and a *recipe*.
 ```racket
 ;;   (lambda (x) (* x x))      ; one parameter, body squares it
 ;;   (lambda (x y) (+ x y))    ; two parameters
-;; A lambda must have AT LEAST one parameter — (lambda () 42) is
+;; A lambda must have AT LEAST one parameter: (lambda () 42) is
 ;; rejected by ISL+ ("expected ... but found no variables").
 ```
 
-If you think you need a zero-argument function, reconsider the design —
+If you think you need a zero-argument function, reconsider the design:
 it usually means the computation should just be a value.
 
-A lambda IS a function — the same kind of value as one made with define.
+A lambda IS a function, the same kind of value as one made with define.
 It can be called, passed around, stored in a variable, or returned from
 another function. The only difference is the missing name, and that's
 precisely the point: **some functions are used exactly once, right where
@@ -90,7 +90,7 @@ Two parameters, same idea:
 Trace: substitute `3` for `x`, `4` for `y` → `(+ 3 4)` → `7`. **Output:**
 `7`.
 
-The body can be *any* expression — including a `cond`:
+The body can be *any* expression, including a `cond`:
 
 ```racket
 ((lambda (x) (cond [(> x 0) "positive"]
@@ -105,7 +105,7 @@ Trace: substitute `0` for `x`, then run the cond: `(> 0 0)` is false,
 Or a string test:
 
 ```racket
-;; The body can be ANY expression — a cond, a local, another call:
+;; The body can be ANY expression: a cond, a local, or another call.
 
 ((lambda (s) (even? (string-length s))) "abcd")
 ```
@@ -131,23 +131,18 @@ in the interactions window, give it a name:
 This is **exactly** equivalent to:
 
 ```racket
-(define (square x) (* x x))
+(define (cube x) (* x x x))                ; sugar form
+(define cube-lambda (lambda (x) (* x x x))) ; lambda form
+(check-expect (cube 3) 27)
+(check-expect (cube-lambda 3) 27)
+(cube 3)                 ; => 27, sugar form
+(cube-lambda 3)          ; => 27, lambda form
 ```
 
 The second form is sugar for the first. Read the first form literally:
-"evaluate `(lambda (x) (* x x))`, get a function value, and store it in
-`square`." That is what `define` always does — the shorthand
+"evaluate `(lambda (x) (* x x x))`, get a function value, and store it in
+`cube-lambda`." That is what `define` always does; the shorthand
 `(define (f x) ...)` just hides the mechanics.
-
-```racket
-;; These two forms are EXACTLY equivalent:
-;;   (define (square x) (* x x))
-;;   (define square (lambda (x) (* x x)))
-;; The second one says: "evaluate the lambda, get a function value,
-;; and store it in square." That is what define always does.
-
-(define square (lambda (x) (* x x)))
-```
 
 **Substitution trace** for `(square 6)`:
 
@@ -186,13 +181,13 @@ arguments you pass) must match:
 ((lambda (w h) (* w h)) 5 3)
 ```
 
-**Output:** `15` — a 5×3 rectangle's area.
+**Output:** `15`, a 5×3 rectangle's area.
 
 ```racket
 ((lambda (a b c) (* (+ a b) c)) 2 3 4)
 ```
 
-**Output:** `20` — `(+ 2 3)` times `4`.
+**Output:** `20`, which is `(+ 2 3)` times `4`.
 
 One structural rule: **a lambda body is ONE expression.** In BSL-family
 languages there are no multi-statement function bodies. If you want to do
@@ -207,14 +202,14 @@ several steps, wrap them in a `local` whose body is the final expression:
      area)) 2)
 ```
 
-**Output:** `12.56636` — $3.14159 \cdot 2^2$.
+**Output:** `12.56636`, which is $3.14159 \cdot 2^2$.
 
 ---
 
 ## 5. Where lambdas shine: arguments to `map`, `filter`, `foldr`
 
 This is the real use case. `map`, `filter`, and `foldr` each take a
-function as an argument — and that function is usually a one-off.
+function as an argument, and that function is usually a one-off.
 Writing a named top-level function for every one of them would bury your
 program in names. Write the lambda inline instead:
 
@@ -224,7 +219,7 @@ program in names. Write the lambda inline instead:
 (map (lambda (x) (* 2 x)) (list 1 2 3))
 ```
 
-**Substitution trace** — `map` walks the list, applying the lambda to
+**Substitution trace:** `map` walks the list, applying the lambda to
 each element:
 
 ```
@@ -261,7 +256,7 @@ More of the same pattern, all verified:
 
 **Output:** `(list "abcd" "abcde")`.
 
-`foldr` combines right-to-left, and the lambda takes *two* parameters —
+`foldr` combines right-to-left, and the lambda takes *two* parameters,
 the element and the running answer:
 
 ```racket
@@ -269,7 +264,7 @@ the element and the running answer:
 ```
 
 Trace: foldr applies `(lambda (x acc) ...)` as
-`(+ acc (* x x))` — i.e. *"add the square of the element to what we
+`(+ acc (* x x))`, i.e. *"add the square of the element to what we
 have so far"*:
 
 ```
@@ -283,9 +278,9 @@ have so far"*:
 ⇒ 14
 ```
 
-**Output:** `14` — that's $3^2 + 2^2 + 1^2$.
+**Output:** `14`, which is $3^2 + 2^2 + 1^2$.
 
-And a predicate-style fold — "are all elements positive?":
+And a predicate-style fold, "are all elements positive?":
 
 ```racket
 (foldr (lambda (x acc) (and (positive? x) acc)) #true (list 1 2 3))
@@ -295,7 +290,7 @@ And a predicate-style fold — "are all elements positive?":
 
 ---
 
-## 6. When lambda is the right tool — and when it is not
+## 6. When lambda is the right tool, and when it is not
 
 Use the decision table:
 
@@ -307,7 +302,7 @@ Use the decision table:
 | Function is long / needs its own tests | **name it** |
 | You want a private helper inside one function | **name it with `local`** (previous file) |
 
-Named versions of the one-off lambdas — writing these at the top level
+Named versions of the one-off lambdas: writing these at the top level
 pollutes the namespace with names you'll never use again:
 
 ```racket
@@ -319,7 +314,7 @@ pollutes the namespace with names you'll never use again:
 ```
 
 `(double-all (list 1 2 3))` → `(list 2 4 6)`.
-`(square-evens (list 1 2 3 4 5 6))` → `(list 4 16 36)` — filter first,
+`(square-evens (list 1 2 3 4 5 6))` → `(list 4 16 36)`; filter first,
 then square: $2^2, 4^2, 6^2$.
 
 Reused functions deserve a real name at the top level:
@@ -356,12 +351,12 @@ inside `double-all-local`.
 
 ---
 
-## 8. A lambda can produce a lambda — the next file
+## 8. A lambda can produce a lambda: the next file
 
 One preview, because it's the bridge to closures:
 
 ```racket
-;; The inner lambda remembers n — that is the whole topic of 03:
+;; The inner lambda remembers n. That is the whole topic of 03:
 
 (( (lambda (n) (lambda (x) (+ x n))) 5) 10)
 ```
@@ -386,12 +381,12 @@ entire subject of `03-closures`.
 
 1. **`lambda` needs ISL+.** BSL and ISL both report `lambda: undefined`.
    Check the reader header: `htdp-intermediate-lambda-reader.ss`.
-2. **Parenthesis pairs.** `((lambda (x) ...) arg)` — outer call parens +
+2. **Parenthesis pairs.** `((lambda (x) ...) arg)`: outer call parens +
    inner lambda parens. Count them in DrRacket; don't count by eye.
 3. **At least one parameter.** `(lambda () 42)` is rejected by ISL+.
 4. **One expression per body.** No multi-statement lambdas; use `local`
    inside the body for extra steps.
-5. **Arity must match.** `((lambda (x) (* x x)) 1 2)` is an error — two
+5. **Arity must match.** `((lambda (x) (* x x)) 1 2)` is an error: two
    arguments for a one-parameter lambda.
 6. **Don't name every lambda; don't inline every name.** The decision
    table in §6 is the taste you're developing. A giant inline lambda
@@ -407,20 +402,20 @@ procedures with fixed names. Every modern language has them (Python's
 `lambda`, JS arrow functions, Java's lambdas) for the same reason: most
 of the time a function passed to another function is a one-off detail,
 and forcing a name on it is noise. More importantly, "a function is a
-value" is the load-bearing idea for the rest of this block — closures
+value" is the load-bearing idea for the rest of this block; closures
 next, then `map`/`filter`/`foldr` as first-class citizens in Unit 08.
 
 ## Fun hook
 
 A lambda is like a post-it note: you write a recipe on it, stick it to
 whatever is being processed at that moment, and throw it away when done.
-A named function is a chapter in a cookbook — worth the permanence only
+A named function is a chapter in a cookbook, worth the permanence only
 if you'll cook it again. The joke every PL professor tells: "What did the
-anonymous function say at its funeral? No one attended — it had no
+anonymous function say at its funeral? No one attended; it had no
 `name`." (In ISL+ terms: no one called it.)
 
 ## Practice pointers
 
 Run `racket 06-abstraction/02-lambda.rkt` and match the printed values
-line by line. Then try In-class problems 5–6 in `assignments.md`, and
+line by line. Then try In-class problems 5 to 6 in `assignments.md`, and
 re-derive the §5 traces by hand before checking with DrRacket.

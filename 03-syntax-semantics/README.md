@@ -1,4 +1,4 @@
-# Unit 03 — Syntax and Semantics
+# Unit 03: Syntax and Semantics
 
 **Syllabus hours:** ~1.5h lecture (plus practice)
 **Topics:** Prefix notation and the one syntax rule; evaluation as
@@ -7,8 +7,8 @@ substitution (hand traces); parentheses discipline; the formal BSL grammar
 language-level ladder BSL → BSL+ → ISL → ISL+ → ASL; why teaching languages
 are deliberately crippled.
 **Approach:** Instructive. Explain → show (verified code) → practice.
-Light-touch, mostly conceptual block: the skills here are *mental* — tracing
-by hand and classifying tokens — plus a few small programs to anchor them.
+Light-touch, mostly conceptual block: the skills here are *mental*: tracing
+by hand and classifying tokens, plus a few small programs to anchor them.
 **Verification:** every `.rkt` file runs clean via `racket file.rkt`; each
 file's final section prints its proof values. Code shown in the `.md` files
 is copied verbatim from those verified files.
@@ -37,10 +37,10 @@ shown in the `.md` files.
 ## Session flow (suggested for the tutor)
 
 1. **Warm-up (10 min):** ask Aaron to predict `(+ 2 (* 3 4))` vs
-   `(* (+ 2 3) 4)` before typing — establishes that parens = structure.
-2. **File 01 (30 min):** read sections 1–7 together; Aaron hand-traces
+   `(* (+ 2 3) 4)` before typing, establishing that parens = structure.
+2. **File 01 (30 min):** read sections 1 to 7 together; Aaron hand-traces
    `(g 5 3)` and `(sum-squares 3 4)` on paper, then we run the file and
-   compare. The `(/ 1 0)` lazy-branch demo is the one "whoa" moment — make
+   compare. The `(/ 1 0)` lazy-branch demo is the one "whoa" moment. Make
    it land.
 3. **File 02 (30 min):** grammar buckets + classification drill (assignments
    10, 11), then the level ladder with the BSL+ `'(1 2 3)` unlock demo.
@@ -49,13 +49,13 @@ shown in the `.md` files.
 
 ## Prerequisites
 
-Unit 01 (Simple Data: numbers, booleans, strings, `define`, `cond`) — this
+Unit 01 (Simple Data: numbers, booleans, strings, `define`, `cond`). This
 unit formalizes the vocabulary those units used informally. No new
 programming constructs are introduced beyond the BSL+ `'()` abbreviation.
 
 ## Key ideas to keep front-of-mind
 
-- Everything is `(operator operand ...)` — one rule, no exceptions.
-- Evaluation is substitution — the same model powers recursion later.
+- Everything is `(operator operand ...)`: one rule, no exceptions.
+- Evaluation is substitution: the same model powers recursion later.
 - The grammar has three expression forms; conditionals are special forms.
-- The language level IS the curriculum — the cage is the teaching.
+- The language level IS the curriculum: the cage is the teaching.
