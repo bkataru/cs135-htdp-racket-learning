@@ -26,7 +26,7 @@
 ;; 2. Expression form 1: primitives (values with no name)
 ;; ---------------------------------------------------------------
 42                     ; a number
-3.14                   ; an inexact number
+3.14                   ; a decimal (exact rational 157/50 in BSL)
 1/2                    ; an exact rational
 -7                     ; a negative number
 #true                  ; a boolean

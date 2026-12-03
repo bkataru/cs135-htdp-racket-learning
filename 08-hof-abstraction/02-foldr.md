@@ -15,7 +15,7 @@
 
 ## 1. Three recursions, one skeleton
 
-Unit 05's toolbox is full of functions that squash a list down to a single value. Here are three of them:
+Unit 04's toolbox is full of functions that squash a list down to a single value. Here are three of them:
 
 ```racket
 ;; my-sum : List-of-Number -> Number
@@ -269,9 +269,9 @@ Not every fold uses a named operation like `+`. The general form is a two-argume
 | every element even? | `all-even?` recursion | `(foldr (lambda (x acc) (and (even? x) acc)) #true lst)` |
 | copy a list | n/a | `(foldr cons empty lst)` |
 | reverse a list | `my-reverse` | `(foldr (lambda (x acc) (append acc (list x))) empty lst)` |
-| flatten nested lists | `llon-flatten` (unit 05) | `(foldr append empty lst)` |
+| flatten nested lists | `flatten-nested` (Section 5) | `(foldr append empty lst)` |
 
-One function, eight uses. The three template shapes of unit 05, transform (`map`), keep (`filter`), combine (`foldr`), are now all packaged.
+One function, eight uses. The three template shapes of unit 04, transform (`map`), keep (`filter`), combine (`foldr`), are now all packaged.
 
 ## 7. Gotchas
 

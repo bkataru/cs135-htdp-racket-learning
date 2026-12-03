@@ -266,95 +266,6 @@ combiner changes to match the question. Compare:
     [(empty? forest) empty]
     [else (append (tree->list (first forest))
                   (forest->list (rest forest)))]))
-```racket
-;; tree-count-leaves : BT -> Number
-(check-expect (tree-count-leaves empty) 0)
-(check-expect (tree-count-leaves (make-node 9 empty empty)) 1)
-
-(define (tree-count-leaves t)
-  (cond
-    [(empty? t) 0]
-    [(and (empty? (node-left t)) (empty? (node-right t))) 1]
-    [else (+ (tree-count-leaves (node-left t))
-             (tree-count-leaves (node-right t)))]))
-
-;; forest-count-leaves : Forest -> Number
-;; produces how many leaves all the trees have, added together
-(check-expect (forest-count-leaves empty) 0)
-(check-expect (forest-count-leaves forest) 3)
-
-(define (forest-count-leaves forest)
-  (cond
-    [(empty? forest) 0]
-    [else (+ (tree-count-leaves (first forest))
-             (forest-count-leaves (rest forest)))]))
-
-;; tree-height : BT -> Number
-(check-expect (tree-height empty) 0)
-(check-expect (tree-height (make-node 1 empty empty)) 1)
-
-(define (tree-height t)
-  (cond
-    [(empty? t) 0]
-    [else (+ 1 (max (tree-height (node-left t))
-                    (tree-height (node-right t))))]))
-
-;; forest-height : Forest -> Number
-;; produces the height of the TALLEST tree in the forest
-(check-expect (forest-height empty) 0)
-(check-expect (forest-height forest) 2)
-
-(define (forest-height forest)
-  (cond
-    [(empty? forest) 0]
-    [else (max (tree-height (first forest))
-               (forest-height (rest forest)))]))
-
-;; tree-contains? : BT Number -> Boolean
-(check-expect (tree-contains? (make-node 7 empty empty) 7) #true)
-(check-expect (tree-contains? (make-node 7 empty empty) 8) #false)
-
-(define (tree-contains? t target)
-  (cond
-    [(empty? t) #false]
-    [else (or (= (node-val t) target)
-              (tree-contains? (node-left t) target)
-              (tree-contains? (node-right t) target))]))
-
-;; forest-contains? : Forest Number -> Boolean
-;; produces #true if target appears in ANY tree of the forest
-(check-expect (forest-contains? empty 5) #false)
-(check-expect (forest-contains? forest 20) #true)
-(check-expect (forest-contains? forest 42) #false)
-
-(define (forest-contains? forest target)
-  (cond
-    [(empty? forest) #false]
-    [else (or (tree-contains? (first forest) target)
-              (forest-contains? (rest forest) target))]))
-
-;; tree->list : BT -> List-of-numbers
-(check-expect (tree->list empty) empty)
-(check-expect (tree->list (make-node 4 (make-node 2 empty empty) empty))
-              (list 2 4))
-
-(define (tree->list t)
-  (cond
-    [(empty? t) empty]
-    [else (append (tree->list (node-left t))
-                  (cons (node-val t)
-                        (tree->list (node-right t))))]))
-
-;; forest->list : Forest -> List-of-numbers
-;; produces every value in every tree, one tree at a time
-(check-expect (forest->list empty) empty)
-(check-expect (forest->list forest) (list 2 1 10 20 100))
-
-(define (forest->list forest)
-  (cond
-    [(empty? forest) empty]
-    [else (append (tree->list (first forest))
-                  (forest->list (rest forest)))]))
 ```
 
 The forest functions all *look* identical. The only thing that changes
@@ -690,9 +601,9 @@ file system:
 ;;   = (+ 1 (+ (count-employees DevLead)
 ;;             (count-employees-in-list (list QA))))
 ;;   = (+ 1 (+ (+ 1 (count-employees-in-list (list Alice Bob)))
-;;             (+ 1 (count-employees-in-list (list QA)))))
-;;   = (+ 1 (+ (+ 1 (+ 1 1)) (+ 1 1)))          ; 3 + 2
-;;   = 6                                        ; CTO + DevLead + Alice + Bob + QA
+;;             (count-employees QA)))
+;;   = (+ 1 (+ (+ 1 (+ 1 1)) 1))              ; 3 + 1
+;;   = 5                                        ; CTO + DevLead + Alice + Bob + QA
 ;; The two functions take turns reducing, exactly like the
 ;; two data definitions take turns containing each other.
 ```

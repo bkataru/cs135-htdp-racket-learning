@@ -214,7 +214,9 @@ of one argument.) Then bind and test:
 | `(quadruple 5)` where `quadruple = (apply-twice (lambda (x) (* 2 x)))` | `20` |
 | `(add-two 3)` where `add-two = (apply-twice (lambda (x) (+ x 1)))` | `5` |
 
-**Stretch (if you finish early):** write `compose`:
-`compose : (X -> Y) (Y -> Z) -> (X -> Z)`, where `(compose f g)` returns
+**Stretch (if you finish early):** write `my-compose`:
+`my-compose : (X -> Y) (Y -> Z) -> (X -> Z)`, where `(my-compose f g)` returns
 a function that first applies `f`, then `g`. Compare it with
-`apply-twice`: what is `apply-twice f` in terms of `compose`?
+`apply-twice` (what is `apply-twice f` in terms of `my-compose`?) and note
+how ISL+'s built-in `compose` applies its **last** argument first (math
+$g \circ f$: `(compose g f)` applies `f` then `g`).

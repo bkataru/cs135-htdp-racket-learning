@@ -48,12 +48,14 @@
 (string->number "abc")           ; => #false   FAILURE is #false!
 (string->number "")              ; => #false
 
-;; THE gotcha: (string->number "0") is 0, and 0 is #false-ish in cond!
+;; THE gotcha: (string->number "0") is 0, and a cond question that
+;; evaluates to 0 is an ERROR in BSL, not "false-ish":
 ;;   (cond [(string->number "0") "number"] [else "not"])
-;; would say "not"! Guard with boolean?:
-(boolean? (string->number "42")) ; => #true
-(boolean? (string->number "abc")) ; => #false
-(boolean? (string->number "0"))  ; => #true    even "0" is a number
+;; crashes with "cond: question result is not true or false: 0".
+;; Guard with number? so the question is always a real Boolean:
+(number? (string->number "42"))  ; => #true
+(number? (string->number "abc")) ; => #false
+(number? (string->number "0"))   ; => #true    even "0" is a number
 
 ;; ---------------------------------------------------------
 ;; Section 3: symbols as tags, not text
@@ -139,11 +141,11 @@
 ;; produces #true if s can be parsed as a number
 ;; Examples: (numeric-string? "42") => #true, (numeric-string? "abc") => #false
 (define (numeric-string? s)
-  (boolean? (string->number s)))
+  (number? (string->number s)))
 (numeric-string? "42")          ; => #true
 (numeric-string? "3.14")        ; => #true
 (numeric-string? "abc")         ; => #false
-(numeric-string? "0")           ; => #true   (the boolean? guard is essential)
+(numeric-string? "0")           ; => #true   (number? turns Number|#false into Boolean)
 
 ;; describe-char : Character -> String
 ;; produces "letter", "digit", or "other" for a character
@@ -167,10 +169,10 @@
     [(string=? g "C") 2.0]
     [(string=? g "D") 1.0]
     [else 0.0]))
-(grade-letter->gpa "A")         ; => 4.0
-(grade-letter->gpa "B")         ; => 3.0
-(grade-letter->gpa "F")         ; => 0.0
-(grade-letter->gpa "a")         ; => 0.0   (case matters!)
+(grade-letter->gpa "A")         ; => 4
+(grade-letter->gpa "B")         ; => 3
+(grade-letter->gpa "F")         ; => 0
+(grade-letter->gpa "a")         ; => 0     (case matters!)
 
 ;; caesar-shift-char : Character Number -> Character
 ;; produces the uppercase letter ch shifted n positions, wrapping Z->A
@@ -237,7 +239,7 @@
 (numeric-string? "abc")                 ; expect #false
 (describe-char #\a)                     ; expect "letter"
 (describe-char #\9)                     ; expect "digit"
-(grade-letter->gpa "B")                 ; expect 3.0
-(grade-letter->gpa "a")                 ; expect 0.0
+(grade-letter->gpa "B")                 ; expect 3
+(grade-letter->gpa "a")                 ; expect 0
 (caesar-shift-char #\A 3)               ; expect #\D
 (caesar-shift-char #\Z 1)               ; expect #\A

@@ -134,8 +134,8 @@ depending on how you read it.)
 Write the full BSL grammar (program → definitions + expressions; expression
 → primitive | variable | application) from memory, then answer:
 
-1. Can a program contain an expression before any definition? What error
-   would you expect?
+1. Can a program contain an expression before a definition? Test it in
+   BSL, then compare with referring to a defined variable *above* its `define`.
 2. Is `(define x 5)` an expression? What value does it produce?
 3. Where do `if` and `cond` fit in the grammar, and why can't they be
    ordinary functions? (Use the `(/ 1 0)` argument.)

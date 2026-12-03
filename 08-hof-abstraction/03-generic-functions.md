@@ -14,7 +14,7 @@
 
 ## 1. The template is the source of truth
 
-Unit 05 taught: every list function comes from the same structural template, because the template mirrors the data definition.
+Unit 04 taught: every list function comes from the same structural template, because the template mirrors the data definition.
 
 ```racket
 ;;   (define (lst-fn lst)
@@ -202,7 +202,7 @@ A data definition can have type variables too. This is the *parametric* data def
 ;;                                    inexact numbers with a #i prefix)
 ```
 
-Why does this matter? In unit 05 you proved properties like "the template mirrors the data definition." The template for `List-of-Number` and `List-of-String` was *the same template*; you were just filling it in with different element types. A parametric data definition says that explicitly: there was never a separate "number list template" and "string list template", there is one `List-of-X` template, and the functions that respect it (`my-map`, `my-filter`, `my-foldr`) are generic, so they work for *every* instantiation of `X`. That is parametric polymorphism, Racket style. (The syllabus names this "parametric data definitions / generic functions"; the type-theory vocabulary, *polymorphism* and *universal quantification*, you can meet in a later PL course.)
+Why does this matter? In unit 04 you proved properties like "the template mirrors the data definition." The template for `List-of-Number` and `List-of-String` was *the same template*; you were just filling it in with different element types. A parametric data definition says that explicitly: there was never a separate "number list template" and "string list template", there is one `List-of-X` template, and the functions that respect it (`my-map`, `my-filter`, `my-foldr`) are generic, so they work for *every* instantiation of `X`. That is parametric polymorphism, Racket style. (The syllabus names this "parametric data definitions / generic functions"; the type-theory vocabulary, *polymorphism* and *universal quantification*, you can meet in a later PL course.)
 
 ## 8. The same move on trees: abstract-tree
 

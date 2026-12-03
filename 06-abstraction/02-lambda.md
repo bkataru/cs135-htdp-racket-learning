@@ -379,7 +379,7 @@ entire subject of `03-closures`.
 
 ## Gotchas
 
-1. **`lambda` needs ISL+.** BSL and ISL both report `lambda: undefined`.
+1. **`lambda` needs ISL+.** BSL reports `lambda: found a lambda that is not a function definition`, and ISL rejects lambda-call expressions (`function call: expected a function after the open parenthesis, but found a part`).
    Check the reader header: `htdp-intermediate-lambda-reader.ss`.
 2. **Parenthesis pairs.** `((lambda (x) ...) arg)`: outer call parens +
    inner lambda parens. Count them in DrRacket; don't count by eye.

@@ -15,7 +15,7 @@
 
 ## 1. The recursion you keep writing
 
-Since unit 05 you've written a lot of list recursions. Here is the very first one:
+Since unit 04 you've written a lot of list recursions. Here is the very first one:
 
 ```racket
 ;; double-all : List-of-Number -> List-of-Number
@@ -72,7 +72,7 @@ double-all:  (cons (* 2 (first lst)) (double-all (rest lst)))
 square-all:  (cons (sqr (first lst)) (square-all (rest lst)))
 ```
 
-Identical except the operation. And `all-caps` from unit 05 is the same story again: identical except `string-upcase`. This is not a coincidence. It's a *pattern*. When you see three functions with identical shape, abstraction is calling.
+Identical except the operation. And `all-caps` from unit 04 is the same story again: identical except `string-upcase`. This is not a coincidence. It's a *pattern*. When you see three functions with identical shape, abstraction is calling.
 
 ## 3. The derivation: the thing that changes becomes a parameter
 
@@ -161,7 +161,7 @@ Two **invariants** worth memorizing. They are the *specification* of `map`:
 
 ## 5. The comparison table: hand-written recursion vs map
 
-| You want… | Hand-written (unit 05) | One line with `map` |
+| You want… | Hand-written (unit 04) | One line with `map` |
 |---|---|---|
 | double every element | `double-all` (7 lines) | `(map (lambda (x) (* 2 x)) lst)` |
 | square every element | `square-all` (7 lines) | `(map sqr lst)` |
@@ -250,7 +250,7 @@ The predicate **must return a boolean**; `filter` keeps exactly the elements for
 
 **Worked example 5: counting with filter + length.**
 
-**Problem.** `count-evens` and `count-long-strings` from unit 05, rewritten without recursion.
+**Problem.** `count-evens` and `count-long-strings` from unit 04, rewritten without recursion.
 
 **Recipe steps.** "Count the ones that pass a test" = "filter, then measure the size of what survived." `filter` returns a list; `length` measures it.
 
@@ -295,7 +295,7 @@ The output of one HOF is a list, so it is the input of the next. Pipelines read 
 ;; ORDER MATTERS.  filter-then-map and map-then-filter test different
 ;; values.  abs "kills" negativity, so the order flips the answer:
 (map abs (filter negative? (list -3 -1 2 4)))   ; => (list 3 1)
-(filter negative? (map abs (list -3 -1 2 4)))   ; => empty
+(filter negative? (map abs (list -3 -1 2 4)))   ; => '()
 ```
 
 **Worked example 6: the order trap.**

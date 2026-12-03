@@ -48,7 +48,7 @@
 ;; 4. Every value is an expression
 ;; ---------------------------------------------------------------
 42                     ; a number
-3.14                   ; an inexact number
+3.14                   ; a decimal (exact rational 157/50 in BSL)
 #true                  ; a boolean (shorthand: #t)
 #false                 ; (shorthand: #f)
 "hello"                ; a string

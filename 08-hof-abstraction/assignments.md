@@ -46,7 +46,7 @@ Write `total-string-length : List-of-String -> Number` (the sum of the lengths o
 - `(total-string-length empty)` → `0`
 
 ### IC4: keep-positives
-Write `keep-positives : List-of-Number -> List-of-Number` (the sublist of positive elements) using `filter`. (You wrote this by hand in unit 05; this time it is one expression.)
+Write `keep-positives : List-of-Number -> List-of-Number` (the sublist of positive elements) using `filter`. (You wrote this by hand in unit 04; this time it is one expression.)
 
 - `(keep-positives (list -1 2 -3 4))` → `(list 2 4)`
 - `(keep-positives empty)` → `empty`

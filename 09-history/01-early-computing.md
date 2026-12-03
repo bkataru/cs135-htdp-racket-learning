@@ -61,7 +61,7 @@ Step 4: a machine that can add can churn out the whole table forever. No multipl
 
 **Takeaway (course connection):** the Difference Engine is a *pure function*: same input column, same output, every time, forever. The "state" it keeps (current value + current differences) is exactly the accumulator style you met in generative recursion: the machine carries forward just enough context to produce the next row. No magic, just an invariant maintained by repetition.
 
-Fun fact: the Difference Engine No. 1 was never finished in Babbage's lifetime. The British government funded it, then stopped. In 1991 a team at the Science Museum in London built **Difference Engine No. 2** from Babbage's original drawings: 8,000 parts, 3 tons, and it works perfectly. The design was right; 19th-century machining tolerance was the problem.
+Fun fact: the Difference Engine No. 1 was never finished in Babbage's lifetime. The British government funded it, then stopped. In 1991 a team at the Science Museum in London built **Difference Engine No. 2** from Babbage's original drawings: 8,000 parts, 5 tonnes (with its printer completed in 2000), and it works perfectly. The design was right; 19th-century machining tolerance was the problem.
 
 ### 2.2 The Analytical Engine (1837): the first programmable computer
 
@@ -85,7 +85,7 @@ Augusta Ada Byron, Countess of Lovelace (1815-1852), translated an Italian engin
 Three things to get right about Ada (two of them common myths):
 
 - ✅ She did write a real algorithm, a loop nest with an inner repeat expressed as an instruction table, a century before ENIAC.
-- ❌ Myth: she "invented programming" in a vacuum. The algorithm's math came from Menabrea's memoir; her contribution was the *general vision* and the worked example.
+- ❌ Myth: she "invented programming" in a vacuum. Menabrea's memoir mentions Bernoulli numbers only in passing (without an algorithm); Babbage suggested them as an example, and Lovelace worked out, tabulated, and annotated the Note G program herself, building on Babbage's machine notes.
 - ❌ Myth: she predicted "artificial intelligence". She wrote the opposite: the Engine "has no pretensions whatever to originate anything… it can do whatever we *know how to order it* to perform."
 
 That last quote is worth keeping: it is the cleanest statement ever written of what a program is, **a procedure the machine can follow but cannot invent**. You write the `cond`; the machine just does the substitution.
@@ -107,7 +107,7 @@ Problem: read her description and express the "repeating block" as a course conc
 
 While Babbage's engines stayed on paper, his *card* idea conquered the world of data.
 
-- **1890:** Herman Hollerith's tabulating machines process the US census in ~2.5 years instead of ~8, using punch cards for each person's attributes (age, sex, occupation…). The 1890 census was the first large-scale *data processing* project.
+- **1890:** Herman Hollerith's tabulating machines let the US Census Office finish the count in six months (with the headline population total announced after six weeks) and complete the full tabulated data in roughly two years instead of over eight for 1880, using punch cards for each person's attributes (age, sex, occupation…). The 1890 census was the first large-scale *data processing* project.
 - Hollerith's company merged into what became **IBM** in 1924. Punch cards ("IBM cards") dominated data processing until the 1970s.
 - By the 1940s, a card was a **record**: 80 columns, 12 rows, one hole pattern per character. A deck of cards was a *file*; a different deck was a *program*.
 
@@ -148,7 +148,7 @@ The specs still impress:
 
 ### 4.1 The ENIAC women
 
-The people who actually made ENIAC compute were six women: **Jean Bartik, Kathleen "Kay" McNulty, Marlyn Meltzer, Ruth Teitelbaum, Frances Spence, and Betty Holberton**. They were hired as "computers" (the job title!) and taught themselves to program the machine by studying its blueprints. They wrote the first programs, invented the first debugging sessions (including a literal bug, a moth, that gave the field its name, found in 1947 in the Harvard Mark II), and then were written out of most history books until the 1980s. If you ever wonder whether programming is "a man's world", the actual history says otherwise: the first professional programmers were women.
+The people who actually made ENIAC compute were six women: **Jean Bartik, Kathleen "Kay" McNulty, Marlyn Meltzer, Ruth Teitelbaum, Frances Spence, and Betty Holberton**. They were hired as "computers" (the job title!) and taught themselves to program the machine by studying its blueprints. They wrote the first programs and invented the first systematic debugging sessions, and then were written out of most history books until the 1980s. (The famous literal bug, a moth taped into a logbook on September 9, 1947 with the joke "First actual case of bug being found", came from Grace Hopper's team on the Harvard Mark II, and the word "bug" for hardware faults already went back at least to Thomas Edison in the 1870s.) If you ever wonder whether programming is "a man's world", the actual history says otherwise: the first professional programmers were women.
 
 **Worked example 4: rewiring vs. stored program.**
 
@@ -254,4 +254,4 @@ The design recipe (data definition, signature, examples, template, body, tests) 
 
 ## 9. Fun hook
 
-Babbage and Ada Lovelace once bet on whether a famous "thought-reading" automaton was a genuine phenomenon. Babbage, ever the engineer, won by examining the machine's internal mechanism, proving the "magic" was clockwork. A century later, engineers would argue the exact opposite bet: that a clockwork of 17,000 vacuum tubes *could* be made to seem like it thinks. Both bets are the same lesson: **whatever looks like magic is a machine, and machines need programs.** You're learning to write those programs, the actual magic part, the part the Victorians couldn't automate.
+Babbage met the famous Mechanical Turk automaton chess "player" in London in 1819, long before he met Ada Lovelace. He played it twice and lost both games, and he suspected the "magic" was an elaborate hoax rather than mechanical thought, and he was right: a hidden human chess master operated the machinery. A century later, engineers would make the opposite wager: that a clockwork of 17,000 vacuum tubes *could* be made to seem like it thinks. Both moments carry the same lesson: **whatever looks like magic is a machine, and machines need programs.** You're learning to write those programs, the actual magic part, the part the Victorians couldn't automate.

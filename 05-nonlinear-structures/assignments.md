@@ -215,7 +215,7 @@ Write:
 - **`count-employees : Employee -> Number`**: everyone under the boss,
   including the boss. `(count-employees org2)` → 7
 - **`count-workers : Employee -> Number`**: only the workers.
-  `(count-workers org2)` → 5
+  `(count-workers org2)` → 4
 - Bonus: **`total-salary : Employee -> Number`**: sum of worker
   salaries. `(total-salary org2)` → 217000
 

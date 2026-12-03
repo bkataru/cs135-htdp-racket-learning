@@ -189,7 +189,7 @@
 (check-expect (tree-depth-of-value empty 5) -1)
 (check-expect (tree-depth-of-value bst 8) 0)
 (check-expect (tree-depth-of-value bst 6) 2)
-(check-expect (tree-depth-of-value bst 1) 3)
+(check-expect (tree-depth-of-value bst 1) 2)
 (check-expect (tree-depth-of-value bst 5) -1)
 
 (define (tree-depth-of-value t target)
@@ -386,7 +386,7 @@
 ;; count-workers : Employee -> Number
 ;; produces how many WORKERS are under emp (managers do not count)
 (check-expect (count-workers (make-worker "solo" 1)) 1)
-(check-expect (count-workers org2) 5)
+(check-expect (count-workers org2) 4)
 
 (define (count-workers emp)
   (cond

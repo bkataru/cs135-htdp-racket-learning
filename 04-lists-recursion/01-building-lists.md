@@ -308,7 +308,7 @@ Index `0` is the first element. This is the same convention as every programming
 Typing `(cons 1 (cons 2 (cons 3 empty)))` for a hundred-element list is insane. The `(list ...)` form is the same construction in a flat package:
 
 ```racket
-(list 1 2 3)                     ; (list 1 2 3)
+(list 1 2 3)                     ; (cons 1 (cons 2 (cons 3 '())))
 (equal? (list 1 2 3) one-two-three)  ; #true
 ```
 

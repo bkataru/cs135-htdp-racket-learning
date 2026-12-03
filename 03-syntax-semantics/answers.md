@@ -192,9 +192,11 @@ special-form escape hatch the grammar needs for lazy branches.)
 <primitive> ::= a number | #true | #false | a string | a symbol
 ```
 
-1. **No. Order is part of the grammar.** BSL rejects an expression that
-   appears before any definition with a "define first"-style error. The
-   grammar isn't a suggestion; it is enforced.
+1. **Yes, technically: BSL's actual top-level rule interleaves
+   definitions and expressions (`def-or-expr ...`), so `(+ 1 2)` followed
+   by `(define x 5)` runs fine.** However, referring to `x` *before*
+   `(define x 5)` errors ("reference to an identifier before its definition"),
+   and putting definitions before expressions is strict CS135 style.
 2. **`(define x 5)` is not an expression** and produces no value. It only
    extends the set of names, which is why the grammar separates
    definitions from expressions instead of treating them uniformly.

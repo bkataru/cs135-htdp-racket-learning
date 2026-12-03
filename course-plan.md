@@ -45,3 +45,11 @@ Exit code 0 + correct stdout values = verified. `check-expect` lines stay in fil
 - **Muscle memory**: retype everything; handwritten substitution traces on paper.
 - **Design recipe every time**: signature, purpose, examples, template, body, even for trivial functions, until it's automatic.
 - **Fun and illuminating**: real analogies, "why this matters" everywhere, history connecting ideas.
+
+## Notes on 2025-revised UW CS 135 (L00-L23) alignment
+
+Waterloo restructured CS 135 in 2025 (24 lectures `L00`-`L23`). This repo matches the full 36-hour calendar block distribution above and goes deeper into `define-struct` trees (Unit 05), `local`/`lambda`/closures (Unit 06), generative recursion + accumulators (Unit 07), HOFs (`map`, `filter`, `foldr`, `foldl`, Unit 08), and history + Church numerals + busy-beaver Turing machines (Unit 09). Keep three 2025/2026 Waterloo deltas in mind when sitting CS 135 quizzes and assignments:
+
+1. **Graded contract format:** UW grades `;; fn: Num Nat Bool Sym Str Char Any (listof X) -> ...` (no space before `:`, short type names `Num`/`Bool`/`Sym`/`Str`/`Char`/`(listof X)` rather than HtDP's `Number`/`Boolean`/`Symbol`/`List-of-X`).
+2. **Binary trees without `define-struct` (L13):** Revised L13 models binary trees as 3-element lists `(list label left right)` (`mk-node`, `get-label`, `get-left`, `get-right`) alongside BST ordering. The structural recursion template (`empty?`, left subtree, right subtree) is identical.
+3. **Extra late-term topics (L19-L21):** Recent slides also cover `(build-list n f)` (L19, alongside `map`/`filter`/`foldr`/`foldl`), directed graphs & graph backtracking (L20, building on Unit 07's choice-tree backtracking), and pseudorandomness/simulation (L21). Cover those short modules alongside Units 07-08 before final-exam prep.

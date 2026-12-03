@@ -159,7 +159,7 @@ to itself:
 
 ```racket
 42                     ; a number
-3.14                   ; an inexact number
+3.14                   ; a decimal (exact rational 157/50 in BSL)
 #true                  ; a boolean (shorthand: #t)
 #false                 ; (shorthand: #f)
 "hello"                ; a string
@@ -741,7 +741,7 @@ The phrase "operator precedence" comes from arithmetic's grammar: *P*lease
 infix language silently embeds. BSL's attitude is the programmer's joke made
 real: **"I'm not saying there's no order of operations. I'm saying there are
 no operations without order."** You never need to ask "what binds tighter,
-`*` or `+`?` The parentheses *are* the binding, drawn on the page. It is
+`*` or `+`?" The parentheses *are* the binding, drawn on the page. It is
 the difference between reading a contract written in legalese and a contract
 written as a tree. The tree is slower to read at first and never ambiguous,
 which is the correct trade for a language designed to teach thinking, not to

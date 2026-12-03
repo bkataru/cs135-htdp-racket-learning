@@ -401,14 +401,16 @@ out*:
 
 `(add-two 3)` → `5`. **Stretch answer:** "apply `f`, then `f` again" is
 composition of `f` with itself. Since ISL+ already ships a built-in
-`compose` (try `(compose sqr add1)` in the interactions window), our
-hand-rolled version gets the `my-` prefix:
+`compose` (which applies right-to-left, so `(compose sqr add1)` increments
+first and squares second → `16`), our left-to-right version gets the
+`my-` prefix:
 
 ```racket
 ;; Stretch: my-compose does f first, then g (my-compose f g).
 ;; Notice apply-twice f is exactly (my-compose f f).
-;; (Fun fact: ISL+ ships a built-in `compose`; try (compose sqr add1)
-;; in the interactions window, so our version gets the my- prefix.)
+;; (Fun fact: ISL+ ships a built-in `compose`, which composes right-to-left:
+;; (compose sqr add1) applies add1 first then sqr -> 16, the opposite
+;; direction of our left-to-right my-compose -> 10.)
 (define (my-compose f g)
   (lambda (x) (g (f x))))
 ```

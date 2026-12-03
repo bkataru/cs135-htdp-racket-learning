@@ -51,7 +51,7 @@
 
 ;; Exact arithmetic stays exact forever:
 (+ 1/2 1/3)           ; => 5/6      exact stays exact
-(* 1/2 1/2)           ; => 1/4
+(* 1/2 1/2)           ; => 0.25    (printed as decimal; exact rational 1/4)
 (exact->inexact 1/2)  ; => #i0.5    explicit conversion to float
 ;; (exact->inexact is how you ASK for floating point in BSL)
 

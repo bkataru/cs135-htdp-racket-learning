@@ -110,14 +110,23 @@ Arithmetic is then just function composition:
 ```racket
 (define (church-succ n)
   (lambda (f) (lambda (x) (f ((n f) x)))))
+```
 
+```racket
 (define (church-add m n)
   (lambda (f) (lambda (x) ((m f) ((n f) x)))))
+```
 
+```racket
 (define (church-mult m n)
   (lambda (f) (m (n f))))
+```
 
+```racket
 (church-to-nat (church-add church-two church-three))  ; expect 5
+```
+
+```racket
 (church-to-nat (church-mult church-two church-three))  ; expect 6
 ```
 
@@ -171,7 +180,7 @@ Read that transition table again. It is a **`cond`**. Every clause is `[conditio
 
 ### 4.1 The busy beaver, live
 
-Here is the transition table from `solutions.rkt`, the champion **2-state busy beaver** (Tibor Rado, 1962), which does the *most work possible* for a 2-state, 2-symbol machine before halting: it writes four 1s and stops:
+Here is the transition table from `solutions.rkt`, the champion **2-state busy beaver** (found by Shen Lin in 1963 for Tibor Radó's 1962 busy-beaver game), which does the *most work possible* for a 2-state, 2-symbol machine before halting: it writes four 1s and stops:
 
 ```racket
 (define (transition state cell)
@@ -276,13 +285,12 @@ Hilbert's program was over, but out of its ashes came the entire field of comput
 
 | Year | Person | Result |
 |---|---|---|
-| 1900 | Hilbert | Poses the Entscheidungsproblem (in a list of 23 problems) |
+| 1928 | Hilbert & Ackermann | Pose the Entscheidungsproblem explicitly (*Grundzüge der theoretischen Logik*; 1928 Bologna address) |
 | 1931 | Gödel | Incompleteness: true-but-unprovable statements exist |
 | 1936 | Church | Lambda calculus; undecidability of the decision problem |
-| 1936 | Turing | Turing machines; halting problem undecidable |
+| 1936 | Turing | Turing machines; Universal Turing machine; halting problem undecidable |
 | 1936 | Church & Turing | Equivalence of the two models (→ Church-Turing thesis) |
-| 1937 | Turing | Universal Turing machine (the theoretical first "stored-program" machine) |
-| 1962 | Rado | Busy beaver function: growth faster than any computable function |
+| 1962 | Radó | Busy beaver function: growth faster than any computable function |
 
 ---
 
@@ -311,4 +319,4 @@ The story arc of the 1930s, the discovery of the limits of computation, is the r
 
 ## 9. Fun hook
 
-Gödel, Church, and Turing were all in the same tiny social orbit: Church supervised Turing's PhD at Princeton, and Gödel was down the hall. None of them set out to invent computing. Gödel wanted to *limit* math. Church wanted to formalize it. Turing wanted to answer Hilbert. What they actually did was accidentally define the thing you're studying: **computation itself**. It's as if three astronomers trying to find the edge of the universe discovered that the universe *is* the telescope. The Entscheidungsproblem, Hilbert's question about whether math could be automated, was answered "no" in a way that made the automation real. The best jokes write themselves.
+Gödel, Church, and Turing were all in the same intellectual orbit: Church supervised Turing's PhD at Princeton (1936-1938), while Gödel had lectured in Princeton in 1934 and 1935 before settling there permanently in 1940. None of them set out to invent computing. Gödel wanted to *limit* math. Church wanted to formalize it. Turing wanted to answer Hilbert. What they actually did was accidentally define the thing you're studying: **computation itself**. It's as if three astronomers trying to find the edge of the universe discovered that the universe *is* the telescope. The Entscheidungsproblem, Hilbert's question about whether math could be automated, was answered "no" in a way that made the automation real. The best jokes write themselves.

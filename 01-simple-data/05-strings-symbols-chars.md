@@ -120,20 +120,22 @@ Two things to notice:
    That's useful, and also the source of a classic bug:
 
 ```racket
-;; THE gotcha: (string->number "0") is 0, and 0 is #false-ish in cond!
+;; THE gotcha: (string->number "0") is 0, and a cond question that
+;; evaluates to 0 is an ERROR in BSL, not "false-ish":
 ;;   (cond [(string->number "0") "number"] [else "not"])
-;; would say "not"! Guard with boolean?:
-(boolean? (string->number "42")) ; => #true
-(boolean? (string->number "abc")) ; => #false
-(boolean? (string->number "0"))  ; => #true    even "0" is a number
+;; crashes with "cond: question result is not true or false: 0".
+;; Guard with number? so the question is always a real Boolean:
+(number? (string->number "42"))  ; => #true
+(number? (string->number "abc")) ; => #false
+(number? (string->number "0"))   ; => #true    even "0" is a number
 ```
 
-The problem: `"0"` parses fine, to the number `0`. And `0` is `#false`-ish
-when used as a question (anything that isn't `#false` is "true", except `0`
-*looks* false to beginners). So a naive `cond` on `(string->number s)` would
-misclassify `"0"`. The fix is the `boolean?` guard: "did the parse *succeed*
-(return a Boolean-verified number)?" We'll use exactly this in the
-`numeric-string?` function in Section 5.
+The problem: `"0"` parses fine, to the number `0`, whereas `"abc"` produces
+`#false`. In BSL, `cond` requires every question to evaluate to `#true` or
+`#false`, so plugging `(string->number s)` directly into `cond` crashes on
+`"0"` (`question result is not true or false: 0`). The fix is `number?`
+(or `(not (boolean? ...))`): "did the parse succeed and give us a real
+number?" We'll use exactly this in `numeric-string?` in Section 5.
 
 ---
 
@@ -319,19 +321,19 @@ one-character strings with `string=?`. Output: `(first-and-last-char-same?
 ;; produces #true if s can be parsed as a number
 ;; Examples: (numeric-string? "42") => #true, (numeric-string? "abc") => #false
 (define (numeric-string? s)
-  (boolean? (string->number s)))
+  (number? (string->number s)))
 (numeric-string? "42")          ; => #true
 (numeric-string? "3.14")        ; => #true
 (numeric-string? "abc")         ; => #false
-(numeric-string? "0")           ; => #true   (the boolean? guard is essential)
+(numeric-string? "0")           ; => #true   (number? turns Number|#false into Boolean)
 ```
 
 **Why not just `(string->number s)` as the answer?** Because the *answer*
-must be a Boolean, and while `(string->number "abc")` is `#false` (a
-Boolean), `(string->number "0")` is `0` (a number, and `#false`-ish in a
-`cond`). `boolean?` normalizes: "did the parse succeed?" is `#true` for
-`"0"` and `#false` for `"abc"`, exactly the contract. This is the Section 2
-gotcha, weaponized correctly.
+must be a Boolean, and `(string->number "0")` returns `0` (a Number, not a
+Boolean; using it directly as a `cond` question crashes BSL). Wrapping
+the result in `number?` (equivalently `(not (boolean? ...))`, since failure
+returns the only Boolean `#false`) converts `Number | #false` cleanly into
+`#true | #false`. This is the Section 2 gotcha, turned into a safe predicate.
 
 ### Example 6: `describe-char` and `grade-letter->gpa` (tags everywhere)
 
@@ -362,14 +364,15 @@ Two short ones showing `cond` on text data:
     [(string=? g "C") 2.0]
     [(string=? g "D") 1.0]
     [else 0.0]))
-(grade-letter->gpa "A")         ; => 4.0
-(grade-letter->gpa "B")         ; => 3.0
-(grade-letter->gpa "F")         ; => 0.0
-(grade-letter->gpa "a")         ; => 0.0   (case matters!)
+(grade-letter->gpa "A")         ; => 4
+(grade-letter->gpa "B")         ; => 3
+(grade-letter->gpa "F")         ; => 0
+(grade-letter->gpa "a")         ; => 0     (case matters!)
 ```
 
 Two lesson-04 patterns showing up with text: ordered questions with `cond`,
-and `else` as the catch-all. Note `"a"` → `0.0`: string comparison is
+and `else` as the catch-all. Note `"a"` → `0` (and `4.0` prints as `4` in
+BSL because decimal literals are exact integers/rationals!): string comparison is
 case-sensitive, so a lowercase `"a"` is *not* an `"A"`; it falls through to
 `else`. If you want case-insensitive matching, that's a design decision you
 make explicitly (e.g. via `string-upcase` first).
@@ -410,8 +413,8 @@ first real "arithmetic on text."
 3. **`'apple` is not `"apple"`.** Symbols aren't strings. `(symbol=? 'a "a")`
    errors, and the fix is a data-model decision, not a cast.
 4. **`(string->number "abc")` is `#false`, and `(string->number "0")` is
-   `0`.** Never use the parse result directly as a question; wrap it in
-   `boolean?` (see `numeric-string?`).
+   `0`.** Never pass the parse result straight into `cond` (non-Booleans
+   error in BSL!); convert it with `number?` (see `numeric-string?`).
 5. **`(number->string 3.14)` is `"157/50"`.** BSL's exact rationals show up
    here too. Convert with `exact->inexact` first if you need a decimal
    string.
@@ -459,6 +462,6 @@ comes before "banana" *because* `(char->integer #\a)` is less than
   what is its length, what are its first/last characters, what is
   `(substring s 0 3)`?
 - Before the assignments: write `numeric-string?` from memory (the
-  `boolean?` guard included), and hand-trace `(caesar-shift-char #\Z 1)`.
+  `number?` guard included), and hand-trace `(caesar-shift-char #\Z 1)`.
 - Then tackle problems 5.1 to 5.7 in `assignments.md`, including the
   `initials` with a middle name and the full `caesar` string version.

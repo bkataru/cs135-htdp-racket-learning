@@ -51,7 +51,8 @@ shown in the `.md` files.
 
 Unit 01 (Simple Data: numbers, booleans, strings, `define`, `cond`). This
 unit formalizes the vocabulary those units used informally. No new
-programming constructs are introduced beyond the BSL+ `'()` abbreviation.
+programming constructs are introduced beyond the BSL+ non-empty `'(1 2 3)`
+quote list abbreviation.
 
 ## Key ideas to keep front-of-mind
 

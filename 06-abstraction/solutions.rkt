@@ -220,8 +220,9 @@
 
 ;; Stretch: my-compose does f first, then g (my-compose f g).
 ;; Notice apply-twice f is exactly (my-compose f f).
-;; (Fun fact: ISL+ ships a built-in `compose`; try (compose sqr add1)
-;; in the interactions window, so our version gets the my- prefix.)
+;; (Fun fact: ISL+ ships a built-in `compose`, which composes right-to-left:
+;; (compose sqr add1) applies add1 first then sqr -> 16, the opposite
+;; direction of our left-to-right my-compose -> 10.)
 (define (my-compose f g)
   (lambda (x) (g (f x))))
 
@@ -229,7 +230,7 @@
                                  (lambda (x) (* 2 x))))
 
 (check-expect (inc-then-double 4) 10)
-(check-expect ((my-compose sqr add1) 3) 16)
+(check-expect ((my-compose sqr add1) 3) 10)
 
 ;; =====================================================================
 ;; CLI PROOF: every solution exercised with sample inputs

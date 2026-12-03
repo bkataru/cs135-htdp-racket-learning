@@ -49,9 +49,9 @@ Expect `EXIT:0` and a stream of printed values (listed per file below). `check-e
 
 ### Expected printed output (proof values)
 
-- `01-building-lists.rkt`: 51 lines: `'()`, `#true`, `#false`, then the cons chains `(cons 1 (cons 2 (cons 3 '())))`, element access `1`, `42`, `2`, `3`, predicate answers, `length` counts, `append`/`reverse` chains, `member?`/`list-ref` lookups, the three-way squares build, and the two last-element idioms ending in `30`, `30`.
-- `02-structural-recursion.rkt`: 29 lines: template strings, the three equal list spellings + `#true`, then `0 6 12` (sum), `0 4` (length), `#true #true #false` (all-positive?), `'()` `(list 2 4 6)` (double-all), `1 24` (product), `0 14` (sum-of-squares), `0 3 0` (count-evens), `#true #false` (contains?), and the side-by-side `6 #true (list 2 4 6)`.
-- `03-natural-numbers.rkt`: 25 lines: the `add1` chain `1 2 3 4`, predicates, cancel pairs `5 5`, template strings, `1 120` (factorial), `0 10` (sum-to), `1 32` (pow2), `'()` + countdown chains, `'()` + count-up chain, `"" "****" "*******"` (star-string), `"LIFTOFF!"` + the full rocket line, `0 10 27` (digit-sum).
+- `01-building-lists.rkt`: 59 lines: `'()`, `#true`, `#false`, then the cons chains `(cons 1 (cons 2 (cons 3 '())))`, element access `1`, `42`, `2`, `3`, predicate answers, `length` counts, `append`/`reverse` chains, `member?`/`list-ref` lookups, the three-way squares build, and the two last-element idioms ending in `30`, `30`.
+- `02-structural-recursion.rkt`: 28 lines: template strings, the three equal list spellings + `#true`, then `0 6 12` (sum), `0 4` (length), `#true #true #false` (all-positive?), `'()` `(list 2 4 6)` (double-all), `1 24` (product), `0 14` (sum-of-squares), `0 3 0` (count-evens), `#true #false` (contains?), and the side-by-side `6 #true (list 2 4 6)`.
+- `03-natural-numbers.rkt`: 29 lines: the `add1` chain `1 2 3 4`, predicates, cancel pairs `5 5`, template strings, `1 120` (factorial), `0 10` (sum-to), `1 32` (pow2), `'()` + countdown chains, `'()` + count-up chain, `"" "****" "*******"` (star-string), `"LIFTOFF!"` + the full rocket line, `0 10 27` (digit-sum).
 - `solutions.rkt`: 30 lines: the exact recap block printed at the bottom of `answers.md`.
 
 ## Session plan (suggested, 1h sessions)

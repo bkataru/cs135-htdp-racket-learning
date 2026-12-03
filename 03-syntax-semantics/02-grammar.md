@@ -20,7 +20,7 @@ After this file you can:
    and why CS135 climbs that ladder instead of starting in full Racket.
 4. Explain why teaching languages are *deliberately crippled*, and why that
    is a kindness, not a limitation.
-5. Use the BSL+ `'()` list-literal abbreviation confidently.
+5. Use the BSL+ non-empty quote list abbreviation (`'(1 2 3)`) confidently.
 
 ---
 
@@ -44,9 +44,11 @@ comment):
 
 Read the `::=` as "is made of" and `|` as "or". So:
 
-- A **program** is any number of definitions followed by any number of
-  expressions. (You can't put an expression before a definition: BSL will
-  reject it. The order is part of the grammar.)
+- A **program** is conventionally written as definitions followed by
+  expressions (`<definition> ... <expression> ...`). Formally, BSL's
+  grammar allows definitions and expressions to interleave
+  (`def-or-expr ...`), though referencing a name *before* its `define`
+  fails as undefined; putting all definitions first is clean CS 135 style.
 - An **expression** is exactly one of three things: a primitive, a variable,
   or a function application.
 - A **primitive** is a value with no name: a number, a boolean, a string, or
@@ -91,7 +93,7 @@ evaluation: substitution stops here. The verified file demos one of each:
 
 ```racket
 42                     ; a number
-3.14                   ; an inexact number
+3.14                   ; a decimal (exact rational 157/50 in BSL)
 1/2                    ; an exact rational
 -7                     ; a negative number
 #true                  ; a boolean
@@ -608,8 +610,8 @@ And the checks, also verified:
    to a rational form like `"314159/25000"`. That is not a bug, it is the
    exact value.
 5. **Definitions produce no value.** `(define x 5)` is not an expression and
-   has no value; only the *names it creates* do. Programs are
-   definitions-then-expressions, in that order.
+   has no value; only the *names it creates* do. Keep definitions before
+   expressions as CS135 style (and never reference a variable above its `define`).
 6. **`+`, `sqrt`, `first` are all the same grammatical thing**: variables
    bound to functions, used in the application form. There is no "operator"
    bucket.

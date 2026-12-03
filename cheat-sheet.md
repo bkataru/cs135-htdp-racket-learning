@@ -25,7 +25,7 @@ Every function below appears in a **verified** course file; run the file named n
 |---|---|---|---|
 | `< > <= >=` | ordering | `(< 3 5)` → #true | `01-simple-data/02-booleans.rkt` |
 | `=` | numeric equality ONLY | `(= 1 1.0)` → #true | `01-simple-data/02-booleans.rkt` |
-| `equal?` | structural equality | `(equal? 1 1.0)` → #false | `01-simple-data/02-booleans.rkt` |
+| `equal?` | structural equality | `(equal? 1 #i1.0)` → #false (`(equal? 1 1.0)` → #true in BSL!) | `01-simple-data/02-booleans.rkt` |
 | `and` / `or` / `not` | boolean combiners | `(and #true #false)` → #false | `01-simple-data/02-booleans.rkt` |
 | `zero?` `positive?` `negative?` | number predicates | `(zero? 0)` → #true | `01-simple-data/02-booleans.rkt` |
 | `even?` / `odd?` | parity | `(even? 4)` → #true | `01-simple-data/02-booleans.rkt` |
@@ -103,4 +103,10 @@ Every function below appears in a **verified** course file; run the file named n
 | BSL+ | `'(...)` list literals | `04-lists-recursion/02-structural-recursion.rkt` |
 | ISL | `local`, `map`, `filter`, `foldr` | unit 06, 08 |
 | ISL+ | `lambda` | unit 06 |
-| ASL | `set!` (mutation) | rarely reached in CS135 |
+| ASL | `set!` (mutation) | covered in `cs136-c-learning/00-mutation-bridge/` |
+
+## Waterloo CS 135 graded style & 2025-revised notes
+
+- **Contract style:** This repo uses HtDP textbook type names (`Number`, `Natural`, `Boolean`, `Symbol`, `String`, `Character`, `List-of-X`, `;; fn : ...`). On Waterloo CS 135 quizzes/assignments, strictly use UW's abbreviated contract format (no space before colon, exact short type names, plus `;; Requires:` when needed):
+  `;; fn: Num Nat Bool Sym Str Char Any (listof X) -> Bool`
+- **2025-revised syllabus additions (L00-L23):** Recent CS 135 offerings also represent binary trees as `(list label left right)` (`mk-node`/`get-label`/`get-left`/`get-right`) without `define-struct` (L13) and cover `build-list` (L19), directed graphs & graph backtracking (L20), and randomness/simulation (L21). Check `course-plan.md` for details.

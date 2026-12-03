@@ -420,8 +420,7 @@ clauses. This is the pattern: **as soon as an `else` branch contains another
    false branch, is an error. Two branches, always. If you find yourself
    wanting a third, you want `cond`.
 2. **`else` must be last.** Any clause after `else` is unreachable dead
-   code, and Racket *rejects* a misplaced `else` with an error. If you get
-   "else: not allowed here", it's a clause-order problem.
+   code, and Racket *rejects* a misplaced `else` with an error (`cond: found an else clause that isn't the last clause in its cond expression`). If you get that message, it's a clause-order problem.
 3. **Clause order is logic.** In `bmi-category`, `[(< bmi 30) "overweight"]`
    placed first would classify BMI 22 as overweight. The first `#true` wins;
    thresholds must be consistently ordered, guards first.

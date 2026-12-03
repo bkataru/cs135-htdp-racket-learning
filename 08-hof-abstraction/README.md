@@ -15,7 +15,7 @@ By the end of this unit Aaron can:
 
 ## Prerequisites
 
-- Unit 05 (structural recursion on lists): the templates this unit generalizes.
+- Unit 04 (structural recursion on lists): the templates this unit generalizes.
 - Unit 06 part 1: `local` and `lambda` (anonymous functions).
 - Unit 05 trees (for file 03): `define-struct node`, `tree-sum`, `tree-height`.
 
@@ -34,7 +34,7 @@ By the end of this unit Aaron can:
 
 All files in this unit use **ISL+** (Intermediate Student with Lambda):
 
-```racket
+```text
 #reader(lib "htdp-intermediate-lambda-reader.ss" "lang")((modname NAME) (read-case-sensitive #t) (teachpacks ()) (htdp-settings #(#t constructor repeating-decimal #f #t none #f () #f)))
 ```
 

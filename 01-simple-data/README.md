@@ -105,5 +105,5 @@ results; those tests are for teaching, and the CLI print values are the proof.
 4. `cond` clauses fire **first `#true` wins**; order is logic.
 5. In BSL, decimal literals are **exact rationals**: `(+ 0.1 0.2)` is
    exactly `0.3`.
-6. `(string->number "0")` is `0`, not `#false`; guard with `boolean?`.
+6. `(string->number "0")` is `0`, not `#false`; wrap with `number?` (a non-Boolean in `cond` errors in BSL!).
 7. Inexact result → `check-within`; exact result → `check-expect`.

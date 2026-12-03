@@ -141,9 +141,9 @@ The order in which foldr *delivers* elements (rightmost first) and the position 
 
 ```
 (foldr (lambda (x acc) (append acc (list x))) empty (list 1 2 3))
-= (append (list 1) empty)            ; x = 3, acc = empty  → (3)
-= (append (list 2) (list 3))         ; x = 2, acc = (3)    → (3 2)
-= (append (list 1) (list 3 2))       ; x = 1, acc = (3 2)  → (3 2 1)
+= (append empty (list 3))            ; x = 3, acc = empty  → (3)
+= (append (list 3) (list 2))         ; x = 2, acc = (3)    → (3 2)
+= (append (list 3 2) (list 1))       ; x = 1, acc = (3 2)  → (3 2 1)
 = (list 3 2 1)
 ```
 

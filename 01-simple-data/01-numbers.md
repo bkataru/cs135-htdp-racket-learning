@@ -16,7 +16,7 @@ important mental tool in the entire course: **evaluation by substitution**.
 By the end of this lesson you will be able to:
 
 1. Read and write Racket's prefix notation `(operator operand ...)` fluently.
-2. Distinguish exact numbers (`3`, `1/2`) from inexact numbers (`3.0`) and predict
+2. Distinguish exact numbers (`3`, `1/2`, `3.0`) from inexact numbers (`(sqrt 2)`, `#i3.0`) and predict
    what happens when you mix them.
 3. Evaluate any nested arithmetic expression by hand using substitution, one
    step at a time.
@@ -122,7 +122,7 @@ floating-point value is to ask for it:
 ```racket
 ;; Exact arithmetic stays exact forever:
 (+ 1/2 1/3)           ; => 5/6      exact stays exact
-(* 1/2 1/2)           ; => 1/4
+(* 1/2 1/2)           ; => 0.25    (printed as decimal; exact rational 1/4)
 (exact->inexact 1/2)  ; => #i0.5    explicit conversion to float
 ;; (exact->inexact is how you ASK for floating point in BSL)
 ```
@@ -440,9 +440,10 @@ important habit in the course (after the design recipe itself):
 - `check-expect` asks: "does this expression produce *exactly* this value?"
   Use it when the expected result is exact: integers, fractions, exact roots.
 - `check-within` asks: "is this expression within `tolerance` of this value?"
-  Use it whenever floating-point arithmetic is involved. `(circle-area 2)` is
-  inexact, so comparing it to `12.56636` *exactly* would be fragile; the
-  tolerance `0.001` says "close enough."
+  Use it whenever floating-point arithmetic is involved (such as `(sqrt 2)` or
+  `pi`). Even on exact decimal formulas like `(circle-area 2)`, `check-within`
+  with tolerance `0.001` is good habit, because real floating-point approximations
+  differ in the last digits.
 
 The rule of thumb: **inexact result → `check-within`, exact result →
 `check-expect`.** Getting this wrong (using `check-expect` on floats) is a

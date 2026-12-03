@@ -56,7 +56,7 @@ Guy Steele and Gerald Jay Sussman were writing an AI course's teaching materials
 
   `n` is captured from the surrounding function: `(make-adder 5)` returns a function that remembers `n = 5`, so `(add5 10)` gives `15` and `(add5 0)` gives `5`. This "closure" behavior is Scheme's gift to the world, and your Unit 06-08 material is mostly Scheme's core in slow motion. (Both printed values, `15` and `5`, are in the verified output of `solutions.rkt`.)
 
-- **First-class procedures**, functions as values: stored, passed, returned. `map`, `filter`, `foldr` are not builtins in Scheme; they're *functions you could write yourself* (and you did, in Unit 08).
+- **First-class procedures**, functions as values: stored, passed, returned. `map`, `filter`, `foldr` are ordinary library procedures in Scheme; they're *functions you could write yourself* (and you did, in Unit 08).
 
 ### 1.3 Racket (1995-): the teaching language with training wheels you can remove
 
@@ -176,7 +176,7 @@ A Turing machine is (state, symbol) → (symbol, direction, state). A `cond` is 
 Look hard at the Church numeral:
 
 ```racket
-(define church-two (lambda (f) (lambda (x) (f (f x)))))
+(define church-two  (lambda (f) (lambda (x) (f (f x)))))
 ```
 
 It says: "given a step `f` and a start `x`, walk `f` twice." Now look at your `foldr`:

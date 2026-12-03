@@ -9,7 +9,7 @@
 ;; =========================================================
 
 ;; ---------------------------------------------------------
-;; Section 1: Review: hand-written recursion (unit 05)
+;; Section 1: Review: hand-written recursion (unit 04)
 ;; ---------------------------------------------------------
 
 ;; double-all : List-of-Number -> List-of-Number
@@ -205,7 +205,7 @@
 ;; ORDER MATTERS.  filter-then-map and map-then-filter test different
 ;; values.  abs "kills" negativity, so the order flips the answer:
 (map abs (filter negative? (list -3 -1 2 4)))   ; => (list 3 1)
-(filter negative? (map abs (list -3 -1 2 4)))   ; => empty
+(filter negative? (map abs (list -3 -1 2 4)))   ; => '()
 
 ;; ---------------------------------------------------------
 ;; Section 6: gotchas in the wild (these DO error; comments only)
@@ -252,4 +252,4 @@
 (count-evens-v2 (list 1 2 3 4 5 6))      ; expect 3
 (map sqr (filter even? (list 1 2 3 4 5 6))) ; expect (list 4 16 36)
 (map abs (filter negative? (list -3 -1 2 4))) ; expect (list 3 1)
-(filter negative? (map abs (list -3 -1 2 4))) ; expect empty
+(filter negative? (map abs (list -3 -1 2 4))) ; expect '()

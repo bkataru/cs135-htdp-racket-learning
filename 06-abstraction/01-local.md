@@ -3,7 +3,7 @@
 > **Language level: ISL** (`htdp-intermediate-reader.ss`)
 >
 > `local` is the first thing BSL *refuses to run*. Try `(local ...)` in a
-> BSL program and DrRacket reports `local: undefined`. Moving up one level
+> BSL program and DrRacket reports `local: this function is not defined`. Moving up one level
 > to ISL unlocks `local` (plus `map`, `filter`, `foldr`). `lambda` needs
 > one more level, ISL+, which is the very next file. Think of the levels as
 > a ladder you climb as your toolbox grows:

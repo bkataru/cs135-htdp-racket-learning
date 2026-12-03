@@ -156,9 +156,10 @@
 
 ;; transition: Symbol Number -> Move
 ;; The transition table of the champion 2-state, 2-symbol busy
-;; beaver (Tibor Rado, 1962). Started on a blank tape in state
-;; A it writes four 1s and halts, the most work ANY 2-state
-;; machine can do before halting. The blank cell is 0.
+;; beaver (found by Shen Lin in 1963 for Tibor Radó's 1962 game).
+;; Started on a blank tape in state A it writes four 1s and halts,
+;; the most work ANY 2-state machine can do before halting.
+;; The blank cell is 0.
 (define (transition state cell)
   (cond
     [(and (symbol=? state 'A) (= cell 0)) (make-move 1 'B 'R)]
